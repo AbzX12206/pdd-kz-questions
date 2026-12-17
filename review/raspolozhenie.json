@@ -1,0 +1,241 @@
+{
+  "topic": "raspolozhenie",
+  "reviewed": [
+    "raspolozhenie-001",
+    "raspolozhenie-003",
+    "raspolozhenie-004",
+    "raspolozhenie-006",
+    "raspolozhenie-009",
+    "raspolozhenie-010",
+    "raspolozhenie-013",
+    "raspolozhenie-015",
+    "raspolozhenie-016",
+    "raspolozhenie-017",
+    "raspolozhenie-019",
+    "raspolozhenie-020",
+    "raspolozhenie-021",
+    "raspolozhenie-023",
+    "raspolozhenie-025",
+    "raspolozhenie-026",
+    "raspolozhenie-028",
+    "raspolozhenie-030",
+    "raspolozhenie-031",
+    "raspolozhenie-032",
+    "raspolozhenie-033",
+    "raspolozhenie-035",
+    "raspolozhenie-036",
+    "raspolozhenie-037",
+    "raspolozhenie-039",
+    "raspolozhenie-040",
+    "raspolozhenie-041",
+    "raspolozhenie-043",
+    "raspolozhenie-044",
+    "raspolozhenie-045",
+    "raspolozhenie-046",
+    "raspolozhenie-049",
+    "raspolozhenie-050",
+    "raspolozhenie-051",
+    "raspolozhenie-053",
+    "raspolozhenie-056",
+    "raspolozhenie-059",
+    "raspolozhenie-062",
+    "raspolozhenie-063"
+  ],
+  "results": [
+    {
+      "id": "raspolozhenie-001",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-003",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-004",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-006",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-009",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-010",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-013",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-015",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-016",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-017",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-019",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-020",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-021",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-023",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-025",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-026",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-028",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-030",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-031",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-032",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-033",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-035",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-036",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-037",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-039",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-040",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-041",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-043",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-044",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-045",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-046",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-049",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-050",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-051",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-053",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-056",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-059",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-062",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "raspolozhenie-063",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    }
+  ]
+}
