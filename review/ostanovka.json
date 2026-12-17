@@ -1,0 +1,295 @@
+{
+  "topic": "ostanovka",
+  "reviewed": [
+    "ostanovka-001",
+    "ostanovka-004",
+    "ostanovka-005",
+    "ostanovka-006",
+    "ostanovka-007",
+    "ostanovka-008",
+    "ostanovka-011",
+    "ostanovka-013",
+    "ostanovka-014",
+    "ostanovka-015",
+    "ostanovka-016",
+    "ostanovka-017",
+    "ostanovka-018",
+    "ostanovka-021",
+    "ostanovka-023",
+    "ostanovka-024",
+    "ostanovka-026",
+    "ostanovka-027",
+    "ostanovka-028",
+    "ostanovka-029",
+    "ostanovka-030",
+    "ostanovka-031",
+    "ostanovka-032",
+    "ostanovka-034",
+    "ostanovka-036",
+    "ostanovka-037",
+    "ostanovka-038",
+    "ostanovka-039",
+    "ostanovka-040",
+    "ostanovka-042",
+    "ostanovka-045",
+    "ostanovka-047",
+    "ostanovka-050",
+    "ostanovka-052",
+    "ostanovka-053",
+    "ostanovka-055",
+    "ostanovka-057",
+    "ostanovka-059",
+    "ostanovka-060",
+    "ostanovka-062",
+    "ostanovka-063",
+    "ostanovka-064",
+    "ostanovka-065",
+    "ostanovka-066",
+    "ostanovka-067",
+    "ostanovka-070",
+    "ostanovka-072",
+    "ostanovka-073"
+  ],
+  "results": [
+    {
+      "id": "ostanovka-001",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-004",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-005",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-006",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-007",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-008",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-011",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-013",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-014",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-015",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-016",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-017",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-018",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-021",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-023",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-024",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-026",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-027",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-028",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-029",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-030",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-031",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-032",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-034",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-036",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-037",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-038",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-039",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-040",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-042",
+      "result": "ok",
+      "note": "ok per source text (87 7) starts with \"М2 және М3 санатты көлік құралдарын қоспағанда\"); note: M-categories are not defined in the Rules, rather technical for an exam"
+    },
+    {
+      "id": "ostanovka-045",
+      "result": "ok",
+      "note": "ok; note: in the source text п. 87 ends without the closing words \"аялдауға тыйым салынады\" (list verb missing), meaning is clear from п. 88 1) and context"
+    },
+    {
+      "id": "ostanovka-047",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-050",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-052",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-053",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-055",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-057",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-059",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-060",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-062",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-063",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-064",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-065",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-066",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-067",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-070",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-072",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "ostanovka-073",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    }
+  ]
+}
