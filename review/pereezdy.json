@@ -1,0 +1,115 @@
+{
+  "topic": "pereezdy",
+  "reviewed": [
+    "pereezdy-001",
+    "pereezdy-003",
+    "pereezdy-004",
+    "pereezdy-005",
+    "pereezdy-007",
+    "pereezdy-010",
+    "pereezdy-012",
+    "pereezdy-017",
+    "pereezdy-018",
+    "pereezdy-019",
+    "pereezdy-020",
+    "pereezdy-022",
+    "pereezdy-025",
+    "pereezdy-026",
+    "pereezdy-027",
+    "pereezdy-028",
+    "pereezdy-035",
+    "pereezdy-036"
+  ],
+  "results": [
+    {
+      "id": "pereezdy-001",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-003",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-004",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-005",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-007",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-010",
+      "result": "ok",
+      "note": "ok; rule_ref п. 115 kept because the 'Сонымен қатар' list repeats numbering 1)-4)"
+    },
+    {
+      "id": "pereezdy-012",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-017",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-018",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-019",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-020",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-022",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-025",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-026",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-027",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-028",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-035",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "pereezdy-036",
+      "result": "ok",
+      "note": "checked against text, matches"
+    }
+  ]
+}
