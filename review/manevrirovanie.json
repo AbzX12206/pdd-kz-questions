@@ -1,0 +1,283 @@
+{
+  "topic": "manevrirovanie",
+  "reviewed": [
+    "manevrirovanie-001",
+    "manevrirovanie-002",
+    "manevrirovanie-004",
+    "manevrirovanie-005",
+    "manevrirovanie-006",
+    "manevrirovanie-007",
+    "manevrirovanie-008",
+    "manevrirovanie-009",
+    "manevrirovanie-010",
+    "manevrirovanie-011",
+    "manevrirovanie-012",
+    "manevrirovanie-013",
+    "manevrirovanie-017",
+    "manevrirovanie-018",
+    "manevrirovanie-019",
+    "manevrirovanie-020",
+    "manevrirovanie-021",
+    "manevrirovanie-024",
+    "manevrirovanie-026",
+    "manevrirovanie-028",
+    "manevrirovanie-030",
+    "manevrirovanie-032",
+    "manevrirovanie-033",
+    "manevrirovanie-034",
+    "manevrirovanie-035",
+    "manevrirovanie-036",
+    "manevrirovanie-037",
+    "manevrirovanie-041",
+    "manevrirovanie-045",
+    "manevrirovanie-046",
+    "manevrirovanie-047",
+    "manevrirovanie-048",
+    "manevrirovanie-050",
+    "manevrirovanie-051",
+    "manevrirovanie-053",
+    "manevrirovanie-054",
+    "manevrirovanie-055",
+    "manevrirovanie-056",
+    "manevrirovanie-057",
+    "manevrirovanie-059",
+    "manevrirovanie-060",
+    "manevrirovanie-061",
+    "manevrirovanie-064",
+    "manevrirovanie-066",
+    "manevrirovanie-069",
+    "manevrirovanie-073"
+  ],
+  "results": [
+    {
+      "id": "manevrirovanie-001",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-002",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-004",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-005",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-006",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-007",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-008",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-009",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-010",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-011",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-012",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-013",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-017",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-018",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-019",
+      "result": "needs_review",
+      "note": "Kept needs_review: second half of п. 49 is unclear in the source ('жолдан кірген кезде' without saying where; secondary road vs adjacent territory). Question itself follows the text literally."
+    },
+    {
+      "id": "manevrirovanie-020",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-021",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-024",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-026",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-028",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-030",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-032",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-033",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-034",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-035",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-036",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-037",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-041",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-045",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-046",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-047",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-048",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-050",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-051",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-053",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-054",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-055",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-056",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-057",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-059",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-060",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-061",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-064",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-066",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-069",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "manevrirovanie-073",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    }
+  ]
+}
