@@ -1,0 +1,343 @@
+{
+  "topic": "perekrestki",
+  "reviewed": [
+    "perekrestki-001",
+    "perekrestki-002",
+    "perekrestki-003",
+    "perekrestki-005",
+    "perekrestki-008",
+    "perekrestki-011",
+    "perekrestki-012",
+    "perekrestki-014",
+    "perekrestki-019",
+    "perekrestki-020",
+    "perekrestki-024",
+    "perekrestki-025",
+    "perekrestki-026",
+    "perekrestki-029",
+    "perekrestki-030",
+    "perekrestki-033",
+    "perekrestki-034",
+    "perekrestki-037",
+    "perekrestki-043",
+    "perekrestki-044",
+    "perekrestki-046",
+    "perekrestki-047",
+    "perekrestki-048",
+    "perekrestki-049",
+    "perekrestki-051",
+    "perekrestki-052",
+    "perekrestki-053",
+    "perekrestki-054",
+    "perekrestki-065",
+    "perekrestki-067",
+    "perekrestki-070",
+    "perekrestki-075",
+    "perekrestki-076",
+    "perekrestki-078",
+    "perekrestki-079",
+    "perekrestki-080",
+    "perekrestki-081",
+    "perekrestki-082",
+    "perekrestki-083",
+    "perekrestki-084",
+    "perekrestki-085",
+    "perekrestki-086",
+    "perekrestki-087",
+    "perekrestki-088",
+    "perekrestki-089",
+    "perekrestki-090",
+    "perekrestki-091",
+    "perekrestki-094",
+    "perekrestki-095",
+    "perekrestki-097",
+    "perekrestki-098",
+    "perekrestki-104",
+    "perekrestki-109",
+    "perekrestki-110",
+    "perekrestki-114",
+    "perekrestki-120"
+  ],
+  "results": [
+    {
+      "id": "perekrestki-001",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-002",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-003",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-005",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-008",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-011",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-012",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-014",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-019",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-020",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-024",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-025",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-026",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-029",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-030",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-033",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-034",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-037",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-043",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-044",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-046",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-047",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-048",
+      "result": "fixed",
+      "note": "explanation omitted the third group from п. 91 (route vehicles on a 5.9 lane); added. Correct option is a true subset, no distractor conflicts"
+    },
+    {
+      "id": "perekrestki-049",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-051",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-052",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-053",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-054",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-065",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-067",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-070",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-075",
+      "result": "fixed",
+      "note": "explanation copied a garbled clause ('көлік құралы ... жүргізуші жол береді'); rephrased grammatically per п. 56"
+    },
+    {
+      "id": "perekrestki-076",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-078",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-079",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-080",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-081",
+      "result": "fixed",
+      "note": "question wording: unclear 'бұл' reference; rephrased to tie the condition to the action (п. 2 25))"
+    },
+    {
+      "id": "perekrestki-082",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-083",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-084",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-085",
+      "result": "needs_review",
+      "note": "kept needs_review: source п. 94 is garbled ('жұмыс істемей тұрған бағдаршамның жыпылықтаған сары сигналы ... немесе реттеуші жоқ болса'), so the exact condition for the correct option cannot be confirmed"
+    },
+    {
+      "id": "perekrestki-086",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-087",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-088",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-089",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-090",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-091",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-094",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-095",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-097",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-098",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-104",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-109",
+      "result": "ok",
+      "note": "content correct (п. 1.13 marking). Note: sign_codes '1.13' also matches sign 1.13 'Тік еңіс' in signs.json; marking/sign code collision is repo-wide, left unchanged"
+    },
+    {
+      "id": "perekrestki-110",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-114",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "perekrestki-120",
+      "result": "ok",
+      "note": "checked against cited text"
+    }
+  ]
+}
