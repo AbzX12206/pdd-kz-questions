@@ -1,0 +1,361 @@
+{
+  "topic": "znaki",
+  "reviewed": [
+    "znaki-007",
+    "znaki-008",
+    "znaki-009",
+    "znaki-010",
+    "znaki-011",
+    "znaki-015",
+    "znaki-018",
+    "znaki-024",
+    "znaki-026",
+    "znaki-028",
+    "znaki-033",
+    "znaki-034",
+    "znaki-039",
+    "znaki-046",
+    "znaki-048",
+    "znaki-050",
+    "znaki-052",
+    "znaki-056",
+    "znaki-059",
+    "znaki-061",
+    "znaki-063",
+    "znaki-067",
+    "znaki-068",
+    "znaki-069",
+    "znaki-070",
+    "znaki-072",
+    "znaki-074",
+    "znaki-075",
+    "znaki-076",
+    "znaki-077",
+    "znaki-083",
+    "znaki-088",
+    "znaki-089",
+    "znaki-091",
+    "znaki-095",
+    "znaki-097",
+    "znaki-098",
+    "znaki-099",
+    "znaki-103",
+    "znaki-105",
+    "znaki-108",
+    "znaki-109",
+    "znaki-111",
+    "znaki-113",
+    "znaki-115",
+    "znaki-119",
+    "znaki-121",
+    "znaki-122",
+    "znaki-124",
+    "znaki-129",
+    "znaki-130",
+    "znaki-131",
+    "znaki-132",
+    "znaki-136",
+    "znaki-137",
+    "znaki-140",
+    "znaki-060",
+    "znaki-043",
+    "znaki-042"
+  ],
+  "results": [
+    {
+      "id": "znaki-007",
+      "result": "ok",
+      "note": "Source line \"1.1, 1.2, 1.5 - 1.3.\" is garbled (should be 1.5 - 1.33) but 1.1 is listed explicitly; 150-300 m correct."
+    },
+    {
+      "id": "znaki-008",
+      "result": "ok",
+      "note": "1.2 listed explicitly in the (garbled) distance line; 50-100 m correct."
+    },
+    {
+      "id": "znaki-009",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-010",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-011",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-015",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-018",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-024",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-026",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-028",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-033",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-034",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-039",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-046",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-048",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-050",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-052",
+      "result": "fixed",
+      "note": "Grammar: \"нені тыйым салады\" -> \"неге тыйым салады\"; options changed to dative (тыйым салу governs dative). Content correct."
+    },
+    {
+      "id": "znaki-056",
+      "result": "fixed",
+      "note": "Grammar: \"нені тыйым салады\" -> \"неге\"; options to dative. Content correct."
+    },
+    {
+      "id": "znaki-059",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-061",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-063",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-067",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-068",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-069",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-070",
+      "result": "fixed",
+      "note": "Explanation said 1.4 marking relates to 3.27-3.30; per text 1.4 is used with 3.27 only (1.10 with 3.28). Explanation corrected."
+    },
+    {
+      "id": "znaki-072",
+      "result": "fixed",
+      "note": "Grammar: \"нені тыйым салады\" -> \"неге\"; options to dative. Content correct."
+    },
+    {
+      "id": "znaki-074",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-075",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-076",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-077",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-083",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-088",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-089",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-091",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-095",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-097",
+      "result": "ok",
+      "note": "Content correct; rule_ref 6.1 used because the chapter-6 intro has no number (ref format cannot point at chapter intro)."
+    },
+    {
+      "id": "znaki-098",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-099",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-103",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-105",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-108",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-109",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-111",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-113",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-115",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-119",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-121",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-122",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-124",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-129",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-130",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-131",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-132",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-136",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-137",
+      "result": "ok",
+      "note": "Fact is in the unnumbered paragraph after 7.27; 7.27 is the nearest valid ref."
+    },
+    {
+      "id": "znaki-140",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "znaki-060",
+      "result": "fixed",
+      "note": "Not in sample. Grammar: \"нені тыйым салады\" -> \"неге\"; options to dative."
+    },
+    {
+      "id": "znaki-043",
+      "result": "fixed",
+      "note": "Not in sample. Grammar: \"нені тыйым салады\" -> \"неге\"; options to dative; option \"Мал айдайтын жерге жақындағанды ескертеді\" reworded to fit the question."
+    },
+    {
+      "id": "znaki-042",
+      "result": "needs_review",
+      "note": "Not in sample. Grammar fixed (неге + dative). But source text for 3.7 is in Russian (\"Движение транспортных средств с прицепом запрещено...\"), so the Kazakh sign name and wording cannot be checked against the official Kazakh text."
+    }
+  ]
+}
