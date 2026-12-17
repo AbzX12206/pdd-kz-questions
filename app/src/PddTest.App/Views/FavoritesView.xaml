@@ -1,0 +1,40 @@
+<UserControl x:Class="PddTest.App.Views.FavoritesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls">
+    <DockPanel Margin="{StaticResource Pad.Page}">
+        <DockPanel DockPanel.Dock="Top" Margin="{StaticResource Gap.Bottom.M}">
+            <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Fav.StartAll}" Command="{Binding StartAllCommand}" VerticalAlignment="Center"
+                    Visibility="{Binding IsEmptyList, Converter={StaticResource BoolToVisInv}}" />
+            <StackPanel>
+                <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Mode.Favorites}" />
+                <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Fav.Subtitle}" />
+            </StackPanel>
+        </DockPanel>
+        <Grid>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="480" Visibility="{Binding IsEmptyList, Converter={StaticResource BoolToVis}}">
+                <c:Icon Data="{StaticResource Icon.Star}" Width="40" Height="40" Foreground="{DynamicResource Brush.TextMuted}" Margin="{StaticResource Gap.Bottom.M}" />
+                <TextBlock Style="{StaticResource Text.Subtitle}" TextAlignment="Center" Text="{StaticResource S.Fav.EmptyTitle}" />
+                <TextBlock Style="{StaticResource Text.Muted}" TextAlignment="Center" Text="{StaticResource S.Fav.EmptyText}" />
+            </StackPanel>
+            <ListBox ItemsSource="{Binding Items}" Visibility="{Binding IsEmptyList, Converter={StaticResource BoolToVisInv}}" AutomationProperties.Name="{StaticResource S.Mode.Favorites}"
+                     HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel AutomationProperties.Name="{Binding Text}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Button Content="{StaticResource S.Common.Open}" Margin="{StaticResource Gap.Right.S}"
+                                        Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                <Button Style="{StaticResource Btn.Ghost}" ToolTip="{StaticResource S.Fav.Remove}" AutomationProperties.Name="{StaticResource S.Fav.Remove}"
+                                        Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+                                    <c:Icon Data="{StaticResource Icon.Trash}" Width="18" Height="18" />
+                                </Button>
+                            </StackPanel>
+                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource QuestionRowContent}" />
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </DockPanel>
+</UserControl>

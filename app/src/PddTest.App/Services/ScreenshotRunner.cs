@@ -1,0 +1,371 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using Microsoft.Extensions.DependencyInjection;
+using PddTest.App.ViewModels;
+using PddTest.Core.Common;
+using PddTest.Core.Questions;
+using PddTest.Core.Sessions;
+using PddTest.Core.Storage;
+
+namespace PddTest.App.Services
+{
+    /// <summary>
+    /// CI mode (--screenshots DIR, always with --data-dir pointing at an empty temporary folder):
+    /// fills the temporary database with demo progress, walks every screen in the three themes, at 150 % text and
+    /// in the minimum window size, saves PNGs and writes problems (exceptions, binding and resource errors) to
+    /// errors.txt. Exit code 0 = no problems. Demo images are drawn here; no third-party media is used.
+    /// </summary>
+    public sealed class ScreenshotRunner
+    {
+        private readonly IServiceProvider _sp;
+        private readonly string _dir;
+        private readonly ILog _log;
+        private readonly AppState _state;
+        private readonly MainViewModel _main;
+        private readonly ThemeService _theme;
+        private readonly Window _window;
+        private readonly List<string> _problems = new List<string>();
+        private readonly List<string> _shots = new List<string>();
+        private readonly ErrorListener _listener;
+
+        public ScreenshotRunner(IServiceProvider sp, string dir, ILog log)
+        {
+            _sp = sp;
+            _dir = Path.GetFullPath(dir);
+            _log = log;
+            _state = sp.GetRequiredService<AppState>();
+            _main = sp.GetRequiredService<MainViewModel>();
+            _theme = sp.GetRequiredService<ThemeService>();
+            _window = sp.GetRequiredService<MainWindow>();
+            Directory.CreateDirectory(_dir);
+            _listener = new ErrorListener(_problems);
+            PresentationTraceSources.Refresh();
+            PresentationTraceSources.DataBindingSource.Listeners.Add(_listener);
+            PresentationTraceSources.DataBindingSource.Switch.Level = SourceLevels.Warning;
+            PresentationTraceSources.ResourceDictionarySource.Listeners.Add(_listener);
+            PresentationTraceSources.ResourceDictionarySource.Switch.Level = SourceLevels.Warning;
+        }
+
+        public static void WriteFatal(string dir, Exception ex)
+        {
+            try
+            {
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "errors.txt"), "FATAL: " + ex + Environment.NewLine, Encoding.UTF8);
+            }
+            catch
+            {
+                // nothing else to do
+            }
+        }
+
+        public async Task<int> Run()
+        {
+            try
+            {
+                _window.WindowState = WindowState.Normal;
+                SetSize(1280, 800);
+                await Seed();
+
+                foreach (var theme in new[] { ThemeMode.Light, ThemeMode.Dark, ThemeMode.HighContrast })
+                {
+                    SetTheme(theme, 100);
+                    string t = theme.ToString().ToLowerInvariant();
+                    await Shot(t, "01-home", () => _main.NavigateSection(Section.Home));
+                    await Shot(t, "02-exam-start", () => _main.NavigateSection(Section.Exam));
+                    await ShotExam(t);
+                    await ShotPractice(t);
+                    await Shot(t, "07-practice-setup", () => _main.NavigateSection(Section.Practice));
+                    await Shot(t, "08-errors", () => _main.NavigateSection(Section.Errors));
+                    await Shot(t, "09-favorites", () => _main.NavigateSection(Section.Favorites));
+                    await Shot(t, "10-search", async () =>
+                    {
+                        var vm = await _main.Navigate<SearchViewModel>();
+                        vm.Query = "басып озу";
+                        await Task.Delay(600); // debounce
+                    });
+                    await Shot(t, "11-stats", () => _main.NavigateSection(Section.Stats));
+                    await Shot(t, "12-media", () => _main.NavigateSection(Section.Media));
+                    await Shot(t, "13-media-no-image", async () =>
+                    {
+                        var vm = await _main.Navigate<MediaLibraryViewModel>();
+                        vm.Tab = 1;
+                    });
+                    await Shot(t, "14-settings", () => _main.NavigateSection(Section.Settings));
+                    await Shot(t, "15-keyboard-help", async () =>
+                    {
+                        await _main.NavigateSection(Section.Home);
+                        _main.ShowKeyboardHelpCommand.Execute(null);
+                    });
+                    _main.CloseOverlaysCommand.Execute(null);
+                }
+
+                // Large text (150 %), light theme.
+                SetTheme(ThemeMode.Light, 150);
+                await Shot("scale150", "01-home", () => _main.NavigateSection(Section.Home));
+                await ShotPractice("scale150");
+                await Shot("scale150", "14-settings", () => _main.NavigateSection(Section.Settings));
+
+                // Minimum window size, collapsed navigation.
+                SetTheme(ThemeMode.Light, 100);
+                SetSize(960, 640);
+                await ShotPractice("narrow");
+                await Shot("narrow", "01-home", () => _main.NavigateSection(Section.Home));
+                if (!_main.NavCollapsed) _main.ToggleNavCommand.Execute(null);
+                await Shot("narrow", "01-home-nav-collapsed", () => _main.NavigateSection(Section.Home));
+                await ShotExam("narrow-nav-collapsed");
+                _main.ToggleNavCommand.Execute(null);
+            }
+            catch (Exception ex)
+            {
+                _problems.Add("EXCEPTION: " + ex);
+                _log.Error("Screenshot run failed", ex);
+            }
+
+            var missingTopics = _state.Topics.Missing(_state.Bank).ToList();
+            if (missingTopics.Count > 0) _problems.Add("Topics without a Kazakh name: " + missingTopics.Count);
+
+            File.WriteAllLines(Path.Combine(_dir, "index.txt"), _shots, Encoding.UTF8);
+            var distinct = _problems.Distinct().ToList();
+            File.WriteAllLines(Path.Combine(_dir, "errors.txt"), distinct, Encoding.UTF8);
+            _log.Info("Screenshots: " + _shots.Count + ", problems: " + distinct.Count);
+            return distinct.Count == 0 && _shots.Count > 0 ? 0 : 1;
+        }
+
+        // ---------- screens with sessions ----------
+
+        private async Task ShotExam(string t)
+        {
+            var exam = _state.Study.CreateExam(_state.QuestionsWithMedia);
+            var quiz = await _main.StartQuiz(exam);
+            // Answer a few, flag one, stop on a question that has a demo image if there is one.
+            for (int i = 0; i < Math.Min(6, exam.Items.Count); i++)
+            {
+                quiz.JumpTo(i);
+                quiz.SelectIndex(i % Math.Max(1, exam.Items[i].Question.Options.Count));
+            }
+            quiz.JumpTo(1);
+            quiz.ToggleFlagCommand.Execute(null);
+            int withMedia = Enumerable.Range(0, exam.Items.Count).FirstOrDefault(i => _state.QuestionsWithMedia.Contains(exam.Items[i].Question.Id));
+            quiz.JumpTo(withMedia);
+            await Shot(t, "03-exam-question", () => Task.CompletedTask);
+
+            // Finish: result screen with topics and mistakes.
+            for (int i = 0; i < exam.Items.Count; i++)
+            {
+                quiz.JumpTo(i);
+                var it = exam.Items[i];
+                if (!it.IsAnswered) quiz.SelectIndex(i % 7 == 0 ? (it.Order.CorrectDisplay + 1) % it.Question.Options.Count : it.Order.CorrectDisplay);
+            }
+            await Shot(t, "04-exam-result", () => quiz.FinishCommand.ExecuteAsync(null));
+        }
+
+        private async Task ShotPractice(string t)
+        {
+            var practice = _state.Study.CreatePractice(_state.Bank.Topics, new[] { 1, 2, 3 }, shuffleQuestions: false, limit: 20);
+            var quiz = await _main.StartQuiz(practice);
+            await Shot(t, "05-practice-question", () => Task.CompletedTask);
+            var it = practice.Current!;
+            int wrong = (it.Order.CorrectDisplay + 1) % it.Question.Options.Count;
+            quiz.SelectIndex(wrong);
+            await Shot(t, "06-practice-feedback", () => Task.CompletedTask);
+        }
+
+        // ---------- capture ----------
+
+        private async Task Shot(string group, string name, Func<Task> action)
+        {
+            int before = _problems.Count;
+            try
+            {
+                await action();
+                await Settle();
+                if (_main.CurrentPage?.ErrorText != null) _problems.Add(group + "/" + name + ": page error: " + _main.CurrentPage.ErrorText);
+                if (_main.LoadError != null) _problems.Add(group + "/" + name + ": load error: " + _main.LoadError);
+                string dir = Path.Combine(_dir, group);
+                Directory.CreateDirectory(dir);
+                string file = Path.Combine(dir, name + ".png");
+                Save(file);
+                _shots.Add(group + "/" + name + ".png");
+            }
+            catch (Exception ex)
+            {
+                _problems.Add(group + "/" + name + ": " + ex.GetType().Name + ": " + ex.Message);
+                _log.Error("Screenshot " + group + "/" + name, ex);
+            }
+            for (int i = before; i < _problems.Count; i++)
+                if (!_problems[i].StartsWith(group + "/", StringComparison.Ordinal)) _problems[i] = group + "/" + name + ": " + _problems[i];
+        }
+
+        private async Task Settle()
+        {
+            // Let async page loads, bindings and the 120 ms fade finish.
+            for (int i = 0; i < 3; i++)
+            {
+                await Task.Delay(250);
+                await _window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+            }
+            _window.UpdateLayout();
+        }
+
+        private void Save(string file)
+        {
+            var root = (FrameworkElement)_window.Content;
+            int w = (int)Math.Ceiling(root.ActualWidth);
+            int h = (int)Math.Ceiling(root.ActualHeight);
+            var bmp = new RenderTargetBitmap(Math.Max(1, w), Math.Max(1, h), 96, 96, PixelFormats.Pbgra32);
+            var visual = new DrawingVisual();
+            using (var dc = visual.RenderOpen())
+            {
+                dc.DrawRectangle((Brush)_window.FindResource("Brush.Bg"), null, new Rect(0, 0, w, h));
+                dc.DrawRectangle(new VisualBrush(root), null, new Rect(0, 0, w, h));
+            }
+            bmp.Render(visual);
+            var enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(bmp));
+            using (var fs = File.Create(file)) enc.Save(fs);
+        }
+
+        private void SetSize(double w, double h)
+        {
+            _window.Width = w;
+            _window.Height = h;
+            _window.Left = 0;
+            _window.Top = 0;
+        }
+
+        private void SetTheme(ThemeMode theme, int scale)
+        {
+            var s = _state.Settings.Clone();
+            s.Theme = theme;
+            s.TextScale = scale;
+            s.Animations = false;
+            _state.SaveSettings(s);
+            _theme.Apply(_state.Settings);
+        }
+
+        // ---------- demo data ----------
+
+        private async Task Seed()
+        {
+            await Task.Run(() =>
+            {
+                var bank = _state.Bank;
+                var rnd = new Random(7);
+
+                // Practice answers over several days are not possible with the real clock; answers from today are enough for the charts.
+                var practice = _state.Study.CreatePractice(bank.Topics, new[] { 1, 2, 3 }, shuffleQuestions: true, limit: 160);
+                for (int n = 0; n < practice.Items.Count; n++)
+                {
+                    practice.GoTo(n);
+                    var item = practice.Items[n];
+                    bool right = rnd.NextDouble() < 0.78;
+                    int pick = right ? item.Order.CorrectDisplay : (item.Order.CorrectDisplay + 1) % item.Question.Options.Count;
+                    var outcome = practice.Answer(pick);
+                    if (outcome != null) _state.Study.OnAnswered(practice, outcome);
+                }
+
+                // Two finished exams for the history.
+                for (int e = 0; e < 2; e++)
+                {
+                    var exam = _state.Study.CreateExam(_state.QuestionsWithMedia);
+                    for (int i = 0; i < exam.Items.Count; i++)
+                    {
+                        exam.GoTo(i);
+                        var it = exam.Items[i];
+                        bool right = rnd.NextDouble() < (e == 0 ? 0.8 : 0.93);
+                        var o = exam.Answer(right ? it.Order.CorrectDisplay : (it.Order.CorrectDisplay + 1) % it.Question.Options.Count);
+                        if (o != null) _state.Study.OnAnswered(exam, o);
+                    }
+                    _state.Study.FinishExam(exam);
+                }
+
+                // Favourites and a note.
+                foreach (var q in bank.OkQuestions.Take(5)) _state.Store.SetFavorite(q.Id, true);
+                var first = bank.OkQuestions.FirstOrDefault();
+                if (first != null) _state.Store.SetNote(first.Id, "Демо жазба");
+            });
+
+            // Demo images (drawn here) linked to the first questions that need an image.
+            var targets = _state.Bank.OkQuestions.Where(q => q.NeedsImage).Take(3).ToList();
+            string tmp = Path.Combine(Path.GetTempPath(), "pddtest-demo-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tmp);
+            for (int i = 0; i < targets.Count; i++)
+            {
+                string f = Path.Combine(tmp, "demo" + (i + 1) + ".png");
+                DrawDemoImage(f, i);
+                var r = _state.Media.Import(f, _state.MaxMediaBytes);
+                if (r.Item != null) _state.Media.Link(targets[i].Id, r.Item.Id, "Демо сурет " + (i + 1));
+                else _problems.Add("seed: demo image import failed: " + r.Status + " " + r.Detail);
+            }
+            _state.RefreshMediaSet();
+            try { Directory.Delete(tmp, true); } catch { /* temp */ }
+        }
+
+        /// <summary>A simple original schematic (road, cars) so the media layout can be checked.</summary>
+        private static void DrawDemoImage(string file, int variant)
+        {
+            const int W = 960, H = 600;
+            var v = new DrawingVisual();
+            using (var dc = v.RenderOpen())
+            {
+                dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x8F, 0xBF, 0x7A)), null, new Rect(0, 0, W, H));
+                var asphalt = new SolidColorBrush(Color.FromRgb(0x55, 0x5A, 0x60));
+                dc.DrawRectangle(asphalt, null, new Rect(0, 220, W, 160));
+                if (variant != 1) dc.DrawRectangle(asphalt, null, new Rect(400, 0, 160, H));
+                var dash = new Pen(Brushes.White, 6) { DashStyle = new DashStyle(new double[] { 4, 4 }, 0) };
+                dc.DrawLine(dash, new Point(0, 300), new Point(W, 300));
+                if (variant != 1) dc.DrawLine(dash, new Point(480, 0), new Point(480, H));
+                var colors = new[] { Colors.Firebrick, Colors.RoyalBlue, Colors.Goldenrod };
+                for (int i = 0; i < 2 + variant % 2; i++)
+                {
+                    var b = new SolidColorBrush(colors[(i + variant) % colors.Length]);
+                    double x = 120 + i * 260, y = i % 2 == 0 ? 240 : 312;
+                    dc.DrawRoundedRectangle(b, new Pen(Brushes.Black, 2), new Rect(x, y, 110, 52), 10, 10);
+                    var ft = new FormattedText(((char)('A' + i)).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                        new Typeface("Arial"), 30, Brushes.White, 1.0);
+                    dc.DrawText(ft, new Point(x + 44, y + 8));
+                }
+            }
+            var bmp = new RenderTargetBitmap(W, H, 96, 96, PixelFormats.Pbgra32);
+            bmp.Render(v);
+            var enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(bmp));
+            using (var fs = File.Create(file)) enc.Save(fs);
+        }
+
+        /// <summary>Collects WPF binding and resource warnings.</summary>
+        private sealed class ErrorListener : TraceListener
+        {
+            private readonly List<string> _sink;
+            private readonly StringBuilder _line = new StringBuilder();
+
+            public ErrorListener(List<string> sink)
+            {
+                _sink = sink;
+            }
+
+            public override void Write(string? message) => _line.Append(message);
+
+            public override void WriteLine(string? message)
+            {
+                _line.Append(message);
+                var text = _line.ToString();
+                _line.Clear();
+                // Cosmetic warnings that are expected while templates are torn down.
+                if (text.Contains("Cannot find source for binding with reference 'RelativeSource FindAncestor") && text.Contains("DataItem=null")) return;
+                lock (_sink) _sink.Add("WPF: " + text);
+            }
+        }
+    }
+}

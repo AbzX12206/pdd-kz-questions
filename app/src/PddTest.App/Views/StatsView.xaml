@@ -1,0 +1,127 @@
+<UserControl x:Class="PddTest.App.Views.StatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="{StaticResource Pad.Page}" MaxWidth="1200" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Stats}" />
+            <Border Style="{StaticResource Banner}" Background="{DynamicResource Brush.AccentSoft}" BorderBrush="{DynamicResource Brush.Accent}"
+                    Visibility="{Binding IsEmptyStats, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{StaticResource S.Stats.Empty}" TextWrapping="Wrap" />
+            </Border>
+
+            <WrapPanel Margin="{StaticResource Gap.Bottom.M}">
+                <Border Style="{StaticResource Card}" Width="200" Margin="{StaticResource Gap.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Accuracy}" />
+                        <TextBlock Style="{StaticResource Text.Display}" Text="{Binding AccuracyText}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="200" Margin="{StaticResource Gap.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Stats.Answers}" />
+                        <TextBlock Style="{StaticResource Text.Display}" Text="{Binding AnswersText}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="260" Margin="{StaticResource Gap.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Progress}" />
+                        <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding SeenText}" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding StreakText}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="400" Margin="{StaticResource Gap.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Readiness}" />
+                        <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding ReadinessText}" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding ReadinessHint}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.L}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Chart}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Stats.ChartHint}" Margin="{StaticResource Gap.Bottom.S}" />
+                    <c:DayChart Days="{Binding Days}" Height="180" BarBrush="{DynamicResource Brush.AccentSoft}" LineBrush="{DynamicResource Brush.Accent}"
+                                GridBrush="{DynamicResource Brush.Border}" Foreground="{DynamicResource Brush.TextMuted}" AutomationProperties.Name="{StaticResource S.Stats.Chart}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Visibility="{Binding Weak, Converter={StaticResource HasValueToVis}}" Margin="{StaticResource Gap.Bottom.L}">
+                <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Weak}" />
+                <ItemsControl ItemsSource="{Binding Weak}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Width="300" Margin="{StaticResource Gap.Card}" BorderBrush="{DynamicResource Brush.Flag}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding AccuracyText}" Style="{StaticResource Text.Muted}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Topics}" />
+            <ItemsControl ItemsSource="{Binding Topics}" Focusable="False" Margin="{StaticResource Gap.Bottom.L}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,5" AutomationProperties.Name="{Binding AutomationName}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Margin="0,0,12,0" />
+                            <ProgressBar Grid.Column="1" Value="{Binding Coverage, Mode=OneWay}" Maximum="100" Height="8" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding CountText}" Style="{StaticResource Text.Muted}" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="3" Text="{Binding AccuracyText}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Exams}" />
+            <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Stats.NoExams}" Visibility="{Binding Exams, Converter={StaticResource HasValueToVisInv}}" />
+            <ItemsControl ItemsSource="{Binding Exams}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="110" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Date}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Score}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Percent}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="3" Text="{Binding Duration}" Style="{StaticResource Text.Muted}" />
+                                <TextBlock Grid.Column="4" Text="{Binding Verdict}" FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Passed}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

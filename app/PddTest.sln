@@ -11,6 +11,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{705F0EB2
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PddTest.Core.Tests", "tests\PddTest.Core.Tests\PddTest.Core.Tests.csproj", "{1D247183-6EE9-48B3-A0C0-979FD3DBE5D3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PddTest.App", "src\PddTest.App\PddTest.App.csproj", "{A92950B9-412B-4F93-9057-DE482B944D93}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,9 +30,14 @@ Global
 		{1D247183-6EE9-48B3-A0C0-979FD3DBE5D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1D247183-6EE9-48B3-A0C0-979FD3DBE5D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1D247183-6EE9-48B3-A0C0-979FD3DBE5D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A92950B9-412B-4F93-9057-DE482B944D93}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A92950B9-412B-4F93-9057-DE482B944D93}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A92950B9-412B-4F93-9057-DE482B944D93}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A92950B9-412B-4F93-9057-DE482B944D93}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{D3941EBC-E3D2-4C07-A282-F0519B73E385} = {F838CFBF-8BF2-42F0-8932-90336CCC5668}
 		{1D247183-6EE9-48B3-A0C0-979FD3DBE5D3} = {705F0EB2-E5A1-4567-B84D-96B7055A1571}
+		{A92950B9-412B-4F93-9057-DE482B944D93} = {F838CFBF-8BF2-42F0-8932-90336CCC5668}
 	EndGlobalSection
 EndGlobal

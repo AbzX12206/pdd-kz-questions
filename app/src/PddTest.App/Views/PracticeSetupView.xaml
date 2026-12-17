@@ -1,0 +1,70 @@
+<UserControl x:Class="PddTest.App.Views.PracticeSetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="32,12">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Practice.Start}" Command="{Binding StartCommand}"
+                        IsEnabled="{Binding CanStart}" />
+                <TextBlock Text="{Binding MatchText}" VerticalAlignment="Center" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite" />
+            </DockPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="{StaticResource Pad.Page}" MaxWidth="1100" HorizontalAlignment="Left">
+                <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Mode.Practice}" />
+                <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Practice.Subtitle}" Margin="{StaticResource Gap.Bottom.L}" />
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="{StaticResource S.Practice.MarathonContinue}" Command="{Binding MarathonCommand}" CommandParameter="False" Margin="{StaticResource Gap.Right.S}"
+                                    Visibility="{Binding MarathonStarted, Converter={StaticResource BoolToVis}}" />
+                            <Button Content="{StaticResource S.Practice.MarathonStart}" Command="{Binding MarathonCommand}" CommandParameter="True" />
+                        </StackPanel>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <c:Icon Data="{StaticResource Icon.Practice}" Width="22" Height="22" Margin="0,0,8,0" Foreground="{DynamicResource Brush.Accent}" />
+                                <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0" Text="{StaticResource S.Mode.Marathon}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding MarathonText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <DockPanel Margin="{StaticResource Gap.Bottom.S}">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource Btn.Ghost}" Content="{StaticResource S.Practice.SelectAll}" Command="{Binding SelectAllCommand}" CommandParameter="True" />
+                        <Button Style="{StaticResource Btn.Ghost}" Content="{StaticResource S.Practice.SelectNone}" Command="{Binding SelectAllCommand}" CommandParameter="False" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Practice.Topics}" VerticalAlignment="Center" Margin="0" />
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding Topics}" Focusable="False" Margin="{StaticResource Gap.Bottom.L}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="340" Margin="0,0,12,8" Padding="12,8" Background="{DynamicResource Brush.Surface}" CornerRadius="{StaticResource Radius.M}"
+                                    BorderBrush="{DynamicResource Brush.Border}" BorderThickness="{DynamicResource Border.Width}">
+                                <CheckBox IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Name}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Style="{StaticResource Text.Muted}" Margin="8,0,0,0" />
+                                        <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                                    </DockPanel>
+                                </CheckBox>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Practice.Difficulty}" />
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox Content="{StaticResource S.Practice.Easy}" IsChecked="{Binding Difficulty1}" Margin="{StaticResource Gap.Right.M}" />
+                    <CheckBox Content="{StaticResource S.Practice.Medium}" IsChecked="{Binding Difficulty2}" Margin="{StaticResource Gap.Right.M}" />
+                    <CheckBox Content="{StaticResource S.Practice.Hard}" IsChecked="{Binding Difficulty3}" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

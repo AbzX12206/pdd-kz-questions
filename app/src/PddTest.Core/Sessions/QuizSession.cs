@@ -202,6 +202,22 @@ namespace PddTest.Core.Sessions
             }).ToList(),
         };
 
+        /// <summary>
+        /// Finished copy of some items of a session (same option order and chosen answers) for reviewing mistakes.
+        /// </summary>
+        public static QuizSession ReviewOf(QuizSession source, IEnumerable<int> indexes, IClock clock)
+        {
+            var picked = indexes.Where(i => i >= 0 && i < source.Items.Count).Select(i => source.Items[i]).ToList();
+            var s = new QuizSession(QuizMode.Review, picked.Select(i => (i.Question, i.Order)).ToList(), clock);
+            for (int i = 0; i < picked.Count; i++)
+            {
+                s.Items[i].SelectedOriginal = picked[i].SelectedOriginal;
+                s.Items[i].Flagged = picked[i].Flagged;
+            }
+            s.Finish();
+            return s;
+        }
+
         /// <summary>Rebuilds a session from a snapshot. Questions missing from the current base are dropped.</summary>
         public static QuizSession? FromSnapshot(SessionSnapshot snap, QuestionBank bank, OptionShuffler shuffler, IClock clock)
         {

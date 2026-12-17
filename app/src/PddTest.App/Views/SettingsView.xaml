@@ -1,0 +1,157 @@
+<UserControl x:Class="PddTest.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls">
+    <UserControl.Resources>
+        <Style x:Key="Row" TargetType="DockPanel">
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Width" Value="300" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,16,0" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="{StaticResource Pad.Page}" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Settings}" />
+
+            <!-- Appearance -->
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Settings.Appearance}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.Theme}" />
+                        <WrapPanel>
+                            <RadioButton Style="{StaticResource Chip}" GroupName="Theme" Content="{StaticResource S.Settings.ThemeSystem}" Margin="0,0,8,4"
+                                         IsChecked="{Binding SelectedTheme, Converter={StaticResource Equals}, ConverterParameter=System}" />
+                            <RadioButton Style="{StaticResource Chip}" GroupName="Theme" Content="{StaticResource S.Settings.ThemeLight}" Margin="0,0,8,4"
+                                         IsChecked="{Binding SelectedTheme, Converter={StaticResource Equals}, ConverterParameter=Light}" />
+                            <RadioButton Style="{StaticResource Chip}" GroupName="Theme" Content="{StaticResource S.Settings.ThemeDark}" Margin="0,0,8,4"
+                                         IsChecked="{Binding SelectedTheme, Converter={StaticResource Equals}, ConverterParameter=Dark}" />
+                            <RadioButton Style="{StaticResource Chip}" GroupName="Theme" Content="{StaticResource S.Settings.ThemeContrast}" Margin="0,0,8,4"
+                                         IsChecked="{Binding SelectedTheme, Converter={StaticResource Equals}, ConverterParameter=HighContrast}" />
+                        </WrapPanel>
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.TextScale}" />
+                        <ComboBox ItemsSource="{Binding TextScales}" SelectedItem="{Binding TextScale}" Width="140" HorizontalAlignment="Left" ItemStringFormat="{}{0}%"
+                                  AutomationProperties.Name="{StaticResource S.Settings.TextScale}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.Animations}" />
+                        <CheckBox IsChecked="{Binding Animations}" Content="{StaticResource S.Settings.AnimationsOn}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.LowEnd}" />
+                        <StackPanel>
+                            <WrapPanel>
+                                <RadioButton Style="{StaticResource Chip}" GroupName="LowEnd" Content="{StaticResource S.Settings.LowEndAuto}" Margin="0,0,8,4"
+                                             IsChecked="{Binding LowEnd, Converter={StaticResource Equals}, ConverterParameter=Auto}" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="LowEnd" Content="{StaticResource S.Settings.On}" Margin="0,0,8,4"
+                                             IsChecked="{Binding LowEnd, Converter={StaticResource Equals}, ConverterParameter=On}" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="LowEnd" Content="{StaticResource S.Settings.Off}" Margin="0,0,8,4"
+                                             IsChecked="{Binding LowEnd, Converter={StaticResource Equals}, ConverterParameter=Off}" />
+                            </WrapPanel>
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding LowEndAutoText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Exam -->
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Settings.Exam}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.ExamCount}" />
+                        <TextBox Text="{Binding ExamQuestionCount, UpdateSourceTrigger=LostFocus}" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="{StaticResource S.Settings.ExamCount}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.ExamMinutes}" />
+                        <TextBox Text="{Binding ExamMinutes, UpdateSourceTrigger=LostFocus}" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="{StaticResource S.Settings.ExamMinutes}" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.PassPercent}" />
+                        <TextBox Text="{Binding PassPercent, UpdateSourceTrigger=LostFocus}" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="{StaticResource S.Settings.PassPercent}" />
+                    </DockPanel>
+                    <CheckBox IsChecked="{Binding ShuffleOptions}" Content="{StaticResource S.Settings.Shuffle}" Margin="{StaticResource Gap.Bottom.S}" />
+                    <CheckBox IsChecked="{Binding ExamIncludeWithoutImage}" Content="{StaticResource S.Settings.IncludeWithoutImage}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Settings.IncludeWithoutImageHint}" TextWrapping="Wrap" Margin="28,2,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Pinned options -->
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Settings.Markers}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Settings.MarkersHint}" TextWrapping="Wrap" Margin="{StaticResource Gap.Bottom.S}" />
+                    <TextBox Text="{Binding MarkersText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="120" MaxHeight="220"
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{StaticResource S.Settings.Markers}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Common.Save}" Command="{Binding SaveMarkersCommand}" Margin="{StaticResource Gap.Right.S}" />
+                        <Button Content="{StaticResource S.Settings.MarkersDefault}" Command="{Binding ResetMarkersCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Media -->
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Nav.Media}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.MaxMedia}" />
+                        <TextBox Text="{Binding MaxMediaMegabytes, UpdateSourceTrigger=LostFocus}" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="{StaticResource S.Settings.MaxMedia}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Data -->
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Settings.Data}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Settings.DataHint}" TextWrapping="Wrap" Margin="{StaticResource Gap.Bottom.S}" />
+                    <WrapPanel>
+                        <Button Content="{StaticResource S.Settings.UpdateBase}" Command="{Binding UpdateBaseCommand}" Margin="0,0,8,8" />
+                        <Button Content="{StaticResource S.Settings.ResetBase}" Command="{Binding ResetBaseCommand}" Margin="0,0,8,8"
+                                Visibility="{Binding IsUserBase, Converter={StaticResource BoolToVis}}" />
+                        <Button Content="{StaticResource S.Settings.Backup}" Command="{Binding BackupNowCommand}" Margin="0,0,8,8" />
+                        <Button Content="{StaticResource S.Settings.OpenFolder}" Command="{Binding OpenDataFolderCommand}" Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.About.Title}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Version}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AppVersion}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Edition}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding BaseEdition}" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Count}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding BaseCount}" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Source}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding BaseSource}" />
+                        <TextBlock Grid.Row="4" Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Date}" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding BaseDate}" />
+                        <TextBlock Grid.Row="5" Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Folder}" />
+                        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding DataFolder, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0"
+                                 TextWrapping="Wrap" AutomationProperties.Name="{StaticResource S.About.Folder}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Offline}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.About.Licenses}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

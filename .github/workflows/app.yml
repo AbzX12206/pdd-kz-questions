@@ -1,0 +1,112 @@
+name: app
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - "data/**"
+      - ".github/workflows/app.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "data/**"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Unit tests
+        run: dotnet test app/tests/PddTest.Core.Tests -c Release --logger "trx;LogFileName=tests.trx" --results-directory "${{ runner.temp }}/tests"
+
+      - name: Build x64 and x86
+        shell: pwsh
+        run: |
+          foreach ($rid in "win-x64", "win-x86") {
+            dotnet build app/src/PddTest.App/PddTest.App.csproj -c Release -r $rid --no-self-contained -warnaserror
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Screenshots (x64)
+        id: shots
+        shell: pwsh
+        run: |
+          $exe  = "app/src/PddTest.App/bin/Release/net48/win-x64/PddTest.exe"
+          $data = Join-Path $env:RUNNER_TEMP "pdd-data"
+          $out  = Join-Path $env:RUNNER_TEMP "screenshots"
+          New-Item -ItemType Directory -Force $data, $out | Out-Null
+          $p = Start-Process -FilePath $exe -ArgumentList @("--data-dir", "`"$data`"", "--screenshots", "`"$out`"") -PassThru
+          if (-not $p.WaitForExit(15 * 60 * 1000)) {
+            $p.Kill()
+            "::error title=Screenshots::The app did not finish within 15 minutes"
+            $code = 99
+          } else { $code = $p.ExitCode }
+
+          # Every problem the app found becomes an annotation (binding errors, missing resources, exceptions).
+          $errors = Join-Path $out "errors.txt"
+          if (Test-Path $errors) {
+            Get-Content $errors -Encoding UTF8 | Where-Object { $_.Trim() } | Select-Object -First 60 | ForEach-Object {
+              $msg = $_.Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A')
+              if ($msg.Length -gt 900) { $msg = $msg.Substring(0, 900) + '…' }
+              "::error title=UI check::$msg"
+            }
+          }
+          Copy-Item (Join-Path $data "logs") (Join-Path $out "logs") -Recurse -ErrorAction SilentlyContinue
+
+          $index = Join-Path $out "index.txt"
+          $count = if (Test-Path $index) { (Get-Content $index).Count } else { 0 }
+          "## Screenshots: $count, exit code $code" >> $env:GITHUB_STEP_SUMMARY
+          if (Test-Path $errors) {
+            "``````" >> $env:GITHUB_STEP_SUMMARY
+            Get-Content $errors -Encoding UTF8 | Select-Object -First 100 >> $env:GITHUB_STEP_SUMMARY
+            "``````" >> $env:GITHUB_STEP_SUMMARY
+          }
+          if ($code -ne 0) { "::error title=Screenshots::Exit code $code (see errors.txt in the screenshots artifact)"; exit 1 }
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: warn
+
+      - name: Portable ZIP
+        if: always() && steps.shots.outcome != 'cancelled'
+        shell: pwsh
+        run: |
+          $version = "1.0.0"
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          foreach ($rid in "win-x64", "win-x86") {
+            $src = "app/src/PddTest.App/bin/Release/net48/$rid"
+            $stage = Join-Path $env:RUNNER_TEMP "stage-$rid/PddTest"
+            New-Item -ItemType Directory -Force $stage | Out-Null
+            Copy-Item "$src/*" $stage -Recurse -Exclude "*.pdb"
+            Copy-Item app/README.md $stage
+            Compress-Archive -Path $stage -DestinationPath (Join-Path $dist "PddTest-$version-$rid-portable.zip") -Force
+          }
+          Get-ChildItem $dist | ForEach-Object { "- $($_.Name): $([math]::Round($_.Length / 1MB, 1)) MB" >> $env:GITHUB_STEP_SUMMARY }
+
+      - name: Upload portable builds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable
+          path: ${{ runner.temp }}/dist
+          if-no-files-found: warn

@@ -1,14 +1,39 @@
 # «ПДД тест»: приложение для Windows 10/11 (C#, WPF, .NET Framework 4.8)
 
 Офлайн-тренажёр к теоретическому экзамену по ПДД РК на базе вопросов из `../data/questions.json`.
-Интерфейс только на казахском. Статус: готов `PddTest.Core` (логика и тесты), интерфейс в работе.
+Интерфейс только на казахском. Статус: готовы `PddTest.Core` (логика и тесты) и WPF-интерфейс `PddTest.App`;
+инсталлятор Inno Setup, FlaUI-тест, MANUAL.md и PERF.md — следующий этап.
 
 ## Сборка и тесты
 
 ```bash
-dotnet build PddTest.sln -c Release
 dotnet test tests/PddTest.Core.Tests
+dotnet build src/PddTest.App/PddTest.App.csproj -c Release -r win-x64   # или win-x86
 ```
+
+Сборка WPF-проекта работает и на Linux (`EnableWindowsTargeting`), запуск — только на Windows с .NET Framework 4.8.
+Готовый портативный вариант: содержимое `src/PddTest.App/bin/Release/net48/win-x64/` (`PddTest.exe`, `Data\`, DLL).
+
+### Параметры командной строки (для проверок)
+
+| Параметр | Что делает |
+|---|---|
+| `--data-dir ПАПКА` | данные (progress.db, media, logs) в этой папке вместо `%APPDATA%\PDDTest` |
+| `--theme Light\|Dark\|HighContrast` | принудительная тема при запуске |
+| `--screenshots ПАПКА` | режим CI: демо-прогресс во временной базе (использовать только с `--data-dir`), снимки всех экранов в трёх темах, при 150 % текста и в минимальном окне 960×640; ошибки привязок, ресурсов и исключения пишутся в `errors.txt`, код выхода 0 — ошибок нет |
+
+### CI
+
+`.github/workflows/app.yml` на `windows-latest`: юнит-тесты, сборка x64 и x86 с `-warnaserror`, прогон `--screenshots`
+(артефакт `screenshots`, каждая строка `errors.txt` превращается в аннотацию `::error`), портативные ZIP для x64 и x86
+(артефакт `portable`).
+
+### Строки интерфейса
+
+Все подписи — в `src/PddTest.App/Resources/Strings.kk.xaml`, файл генерируется из `tools/strings_kk.py`
+(правьте Python-файл и запускайте `python tools/strings_kk.py`). Тест `UiResourceTests` проверяет, что каждая
+используемая строка и каждый ресурс (`{StaticResource}`/`{DynamicResource}`) существуют, форматы строк корректны,
+ключ темы нигде не показывается, а цвета трёх тем проходят WCAG AA (текст 4,5:1, рамки и фокус 3:1).
 
 ## Порог сдачи экзамена
 
