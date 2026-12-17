@@ -1,0 +1,307 @@
+{
+  "topic": "voditel",
+  "reviewed": [
+    "voditel-001",
+    "voditel-003",
+    "voditel-004",
+    "voditel-005",
+    "voditel-006",
+    "voditel-008",
+    "voditel-009",
+    "voditel-010",
+    "voditel-011",
+    "voditel-012",
+    "voditel-013",
+    "voditel-014",
+    "voditel-015",
+    "voditel-016",
+    "voditel-017",
+    "voditel-019",
+    "voditel-021",
+    "voditel-022",
+    "voditel-023",
+    "voditel-024",
+    "voditel-025",
+    "voditel-028",
+    "voditel-029",
+    "voditel-031",
+    "voditel-032",
+    "voditel-033",
+    "voditel-034",
+    "voditel-035",
+    "voditel-036",
+    "voditel-037",
+    "voditel-040",
+    "voditel-041",
+    "voditel-042",
+    "voditel-044",
+    "voditel-048",
+    "voditel-049",
+    "voditel-050",
+    "voditel-051",
+    "voditel-052",
+    "voditel-055",
+    "voditel-057",
+    "voditel-060",
+    "voditel-062",
+    "voditel-064",
+    "voditel-067",
+    "voditel-068",
+    "voditel-069",
+    "voditel-072",
+    "voditel-073",
+    "voditel-075"
+  ],
+  "results": [
+    {
+      "id": "voditel-001",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-003",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-004",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-005",
+      "result": "fixed",
+      "note": "fixed: wrong option \"Халықаралық жүргізуші куәлігін\" was defensible (an international permit issued in KZ is also exempt); replaced with a clearly wrong option"
+    },
+    {
+      "id": "voditel-006",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-008",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-009",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-010",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-011",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-012",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-013",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-014",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-015",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-016",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-017",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-019",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-021",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-022",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-023",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-024",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-025",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-028",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-029",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-031",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-032",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-033",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-034",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-035",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-036",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-037",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-040",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-041",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-042",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-044",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-048",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-049",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-050",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-051",
+      "result": "fixed",
+      "note": "fixed: Russian loanword \"тент\" in a wrong option replaced with \"жабын\""
+    },
+    {
+      "id": "voditel-052",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-055",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-057",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-060",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-062",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-064",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-067",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-068",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-069",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-072",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-073",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "voditel-075",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    }
+  ]
+}
