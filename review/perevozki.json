@@ -1,0 +1,241 @@
+{
+  "topic": "perevozki",
+  "reviewed": [
+    "perevozki-001",
+    "perevozki-002",
+    "perevozki-003",
+    "perevozki-004",
+    "perevozki-005",
+    "perevozki-006",
+    "perevozki-007",
+    "perevozki-009",
+    "perevozki-010",
+    "perevozki-011",
+    "perevozki-012",
+    "perevozki-014",
+    "perevozki-015",
+    "perevozki-020",
+    "perevozki-021",
+    "perevozki-023",
+    "perevozki-026",
+    "perevozki-027",
+    "perevozki-028",
+    "perevozki-029",
+    "perevozki-032",
+    "perevozki-033",
+    "perevozki-034",
+    "perevozki-035",
+    "perevozki-036",
+    "perevozki-037",
+    "perevozki-039",
+    "perevozki-040",
+    "perevozki-042",
+    "perevozki-044",
+    "perevozki-046",
+    "perevozki-048",
+    "perevozki-049",
+    "perevozki-052",
+    "perevozki-053",
+    "perevozki-054",
+    "perevozki-055",
+    "perevozki-056",
+    "perevozki-059"
+  ],
+  "results": [
+    {
+      "id": "perevozki-001",
+      "result": "ok",
+      "note": "ok; п. 151 says 'жиырма бес жастағы', question reads it as minimum age, acceptable"
+    },
+    {
+      "id": "perevozki-002",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-003",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-004",
+      "result": "ok",
+      "note": "ok; wording '«D» кіші санаты' copied from п. 151 (official text names the 9-16 seat subcategory this way)"
+    },
+    {
+      "id": "perevozki-005",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-006",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-007",
+      "result": "ok",
+      "note": "ok; wording '«D» кіші санаты' copied from п. 151 (official text names the 9-16 seat subcategory this way)"
+    },
+    {
+      "id": "perevozki-009",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-010",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-011",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-012",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-014",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-015",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-020",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-021",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-023",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-026",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-027",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-028",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-029",
+      "result": "fixed",
+      "note": "explanation only restated that п. 157 sets rules for children under 12; rewritten to state the actual requirement from п. 157 2)"
+    },
+    {
+      "id": "perevozki-032",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-033",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-034",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-035",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-036",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-037",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-039",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-040",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-042",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-044",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-046",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-048",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-049",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-052",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-053",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-054",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-055",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-056",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "perevozki-059",
+      "result": "ok",
+      "note": "checked against text, matches"
+    }
+  ]
+}
