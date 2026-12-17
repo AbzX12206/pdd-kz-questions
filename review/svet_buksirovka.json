@@ -1,0 +1,265 @@
+{
+  "topic": "svet_buksirovka",
+  "reviewed": [
+    "svet_buksirovka-001",
+    "svet_buksirovka-002",
+    "svet_buksirovka-003",
+    "svet_buksirovka-004",
+    "svet_buksirovka-005",
+    "svet_buksirovka-007",
+    "svet_buksirovka-009",
+    "svet_buksirovka-011",
+    "svet_buksirovka-015",
+    "svet_buksirovka-017",
+    "svet_buksirovka-018",
+    "svet_buksirovka-019",
+    "svet_buksirovka-023",
+    "svet_buksirovka-024",
+    "svet_buksirovka-025",
+    "svet_buksirovka-026",
+    "svet_buksirovka-027",
+    "svet_buksirovka-028",
+    "svet_buksirovka-029",
+    "svet_buksirovka-030",
+    "svet_buksirovka-031",
+    "svet_buksirovka-036",
+    "svet_buksirovka-038",
+    "svet_buksirovka-039",
+    "svet_buksirovka-041",
+    "svet_buksirovka-042",
+    "svet_buksirovka-043",
+    "svet_buksirovka-044",
+    "svet_buksirovka-045",
+    "svet_buksirovka-046",
+    "svet_buksirovka-047",
+    "svet_buksirovka-048",
+    "svet_buksirovka-049",
+    "svet_buksirovka-050",
+    "svet_buksirovka-051",
+    "svet_buksirovka-052",
+    "svet_buksirovka-053",
+    "svet_buksirovka-054",
+    "svet_buksirovka-055",
+    "svet_buksirovka-058",
+    "svet_buksirovka-060",
+    "svet_buksirovka-062",
+    "svet_buksirovka-061"
+  ],
+  "results": [
+    {
+      "id": "svet_buksirovka-001",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-002",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-003",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-004",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-005",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-007",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-009",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-011",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-015",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-017",
+      "result": "ok",
+      "note": "ok; п. 130 sends to п. 44-45 (hazard lights + warning sign), refs fit"
+    },
+    {
+      "id": "svet_buksirovka-018",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-019",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-023",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-024",
+      "result": "fixed",
+      "note": "option 6 'Тек жүк автомобильдерінің жүргізушілері түнде' nearly duplicated option 2; replaced with a distinct wrong option"
+    },
+    {
+      "id": "svet_buksirovka-025",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-026",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-027",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-028",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-029",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-030",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-031",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-036",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-038",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-039",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-041",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-042",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-043",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-044",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-045",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-046",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-047",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-048",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-049",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-050",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-051",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-052",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-053",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-054",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-055",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-058",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-060",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-062",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "svet_buksirovka-061",
+      "result": "ok",
+      "note": "not in sample, read in passing: fact supported, but the source line for sign 3.7 is in Russian, not Kazakh (source issue, question itself fine)"
+    }
+  ]
+}
