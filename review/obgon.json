@@ -1,0 +1,211 @@
+{
+  "topic": "obgon",
+  "reviewed": [
+    "obgon-001",
+    "obgon-002",
+    "obgon-003",
+    "obgon-005",
+    "obgon-006",
+    "obgon-009",
+    "obgon-010",
+    "obgon-011",
+    "obgon-012",
+    "obgon-013",
+    "obgon-015",
+    "obgon-017",
+    "obgon-019",
+    "obgon-025",
+    "obgon-026",
+    "obgon-027",
+    "obgon-029",
+    "obgon-031",
+    "obgon-033",
+    "obgon-034",
+    "obgon-037",
+    "obgon-038",
+    "obgon-041",
+    "obgon-044",
+    "obgon-047",
+    "obgon-051",
+    "obgon-052",
+    "obgon-054",
+    "obgon-055",
+    "obgon-057",
+    "obgon-058",
+    "obgon-059",
+    "obgon-060",
+    "obgon-061"
+  ],
+  "results": [
+    {
+      "id": "obgon-001",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-002",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-003",
+      "result": "fixed",
+      "note": "п. 2 52) defines озып шығу relative to the adjacent lane; with three lanes the right lane is not adjacent to the left one, so changed to the middle (adjacent) lane"
+    },
+    {
+      "id": "obgon-005",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-006",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-009",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-010",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-011",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-012",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-013",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-015",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-017",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-019",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-025",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-026",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-027",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-029",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-031",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-033",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-034",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-037",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-038",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-041",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-044",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-047",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-051",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-052",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-054",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-055",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-057",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-058",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-059",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-060",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "obgon-061",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    }
+  ]
+}
