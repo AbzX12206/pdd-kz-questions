@@ -1,0 +1,241 @@
+{
+  "topic": "skorost",
+  "reviewed": [
+    "skorost-001",
+    "skorost-002",
+    "skorost-003",
+    "skorost-004",
+    "skorost-006",
+    "skorost-007",
+    "skorost-011",
+    "skorost-012",
+    "skorost-013",
+    "skorost-014",
+    "skorost-015",
+    "skorost-016",
+    "skorost-017",
+    "skorost-018",
+    "skorost-021",
+    "skorost-023",
+    "skorost-024",
+    "skorost-025",
+    "skorost-026",
+    "skorost-027",
+    "skorost-028",
+    "skorost-029",
+    "skorost-030",
+    "skorost-032",
+    "skorost-033",
+    "skorost-034",
+    "skorost-037",
+    "skorost-039",
+    "skorost-040",
+    "skorost-041",
+    "skorost-042",
+    "skorost-043",
+    "skorost-044",
+    "skorost-045",
+    "skorost-048",
+    "skorost-052",
+    "skorost-053",
+    "skorost-054",
+    "skorost-056"
+  ],
+  "results": [
+    {
+      "id": "skorost-001",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-002",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-003",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-004",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-006",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-007",
+      "result": "ok",
+      "note": "ok; 90 km/h cap of п. 73 (new edition) matches"
+    },
+    {
+      "id": "skorost-011",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-012",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-013",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-014",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-015",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-016",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-017",
+      "result": "fixed",
+      "note": "applies_to: a truck with max mass <=3.5 t is category B, not C1 (C1 is above 3.5 t); removed C1"
+    },
+    {
+      "id": "skorost-018",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-021",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-023",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-024",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-025",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-026",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-027",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-028",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-029",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-030",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-032",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-033",
+      "result": "fixed",
+      "note": "applies_to: a truck with max mass <=3.5 t is category B, not C1 (C1 is above 3.5 t); removed C1"
+    },
+    {
+      "id": "skorost-034",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-037",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-039",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-040",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-041",
+      "result": "ok",
+      "note": "ok; source Негізгі ережелер 9 refers to non-existent \"10.3-тармақ\" (old numbering), question paraphrases it as \"Қағидаларда айқындалған\", acceptable"
+    },
+    {
+      "id": "skorost-042",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-043",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-044",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-045",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-048",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-052",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-053",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-054",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    },
+    {
+      "id": "skorost-056",
+      "result": "ok",
+      "note": "checked against source text: correct answer, distractors, explanation, rule_ref fine"
+    }
+  ]
+}
