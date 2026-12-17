@@ -1,0 +1,163 @@
+{
+  "topic": "spec_uchastniki",
+  "reviewed": [
+    "spec_uchastniki-001",
+    "spec_uchastniki-002",
+    "spec_uchastniki-003",
+    "spec_uchastniki-004",
+    "spec_uchastniki-008",
+    "spec_uchastniki-009",
+    "spec_uchastniki-011",
+    "spec_uchastniki-013",
+    "spec_uchastniki-015",
+    "spec_uchastniki-020",
+    "spec_uchastniki-022",
+    "spec_uchastniki-023",
+    "spec_uchastniki-026",
+    "spec_uchastniki-028",
+    "spec_uchastniki-029",
+    "spec_uchastniki-030",
+    "spec_uchastniki-032",
+    "spec_uchastniki-033",
+    "spec_uchastniki-035",
+    "spec_uchastniki-037",
+    "spec_uchastniki-038",
+    "spec_uchastniki-039",
+    "spec_uchastniki-040",
+    "spec_uchastniki-042",
+    "spec_uchastniki-043",
+    "spec_uchastniki-045"
+  ],
+  "results": [
+    {
+      "id": "spec_uchastniki-001",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-002",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-003",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-004",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-008",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-009",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-011",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-013",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-015",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-020",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-022",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-023",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-026",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-028",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-029",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-030",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-032",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-033",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-035",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-037",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-038",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-039",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-040",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-042",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-043",
+      "result": "ok",
+      "note": "checked against text, matches"
+    },
+    {
+      "id": "spec_uchastniki-045",
+      "result": "ok",
+      "note": "checked against text, matches"
+    }
+  ]
+}
