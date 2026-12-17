@@ -1,0 +1,193 @@
+{
+  "topic": "razmetka",
+  "reviewed": [
+    "razmetka-002",
+    "razmetka-004",
+    "razmetka-007",
+    "razmetka-008",
+    "razmetka-013",
+    "razmetka-015",
+    "razmetka-016",
+    "razmetka-022",
+    "razmetka-028",
+    "razmetka-029",
+    "razmetka-032",
+    "razmetka-034",
+    "razmetka-035",
+    "razmetka-037",
+    "razmetka-038",
+    "razmetka-042",
+    "razmetka-052",
+    "razmetka-056",
+    "razmetka-058",
+    "razmetka-060",
+    "razmetka-062",
+    "razmetka-063",
+    "razmetka-066",
+    "razmetka-069",
+    "razmetka-070",
+    "razmetka-072",
+    "razmetka-074",
+    "razmetka-075",
+    "razmetka-076",
+    "razmetka-077",
+    "razmetka-078"
+  ],
+  "results": [
+    {
+      "id": "razmetka-002",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-004",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-007",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-008",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-013",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-015",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-016",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-022",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-028",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-029",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-032",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-034",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-035",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-037",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-038",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-042",
+      "result": "fixed",
+      "note": "Question wording \"тоқтатуға мүлдем болмайтын\" replaced with official 1.4 term \"тоқтауға тыйым салынған\"."
+    },
+    {
+      "id": "razmetka-052",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-056",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-058",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-060",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-062",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-063",
+      "result": "fixed",
+      "note": "Correct option omitted \"айналып өту\" (text: after overtaking or going around); question wording \"сызығының тұтас бөлігі\" made clearer."
+    },
+    {
+      "id": "razmetka-066",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-069",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-070",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-072",
+      "result": "ok",
+      "note": "Correct by the general sentence at end of marking ch.1; that sentence has no code, so ref 2-қосымша, 1.11 (nearest valid ref) kept."
+    },
+    {
+      "id": "razmetka-074",
+      "result": "ok",
+      "note": "Correct; general colour sentence has no own code, ref 1.1 kept as nearest valid ref."
+    },
+    {
+      "id": "razmetka-075",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-076",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "razmetka-077",
+      "result": "ok",
+      "note": "Correct; vertical-marking intro sentence has no own code, ref 2.1 kept as nearest valid ref."
+    },
+    {
+      "id": "razmetka-078",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    }
+  ]
+}
