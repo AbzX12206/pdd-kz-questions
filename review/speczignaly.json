@@ -1,0 +1,217 @@
+{
+  "topic": "speczignaly",
+  "reviewed": [
+    "speczignaly-001",
+    "speczignaly-002",
+    "speczignaly-003",
+    "speczignaly-004",
+    "speczignaly-007",
+    "speczignaly-009",
+    "speczignaly-011",
+    "speczignaly-012",
+    "speczignaly-013",
+    "speczignaly-014",
+    "speczignaly-015",
+    "speczignaly-016",
+    "speczignaly-017",
+    "speczignaly-018",
+    "speczignaly-019",
+    "speczignaly-020",
+    "speczignaly-021",
+    "speczignaly-023",
+    "speczignaly-026",
+    "speczignaly-029",
+    "speczignaly-030",
+    "speczignaly-034",
+    "speczignaly-035",
+    "speczignaly-036",
+    "speczignaly-038",
+    "speczignaly-039",
+    "speczignaly-040",
+    "speczignaly-041",
+    "speczignaly-043",
+    "speczignaly-044",
+    "speczignaly-045",
+    "speczignaly-046",
+    "speczignaly-048",
+    "speczignaly-053",
+    "speczignaly-054"
+  ],
+  "results": [
+    {
+      "id": "speczignaly-001",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-002",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-003",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-004",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-007",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-009",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-011",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-012",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-013",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-014",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-015",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-016",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-017",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-018",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-019",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-020",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-021",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-023",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-026",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-029",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-030",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-034",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-035",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-036",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-038",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-039",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-040",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-041",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-043",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-044",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-045",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-046",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-048",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-053",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    },
+    {
+      "id": "speczignaly-054",
+      "result": "ok",
+      "note": "checked against text, no issues"
+    }
+  ]
+}
