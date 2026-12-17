@@ -1,0 +1,145 @@
+{
+  "topic": "avtomagistrali",
+  "reviewed": [
+    "avtomagistrali-001",
+    "avtomagistrali-003",
+    "avtomagistrali-004",
+    "avtomagistrali-005",
+    "avtomagistrali-006",
+    "avtomagistrali-007",
+    "avtomagistrali-008",
+    "avtomagistrali-009",
+    "avtomagistrali-011",
+    "avtomagistrali-013",
+    "avtomagistrali-014",
+    "avtomagistrali-016",
+    "avtomagistrali-019",
+    "avtomagistrali-020",
+    "avtomagistrali-022",
+    "avtomagistrali-023",
+    "avtomagistrali-024",
+    "avtomagistrali-026",
+    "avtomagistrali-028",
+    "avtomagistrali-029",
+    "avtomagistrali-030",
+    "avtomagistrali-031",
+    "avtomagistrali-032"
+  ],
+  "results": [
+    {
+      "id": "avtomagistrali-001",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-003",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-004",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-005",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-006",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-007",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-008",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-009",
+      "result": "fixed",
+      "note": "wrong option 0 'yes, if on the right lane' just repeated the premise; replaced with 'yes, if only a short distance'"
+    },
+    {
+      "id": "avtomagistrali-011",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-013",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-014",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-016",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-019",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-020",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-022",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-023",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-024",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-026",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-028",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-029",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-030",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-031",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "avtomagistrali-032",
+      "result": "ok",
+      "note": "checked against cited text"
+    }
+  ]
+}
