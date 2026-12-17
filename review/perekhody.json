@@ -1,0 +1,163 @@
+{
+  "topic": "perekhody",
+  "reviewed": [
+    "perekhody-001",
+    "perekhody-002",
+    "perekhody-003",
+    "perekhody-006",
+    "perekhody-007",
+    "perekhody-008",
+    "perekhody-009",
+    "perekhody-011",
+    "perekhody-016",
+    "perekhody-018",
+    "perekhody-021",
+    "perekhody-024",
+    "perekhody-025",
+    "perekhody-026",
+    "perekhody-027",
+    "perekhody-028",
+    "perekhody-029",
+    "perekhody-030",
+    "perekhody-031",
+    "perekhody-032",
+    "perekhody-033",
+    "perekhody-035",
+    "perekhody-036",
+    "perekhody-039",
+    "perekhody-040",
+    "perekhody-041"
+  ],
+  "results": [
+    {
+      "id": "perekhody-001",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-002",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-003",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-006",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-007",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-008",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-009",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-011",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-016",
+      "result": "fixed",
+      "note": "Removed \"111-тармақ бойынша\" from question; wording aligned with п.111 (есік жағынан); explanation reworded."
+    },
+    {
+      "id": "perekhody-018",
+      "result": "fixed",
+      "note": "Removed \"112-тармақ бойынша\" from question; explanation now gives full п.112 requirement."
+    },
+    {
+      "id": "perekhody-021",
+      "result": "ok",
+      "note": "Correct per п.125. Kept \"125-тармақ бойынша\" in the question: without it the question is ambiguous (trams also have priority at some intersections)."
+    },
+    {
+      "id": "perekhody-024",
+      "result": "needs_review",
+      "note": "Source contradiction: sign 5.9 says the lane is also for M3 vehicles, but п.126 (Kazakh text, ed. 27.04.2026) literally says movement of \"қоғамдық көліктерден басқа ... және М3 санатындағы өзге де көлік құралдарының\" is not allowed, i.e. reads as banning other M3. Cannot settle from text."
+    },
+    {
+      "id": "perekhody-025",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-026",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-027",
+      "result": "fixed",
+      "note": "Removed paragraph number from question; explanation reworded."
+    },
+    {
+      "id": "perekhody-028",
+      "result": "fixed",
+      "note": "Removed paragraph number from question (added \"Елді мекенде\"); explanation reworded."
+    },
+    {
+      "id": "perekhody-029",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-030",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-031",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-032",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-033",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-035",
+      "result": "fixed",
+      "note": "Question referred only to \"107-тармақтағы талап\"; wrote the requirement out so it is answerable without paragraph numbers."
+    },
+    {
+      "id": "perekhody-036",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-039",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-040",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "perekhody-041",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    }
+  ]
+}
