@@ -1,0 +1,109 @@
+{
+  "topic": "zhilye_zony",
+  "reviewed": [
+    "zhilye_zony-001",
+    "zhilye_zony-002",
+    "zhilye_zony-003",
+    "zhilye_zony-004",
+    "zhilye_zony-009",
+    "zhilye_zony-010",
+    "zhilye_zony-012",
+    "zhilye_zony-013",
+    "zhilye_zony-014",
+    "zhilye_zony-015",
+    "zhilye_zony-016",
+    "zhilye_zony-017",
+    "zhilye_zony-018",
+    "zhilye_zony-019",
+    "zhilye_zony-021",
+    "zhilye_zony-023",
+    "zhilye_zony-024"
+  ],
+  "results": [
+    {
+      "id": "zhilye_zony-001",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-002",
+      "result": "fixed",
+      "note": "wrong option 'go around pedestrian on the left' was defensible; replaced with driving onto the sidewalk (clearly wrong, п. 122 2), 7))"
+    },
+    {
+      "id": "zhilye_zony-003",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-004",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-009",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-010",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-012",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-013",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-014",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-015",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-016",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-017",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-018",
+      "result": "fixed",
+      "note": "question was a verbless fragment; rephrased into a natural full sentence"
+    },
+    {
+      "id": "zhilye_zony-019",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-021",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-023",
+      "result": "ok",
+      "note": "checked against cited text"
+    },
+    {
+      "id": "zhilye_zony-024",
+      "result": "ok",
+      "note": "checked against cited text"
+    }
+  ]
+}
