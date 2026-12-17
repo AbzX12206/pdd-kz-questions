@@ -1,0 +1,175 @@
+{
+  "topic": "dtp_pomosch",
+  "reviewed": [
+    "dtp_pomosch-001",
+    "dtp_pomosch-003",
+    "dtp_pomosch-004",
+    "dtp_pomosch-005",
+    "dtp_pomosch-006",
+    "dtp_pomosch-007",
+    "dtp_pomosch-009",
+    "dtp_pomosch-010",
+    "dtp_pomosch-011",
+    "dtp_pomosch-012",
+    "dtp_pomosch-014",
+    "dtp_pomosch-015",
+    "dtp_pomosch-016",
+    "dtp_pomosch-017",
+    "dtp_pomosch-018",
+    "dtp_pomosch-019",
+    "dtp_pomosch-020",
+    "dtp_pomosch-024",
+    "dtp_pomosch-025",
+    "dtp_pomosch-026",
+    "dtp_pomosch-030",
+    "dtp_pomosch-031",
+    "dtp_pomosch-033",
+    "dtp_pomosch-035",
+    "dtp_pomosch-036",
+    "dtp_pomosch-038",
+    "dtp_pomosch-040",
+    "dtp_pomosch-041"
+  ],
+  "results": [
+    {
+      "id": "dtp_pomosch-001",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-003",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-004",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-005",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-006",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-007",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-009",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-010",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-011",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-012",
+      "result": "fixed",
+      "note": "fixed: Russian word \"запас\" in a wrong option replaced with \"қосалқы дөңгелек\""
+    },
+    {
+      "id": "dtp_pomosch-014",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-015",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-016",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-017",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-018",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-019",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-020",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-024",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-025",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-026",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-030",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-031",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-033",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-035",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-036",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-038",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-040",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    },
+    {
+      "id": "dtp_pomosch-041",
+      "result": "ok",
+      "note": "correct answer, distractors, explanation and rule_ref match the source text"
+    }
+  ]
+}
