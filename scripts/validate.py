@@ -114,7 +114,7 @@ def check_item(q, cfg, refs, glossary_avoid, rep: Report):
     text = " ".join([q["question"], *opts, q["explanation"]])
     low = text.lower()
     for kw in cfg["forbidden_keywords"]:
-        if kw.lower() in low:
+        if re.search(rf"(?<!\w){re.escape(kw.lower())}", low):
             rep.err(f"{qid}: forbidden keyword '{kw}' (fines and penalties are out of scope)")
     for bad, good in glossary_avoid:
         if re.search(rf"(?<![\w-]){re.escape(bad)}", low):
