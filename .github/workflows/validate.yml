@@ -1,0 +1,22 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild questions.json from parts and check it is up to date
+        run: |
+          python scripts/build.py
+          git diff --exit-code data/questions.json
+      - name: Validate
+        run: python scripts/validate.py
+      - name: Stats
+        run: python scripts/stats.py >> "$GITHUB_STEP_SUMMARY"

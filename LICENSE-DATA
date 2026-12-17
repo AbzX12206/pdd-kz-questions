@@ -1,0 +1,20 @@
+Data license: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+The question base and related data in this repository (data/questions.json, data/parts/,
+data/signs.json, data/glossary_kk.json, data/config.json, review/) are licensed under
+CC BY-SA 4.0.
+
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Summary:        https://creativecommons.org/licenses/by-sa/4.0/
+
+You are free to share and adapt the material for any purpose, even commercially,
+as long as you give appropriate credit ("pdd-kz-questions contributors"), provide a link
+to the license, indicate if changes were made, and distribute your contributions under
+the same license.
+
+Exception: data/sources/pdd_text_kk.md is a verbatim copy of the official text of the
+Rules of the Road of the Republic of Kazakhstan (Order of the Minister of Internal Affairs
+No. 534 of 30.06.2023), taken from https://adilet.zan.kz/kaz/docs/V2300033003.
+Official legal acts are not objects of copyright under the law of the Republic of Kazakhstan
+(Law "On Copyright and Related Rights", Art. 8). It is included only as the source of
+reference and is not covered by CC BY-SA 4.0.
