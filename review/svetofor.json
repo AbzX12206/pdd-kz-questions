@@ -1,0 +1,271 @@
+{
+  "topic": "svetofor",
+  "reviewed": [
+    "svetofor-001",
+    "svetofor-002",
+    "svetofor-003",
+    "svetofor-004",
+    "svetofor-005",
+    "svetofor-006",
+    "svetofor-007",
+    "svetofor-008",
+    "svetofor-010",
+    "svetofor-011",
+    "svetofor-016",
+    "svetofor-019",
+    "svetofor-021",
+    "svetofor-022",
+    "svetofor-025",
+    "svetofor-026",
+    "svetofor-027",
+    "svetofor-028",
+    "svetofor-029",
+    "svetofor-031",
+    "svetofor-032",
+    "svetofor-033",
+    "svetofor-034",
+    "svetofor-035",
+    "svetofor-038",
+    "svetofor-039",
+    "svetofor-042",
+    "svetofor-044",
+    "svetofor-045",
+    "svetofor-046",
+    "svetofor-050",
+    "svetofor-052",
+    "svetofor-053",
+    "svetofor-054",
+    "svetofor-055",
+    "svetofor-056",
+    "svetofor-057",
+    "svetofor-058",
+    "svetofor-060",
+    "svetofor-064",
+    "svetofor-065",
+    "svetofor-067",
+    "svetofor-070",
+    "svetofor-072"
+  ],
+  "results": [
+    {
+      "id": "svetofor-001",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-002",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-003",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-004",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-005",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-006",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-007",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-008",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-010",
+      "result": "needs_review",
+      "note": "Source п.24 2) garbled: says the digital board shows time \"до зажигания зелёного\" inside the flashing-green subpoint (meaning is likely time until end of green). Status already needs_review; kept."
+    },
+    {
+      "id": "svetofor-011",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-016",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-019",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-021",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-022",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-025",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-026",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-027",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-028",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-029",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-031",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-032",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-033",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-034",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-035",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-038",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-039",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-042",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-044",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-045",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-046",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-050",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-052",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-053",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-054",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-055",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-056",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-057",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-058",
+      "result": "ok",
+      "note": "Correct. Note: п.36 source writes the stop-line sign as \"5.3.3\" (typo), the sign is 5.33; question uses 5.33 correctly."
+    },
+    {
+      "id": "svetofor-060",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-064",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-065",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-067",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-070",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    },
+    {
+      "id": "svetofor-072",
+      "result": "ok",
+      "note": "Checked against cited text: answer, distractors, explanation, ref correct."
+    }
+  ]
+}
