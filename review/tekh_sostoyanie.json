@@ -1,0 +1,145 @@
+{
+  "topic": "tekh_sostoyanie",
+  "reviewed": [
+    "tekh_sostoyanie-001",
+    "tekh_sostoyanie-004",
+    "tekh_sostoyanie-008",
+    "tekh_sostoyanie-009",
+    "tekh_sostoyanie-010",
+    "tekh_sostoyanie-011",
+    "tekh_sostoyanie-012",
+    "tekh_sostoyanie-013",
+    "tekh_sostoyanie-015",
+    "tekh_sostoyanie-017",
+    "tekh_sostoyanie-019",
+    "tekh_sostoyanie-020",
+    "tekh_sostoyanie-021",
+    "tekh_sostoyanie-024",
+    "tekh_sostoyanie-025",
+    "tekh_sostoyanie-026",
+    "tekh_sostoyanie-028",
+    "tekh_sostoyanie-029",
+    "tekh_sostoyanie-030",
+    "tekh_sostoyanie-031",
+    "tekh_sostoyanie-032",
+    "tekh_sostoyanie-033",
+    "tekh_sostoyanie-034"
+  ],
+  "results": [
+    {
+      "id": "tekh_sostoyanie-001",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-004",
+      "result": "fixed",
+      "note": "Removed Russian loanword \"(шипі бар)\"; official term is \"тиектелген\"."
+    },
+    {
+      "id": "tekh_sostoyanie-008",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-009",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-010",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-011",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-012",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-013",
+      "result": "ok",
+      "note": "Value 10° readable though the steering-play table in source is garbled."
+    },
+    {
+      "id": "tekh_sostoyanie-015",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-017",
+      "result": "fixed",
+      "note": "Correct option made precise: marking per ch.7 = hazard lights AND warning triangle (п.130 -> п.44, 45), not only \"авариялық сигнал\"."
+    },
+    {
+      "id": "tekh_sostoyanie-019",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-020",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-021",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-024",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-025",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-026",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-028",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-029",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-030",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-031",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-032",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-033",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    },
+    {
+      "id": "tekh_sostoyanie-034",
+      "result": "ok",
+      "note": "Matches source text; options and ref correct."
+    }
+  ]
+}
