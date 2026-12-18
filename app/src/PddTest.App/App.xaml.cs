@@ -24,12 +24,14 @@ namespace PddTest.App
         private ProgressStore? _store;
 
         public static string? ScreenshotDir { get; private set; }
+        public static string? PerfFile { get; private set; }
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
             string? dataDir = Arg(e.Args, "--data-dir");
             ScreenshotDir = Arg(e.Args, "--screenshots");
+            PerfFile = Arg(e.Args, "--perf");
             string? theme = Arg(e.Args, "--theme");
 
             AppPaths paths;
@@ -173,6 +175,11 @@ namespace PddTest.App
                 {
                     var runner = new ScreenshotRunner(_services!, ScreenshotDir, _log);
                     int code = await runner.Run();
+                    Shutdown(code);
+                }
+                else if (PerfFile != null)
+                {
+                    int code = await new PerfRunner(_services!, PerfFile, _log).Run();
                     Shutdown(code);
                 }
             }

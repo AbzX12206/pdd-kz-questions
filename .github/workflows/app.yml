@@ -100,6 +100,40 @@ jobs:
           dotnet test app/tests/PddTest.UiTests -c Release --logger "console;verbosity=detailed" --logger "trx;LogFileName=ui.trx" --results-directory "${{ runner.temp }}/uitests"
           if ($LASTEXITCODE -ne 0) { "::error title=UI test::FlaUI scenario failed (see the log)"; exit 1 }
 
+      # ТЗ section 10: start-up, idle memory, switching questions (3 runs per architecture, fresh data folder each).
+      - name: Performance (--perf)
+        if: always() && steps.shots.outcome != 'cancelled'
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "perf"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          "## Performance (this CI machine)" >> $env:GITHUB_STEP_SUMMARY
+          "| run | startup ms | idle working set MB | idle private MB | switch median ms | switch p95 ms | switch max ms |" >> $env:GITHUB_STEP_SUMMARY
+          "|---|---|---|---|---|---|---|" >> $env:GITHUB_STEP_SUMMARY
+          foreach ($rid in "win-x64", "win-x86") {
+            $exe = (Resolve-Path "app/src/PddTest.App/bin/Release/net48/$rid/PddTest.exe").Path
+            foreach ($n in 1..3) {
+              $data = Join-Path $env:RUNNER_TEMP "perf-data-$rid-$n"
+              $file = Join-Path $out "$rid-$n.txt"
+              $p = Start-Process -FilePath $exe -ArgumentList @("--data-dir", "`"$data`"", "--perf", "`"$file`"") -PassThru
+              if (-not $p.WaitForExit(120000)) { $p.Kill(); "::error title=Perf::$rid run $n did not finish"; continue }
+              if (-not (Test-Path $file)) { "::error title=Perf::$rid run $n wrote no results"; continue }
+              $v = @{}
+              Get-Content $file | ForEach-Object { $k, $val = $_ -split ': ', 2; $v[$k] = $val }
+              if ($v["error"]) { "::error title=Perf::$rid run ${n}: $($v['error'])" }
+              "| $rid #$n | $($v['startup_ms']) | $($v['idle_working_set_mb']) | $($v['idle_private_mb']) | $($v['switch_median_ms']) | $($v['switch_p95_ms']) | $($v['switch_max_ms']) |" >> $env:GITHUB_STEP_SUMMARY
+            }
+          }
+          Get-Content (Join-Path $out "win-x64-1.txt") | Where-Object { $_ -match "^(cpu_count|os|questions):" } | ForEach-Object { "- $_" >> $env:GITHUB_STEP_SUMMARY }
+
+      - name: Upload perf results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf
+          path: ${{ runner.temp }}/perf
+          if-no-files-found: warn
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
