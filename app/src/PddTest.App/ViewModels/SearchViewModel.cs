@@ -59,7 +59,7 @@ namespace PddTest.App.ViewModels
             if (TopicFilters.Count == 0)
             {
                 TopicFilters.Add(new TopicFilter(null, Loc.Get("S.Search.AllTopics")));
-                TopicFilters.AddRange(_state.Bank.Topics.Select(t => new TopicFilter(t, _state.TopicName(t))));
+                TopicFilters.AddRange(_state.Bank.Topics.Select(t => new TopicFilter(t, _state.TopicShortName(t))));
                 OnPropertyChanged(nameof(TopicFilters));
                 Topic = TopicFilters[0];
             }
@@ -93,7 +93,7 @@ namespace PddTest.App.ViewModels
             var found = await Task.Run(() => _state.Search.Search(q, topic));
             if (cts.IsCancellationRequested) return;
             Results.Clear();
-            foreach (var x in found) Results.Add(new QuestionRow(x, _state.TopicName(x.Topic)));
+            foreach (var x in found) Results.Add(new QuestionRow(x, _state.TopicShortName(x.Topic)));
             NoResults = Results.Count == 0;
             ResultText = Loc.Format("S.Search.Found", Results.Count);
         }

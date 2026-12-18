@@ -24,61 +24,61 @@
             </Border>
 
             <!-- Primary actions -->
-            <WrapPanel Margin="{StaticResource Gap.Bottom.M}">
-                <Border Style="{StaticResource Card}" Width="340" Margin="{StaticResource Gap.Card}">
+            <UniformGrid Columns="3" Margin="{StaticResource Gap.Bottom.M}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Gap.Bottom.S}">
                             <c:Icon Data="{StaticResource Icon.Exam}" Foreground="{DynamicResource Brush.Accent}" Width="26" Height="26" Margin="0,0,10,0" />
                             <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0" Text="{StaticResource S.Mode.Exam}" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.ExamText}" Margin="{StaticResource Gap.Bottom.M}" />
-                        <StackPanel Orientation="Horizontal">
-                            <Button Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Home.StartExam}" Command="{Binding StartExamCommand}" Margin="{StaticResource Gap.Right.S}" />
-                            <Button Content="{StaticResource S.Home.ContinueExam}" Command="{Binding ContinueExamCommand}" Visibility="{Binding HasActiveExam, Converter={StaticResource BoolToVis}}" />
-                        </StackPanel>
+                        <WrapPanel>
+                            <Button Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Home.StartExam}" Command="{Binding StartExamCommand}" Margin="0,0,8,8" />
+                            <Button Content="{StaticResource S.Home.ContinueExam}" Command="{Binding ContinueExamCommand}" Margin="0,0,8,8" Visibility="{Binding HasActiveExam, Converter={StaticResource BoolToVis}}" />
+                        </WrapPanel>
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="340" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Gap.Bottom.S}">
                             <c:Icon Data="{StaticResource Icon.Practice}" Foreground="{DynamicResource Brush.Accent}" Width="26" Height="26" Margin="0,0,10,0" />
                             <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0" Text="{StaticResource S.Mode.Practice}" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.PracticeText}" Margin="{StaticResource Gap.Bottom.M}" />
-                        <StackPanel Orientation="Horizontal">
-                            <Button Content="{StaticResource S.Home.ChooseTopics}" Command="{Binding PracticeCommand}" Margin="{StaticResource Gap.Right.S}" />
-                            <Button Content="{StaticResource S.Mode.Marathon}" Command="{Binding MarathonCommand}" ToolTip="{Binding MarathonText}" AutomationProperties.HelpText="{Binding MarathonText}" />
-                        </StackPanel>
+                        <WrapPanel>
+                            <Button Content="{StaticResource S.Home.ChooseTopics}" Command="{Binding PracticeCommand}" Margin="0,0,8,8" />
+                            <Button Content="{StaticResource S.Mode.Marathon}" Command="{Binding MarathonCommand}" Margin="0,0,8,8" ToolTip="{Binding MarathonText}" AutomationProperties.HelpText="{Binding MarathonText}" />
+                        </WrapPanel>
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="340" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Gap.Bottom.S}">
                             <c:Icon Data="{StaticResource Icon.Errors}" Foreground="{DynamicResource Brush.Accent}" Width="26" Height="26" Margin="0,0,10,0" />
                             <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0" Text="{StaticResource S.Mode.Errors}" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding DueText}" Margin="{StaticResource Gap.Bottom.M}" />
-                        <Button HorizontalAlignment="Left" Content="{StaticResource S.Home.RepeatErrors}" Command="{Binding ErrorsCommand}" />
+                        <Button HorizontalAlignment="Left" Content="{StaticResource S.Home.RepeatErrors}" Command="{Binding ErrorsCommand}" Margin="0,0,8,8" />
                     </StackPanel>
                 </Border>
-            </WrapPanel>
+            </UniformGrid>
 
             <!-- Progress summary -->
-            <WrapPanel Margin="{StaticResource Gap.Bottom.L}">
-                <Border Style="{StaticResource Card}" Width="220" Margin="{StaticResource Gap.Card}">
+            <UniformGrid Columns="3" Margin="{StaticResource Gap.Bottom.L}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Accuracy}" />
                         <TextBlock Style="{StaticResource Text.Display}" Text="{Binding AccuracyText}" />
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="220" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Progress}" />
                         <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding SeenText}" TextWrapping="Wrap" />
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding StreakText}" />
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="440" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Trophy}" Width="20" Height="20" Margin="0,0,8,0" />
@@ -88,7 +88,7 @@
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding ReadinessHint}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
-            </WrapPanel>
+            </UniformGrid>
 
             <!-- Topics -->
             <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Home.Topics}" />
@@ -99,11 +99,11 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Button Width="360" Margin="{StaticResource Gap.Card}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top" Padding="14,12"
+                        <Button Width="300" Margin="{StaticResource Gap.Card}" HorizontalContentAlignment="Stretch" ToolTip="{Binding FullName}" VerticalContentAlignment="Top" Padding="14,12"
                                 Command="{Binding DataContext.OpenTopicCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
                                 AutomationProperties.Name="{Binding AutomationName}">
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="48" HorizontalAlignment="Left" />
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" />
                                 <ProgressBar Value="{Binding Coverage, Mode=OneWay}" Maximum="100" Height="6" Margin="0,8,0,6" />
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding AccuracyText}" Style="{StaticResource Text.Muted}" />

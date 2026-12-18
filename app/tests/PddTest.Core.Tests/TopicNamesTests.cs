@@ -15,6 +15,20 @@ namespace PddTest.Core.Tests
         /// Every topic key in questions.json has a non-empty Kazakh name. Fails when a base update brings a topic
         /// without a name: add it to data/topics_kk.json.
         /// </summary>
+        /// <summary>Every topic has a short name for menus and charts (at most 32 characters, Kazakh text).</summary>
+        [Fact]
+        public void Every_topic_has_a_short_name_that_fits_menus()
+        {
+            var names = TopicNames.LoadFile(TopicsPath);
+            foreach (var t in TestData.RealBank.Topics)
+            {
+                var s = names.DisplayShort(t, TestData.RealBank, "Тақырып {0}");
+                Assert.True(names.ShortNames.ContainsKey(t), "No short name for " + t);
+                Assert.InRange(s.Length, 3, 32);
+                Assert.DoesNotContain(s, c => c >= 'a' && c <= 'z');
+            }
+        }
+
         [Fact]
         public void Every_topic_of_the_base_has_a_kazakh_name()
         {

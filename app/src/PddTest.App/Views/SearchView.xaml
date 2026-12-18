@@ -11,10 +11,9 @@
                     <ColumnDefinition Width="320" />
                 </Grid.ColumnDefinitions>
                 <Grid Margin="{StaticResource Gap.Right.S}">
-                    <TextBox x:Name="QueryBox" Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Padding="36,8,8,8" FontSize="{DynamicResource Font.Subtitle}"
+                    <TextBox x:Name="QueryBox" Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Padding="12,8" FontSize="{DynamicResource Font.Subtitle}"
                              AutomationProperties.Name="{StaticResource S.Search.Placeholder}" />
-                    <c:Icon Data="{StaticResource Icon.Search}" Width="18" Height="18" HorizontalAlignment="Left" Margin="12,0,0,0" IsHitTestVisible="False" Foreground="{DynamicResource Brush.TextMuted}" />
-                    <TextBlock Text="{StaticResource S.Search.Placeholder}" Margin="38,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource Brush.TextMuted}"
+                    <TextBlock Text="{StaticResource S.Search.Placeholder}" Margin="15,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource Font.Subtitle}" IsHitTestVisible="False" Foreground="{DynamicResource Brush.TextMuted}"
                                Visibility="{Binding Query, Converter={StaticResource HasValueToVisInv}}" />
                 </Grid>
                 <ComboBox Grid.Column="1" ItemsSource="{Binding TopicFilters}" SelectedItem="{Binding Topic}" DisplayMemberPath="Name" AutomationProperties.Name="{StaticResource S.Search.Topic}" />

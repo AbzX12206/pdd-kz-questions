@@ -12,6 +12,7 @@ namespace PddTest.App.ViewModels
     public sealed class TopicResultRow
     {
         public string Name { get; set; } = "";
+        public string FullName { get; set; } = "";
         public string Score { get; set; } = "";
         public double Percent { get; set; }
     }
@@ -69,7 +70,8 @@ namespace PddTest.App.ViewModels
             Topics.Clear();
             Topics.AddRange(result.ByTopic.Select(t => new TopicResultRow
             {
-                Name = _state.TopicName(t.Topic),
+                Name = _state.TopicShortName(t.Topic),
+                FullName = _state.TopicName(t.Topic),
                 Score = t.Correct + " / " + t.Total,
                 Percent = t.Percent,
             }));

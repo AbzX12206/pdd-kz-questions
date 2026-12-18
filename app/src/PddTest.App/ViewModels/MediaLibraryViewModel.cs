@@ -118,7 +118,7 @@ namespace PddTest.App.ViewModels
 
             NoImage.Clear();
             foreach (var q in _state.QuestionsWithoutImage())
-                NoImage.Add(new NoImageRow(new QuestionRow(q, _state.TopicName(q.Topic)), q.Id + ".png"));
+                NoImage.Add(new NoImageRow(new QuestionRow(q, _state.TopicShortName(q.Topic)), q.Id + ".png"));
             NoImageText = Loc.Format("S.Media.NoImageCount", NoImage.Count, _state.Bank.Questions.Count(q => q.NeedsImage));
             IsBusy = false;
         }

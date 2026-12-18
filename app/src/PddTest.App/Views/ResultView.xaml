@@ -54,7 +54,7 @@
             <ItemsControl ItemsSource="{Binding Topics}" Focusable="False" Margin="{StaticResource Gap.Bottom.L}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="0,4">
+                        <Grid Margin="0,4" ToolTip="{Binding FullName}" Background="Transparent">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="200" />

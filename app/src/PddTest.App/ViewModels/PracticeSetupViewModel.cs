@@ -21,6 +21,7 @@ namespace PddTest.App.ViewModels
         }
 
         public string Key { get; }
+        public string FullName { get; set; } = "";
         public string Name { get; }
         public int Count { get; }
     }
@@ -53,7 +54,7 @@ namespace PddTest.App.ViewModels
         {
             Topics.Clear();
             foreach (var g in _state.Bank.OkQuestions.GroupBy(q => q.Topic))
-                Topics.Add(new TopicChoice(g.Key, _state.TopicName(g.Key), g.Count(), UpdateCount));
+                Topics.Add(new TopicChoice(g.Key, _state.TopicShortName(g.Key), g.Count(), UpdateCount) { FullName = _state.TopicName(g.Key) });
             OnPropertyChanged(nameof(Topics));
             var m = _state.Study.GetMarathonState();
             int total = _state.Bank.OkQuestions.Count;

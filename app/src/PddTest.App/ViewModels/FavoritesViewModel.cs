@@ -23,7 +23,7 @@ namespace PddTest.App.ViewModels
         public string TopicName { get; }
         public string Note { get; }
         public bool HasNote => Note.Length > 0;
-        public string RuleRef => Question.RuleRef;
+        public string RuleRef => RuleRefFormat.Display(Question.RuleRef);
         public string Signs => string.Join(", ", Question.SignCodes);
         public bool NeedsReview => !Question.IsOk;
     }
@@ -53,7 +53,7 @@ namespace PddTest.App.ViewModels
             {
                 var q = _state.Bank.Find(id);
                 if (q == null) continue; // kept in storage, hidden while the base does not have it
-                Items.Add(new QuestionRow(q, _state.TopicName(q.Topic), data.Item2.TryGetValue(id, out var n) ? n : ""));
+                Items.Add(new QuestionRow(q, _state.TopicShortName(q.Topic), data.Item2.TryGetValue(id, out var n) ? n : ""));
             }
             IsEmptyList = Items.Count == 0;
         }

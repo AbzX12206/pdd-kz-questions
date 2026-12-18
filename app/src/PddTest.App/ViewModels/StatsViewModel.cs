@@ -52,7 +52,7 @@ namespace PddTest.App.ViewModels
             AnswersText = s.TotalAnswers.ToString();
             SeenText = Loc.Format("S.Home.Seen", s.QuestionsSeen, s.QuestionsTotal);
             ReadinessText = Loc.Get("S.Readiness." + s.Readiness);
-            ReadinessHint = s.RecentExamAverage.HasValue ? Loc.Format("S.Readiness.Avg", Loc.Percent(s.RecentExamAverage.Value)) : Loc.Get("S.Readiness.Hint");
+            ReadinessHint = s.Readiness != Readiness.NotEnoughData && s.RecentExamAverage.HasValue ? Loc.Format("S.Readiness.Avg", Loc.Percent(s.RecentExamAverage.Value)) : Loc.Get("S.Readiness.Hint");
             StreakText = Loc.Format("S.Home.Streak", s.StreakDays);
             Days = s.Days;
             Topics = s.Topics.Where(t => t.Questions > 0).OrderBy(t => t.Answers == 0 ? 1 : 0).ThenBy(t => t.Accuracy).Select(Row).ToList();
@@ -72,7 +72,8 @@ namespace PddTest.App.ViewModels
         private TopicRow Row(TopicProgress t) => new TopicRow
         {
             Key = t.Topic,
-            Name = _state.TopicName(t.Topic),
+            Name = _state.TopicShortName(t.Topic),
+            FullName = _state.TopicName(t.Topic),
             Total = t.Questions,
             Seen = t.Seen,
             Coverage = t.Coverage,

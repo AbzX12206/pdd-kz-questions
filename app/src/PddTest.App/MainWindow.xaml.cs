@@ -35,8 +35,20 @@ namespace PddTest.App
             if (e.PropertyName == nameof(MainViewModel.NavCollapsed)) UpdateNavWidth();
         }
 
+        /// <summary>Collapsed: icons only. Expanded: at least Nav.Width, wider when large text needs it.</summary>
         private void UpdateNavWidth()
-            => NavBar.Width = (double)FindResource(_vm.NavCollapsed ? "Nav.WidthCollapsed" : "Nav.Width");
+        {
+            if (_vm.NavCollapsed)
+            {
+                NavBar.MinWidth = 0;
+                NavBar.Width = (double)FindResource("Nav.WidthCollapsed");
+            }
+            else
+            {
+                NavBar.Width = double.NaN;
+                NavBar.MinWidth = (double)FindResource("Nav.Width");
+            }
+        }
 
         private void OnPageChanged(object? sender, System.Windows.Data.DataTransferEventArgs e)
         {

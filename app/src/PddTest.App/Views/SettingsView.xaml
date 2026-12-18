@@ -7,7 +7,7 @@
             <Setter Property="Margin" Value="0,0,0,14" />
         </Style>
         <Style x:Key="Label" TargetType="TextBlock">
-            <Setter Property="Width" Value="300" />
+            <Setter Property="Width" Value="230" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="0,0,16,0" />
@@ -36,8 +36,12 @@
                     </DockPanel>
                     <DockPanel Style="{StaticResource Row}">
                         <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.TextScale}" />
-                        <ComboBox ItemsSource="{Binding TextScales}" SelectedItem="{Binding TextScale}" Width="140" HorizontalAlignment="Left" ItemStringFormat="{}{0}%"
-                                  AutomationProperties.Name="{StaticResource S.Settings.TextScale}" />
+                        <ComboBox ItemsSource="{Binding TextScales}" SelectedItem="{Binding TextScale}" Width="140" HorizontalAlignment="Left"
+                                  AutomationProperties.Name="{StaticResource S.Settings.TextScale}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding StringFormat={}{0} %}" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </DockPanel>
                     <DockPanel Style="{StaticResource Row}">
                         <TextBlock Style="{StaticResource Label}" Text="{StaticResource S.Settings.Animations}" />

@@ -56,7 +56,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource Card}" Width="300" Margin="{StaticResource Gap.Card}" BorderBrush="{DynamicResource Brush.Flag}">
+                            <Border Style="{StaticResource Card}" Width="300" Margin="{StaticResource Gap.Card}" BorderBrush="{DynamicResource Brush.Flag}" ToolTip="{Binding FullName}">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     <TextBlock Text="{Binding AccuracyText}" Style="{StaticResource Text.Muted}" />
@@ -71,7 +71,7 @@
             <ItemsControl ItemsSource="{Binding Topics}" Focusable="False" Margin="{StaticResource Gap.Bottom.L}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="0,5" AutomationProperties.Name="{Binding AutomationName}">
+                        <Grid Margin="0,5" AutomationProperties.Name="{Binding AutomationName}" ToolTip="{Binding FullName}" Background="Transparent">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="200" />

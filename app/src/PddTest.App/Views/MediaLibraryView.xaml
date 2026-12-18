@@ -4,38 +4,34 @@
              xmlns:c="clr-namespace:PddTest.App.Controls">
     <DockPanel Margin="{StaticResource Pad.Page}">
         <StackPanel DockPanel.Dock="Top">
-            <DockPanel Margin="{StaticResource Gap.Bottom.M}">
-                <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-                    <Button Style="{StaticResource Btn.Primary}" Command="{Binding AddFilesCommand}" Margin="{StaticResource Gap.Right.S}">
+            <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Media}" />
+            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding SummaryText}" Margin="{StaticResource Gap.Bottom.M}" />
+                <WrapPanel Margin="{StaticResource Gap.Bottom.S}">
+                    <Button Style="{StaticResource Btn.Primary}" Command="{Binding AddFilesCommand}" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Plus}" Width="16" Height="16" Margin="0,0,6,0" />
                             <TextBlock Text="{StaticResource S.Media.AddFiles}" />
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding ImportFolderCommand}" Margin="{StaticResource Gap.Right.S}">
+                    <Button Command="{Binding ImportFolderCommand}" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Folder}" Width="16" Height="16" Margin="0,0,6,0" />
                             <TextBlock Text="{StaticResource S.Media.ImportFolder}" />
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding ImportPackageCommand}" Margin="{StaticResource Gap.Right.S}" ToolTip="{StaticResource S.Media.ImportPackageTip}">
+                    <Button Command="{Binding ImportPackageCommand}" Margin="0,0,8,8" ToolTip="{StaticResource S.Media.ImportPackageTip}">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Import}" Width="16" Height="16" Margin="0,0,6,0" />
                             <TextBlock Text="{StaticResource S.Media.ImportPackage}" />
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding ExportPackageCommand}" ToolTip="{StaticResource S.Media.ExportPackageTip}">
+                    <Button Command="{Binding ExportPackageCommand}" ToolTip="{StaticResource S.Media.ExportPackageTip}" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Export}" Width="16" Height="16" Margin="0,0,6,0" />
                             <TextBlock Text="{StaticResource S.Media.ExportPackage}" />
                         </StackPanel>
                     </Button>
                 </WrapPanel>
-                <StackPanel>
-                    <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Media}" />
-                    <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding SummaryText}" />
-                </StackPanel>
-            </DockPanel>
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Gap.Bottom.M}">
                 <RadioButton Style="{StaticResource Chip}" GroupName="MediaTab" Content="{StaticResource S.Media.TabLibrary}" Margin="{StaticResource Gap.Right.S}"
                              IsChecked="{Binding Tab, Converter={StaticResource Equals}, ConverterParameter=0}" />

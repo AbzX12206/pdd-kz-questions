@@ -70,6 +70,14 @@ jobs:
               "::error title=UI check::$msg"
             }
           }
+          # Cut text found by the layout check: warnings, not errors.
+          $layout = Join-Path $out "layout.txt"
+          if (Test-Path $layout) {
+            Get-Content $layout -Encoding UTF8 | Where-Object { $_.Trim() } | Select-Object -First 40 | ForEach-Object {
+              $msg = $_.Replace('%', '%25')
+              "::warning title=Layout::$msg"
+            }
+          }
           Copy-Item (Join-Path $data "logs") (Join-Path $out "logs") -Recurse -ErrorAction SilentlyContinue
 
           $index = Join-Path $out "index.txt"

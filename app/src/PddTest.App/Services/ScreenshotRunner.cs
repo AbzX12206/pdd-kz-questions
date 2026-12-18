@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -36,7 +37,9 @@ namespace PddTest.App.Services
         private readonly Window _window;
         private readonly List<string> _problems = new List<string>();
         private readonly List<string> _shots = new List<string>();
+        private readonly List<string> _layout = new List<string>();
         private readonly ErrorListener _listener;
+        private readonly List<long> _demoMedia = new List<long>();
 
         public ScreenshotRunner(IServiceProvider sp, string dir, ILog log)
         {
@@ -74,7 +77,9 @@ namespace PddTest.App.Services
             try
             {
                 _window.WindowState = WindowState.Normal;
-                SetSize(1280, 800);
+                // No hover effects from wherever the mouse pointer happens to be on the CI desktop.
+                ((FrameworkElement)_window.Content).IsHitTestVisible = false;
+                SetSize(1280, 760);
                 await Seed();
 
                 foreach (var theme in new[] { ThemeMode.Light, ThemeMode.Dark, ThemeMode.HighContrast })
@@ -118,7 +123,7 @@ namespace PddTest.App.Services
 
                 // Minimum window size, collapsed navigation.
                 SetTheme(ThemeMode.Light, 100);
-                SetSize(960, 640);
+                SetSize(960, 600);
                 await ShotPractice("narrow");
                 await Shot("narrow", "01-home", () => _main.NavigateSection(Section.Home));
                 if (!_main.NavCollapsed) _main.ToggleNavCommand.Execute(null);
@@ -136,6 +141,7 @@ namespace PddTest.App.Services
             if (missingTopics.Count > 0) _problems.Add("Topics without a Kazakh name: " + missingTopics.Count);
 
             File.WriteAllLines(Path.Combine(_dir, "index.txt"), _shots, Encoding.UTF8);
+            File.WriteAllLines(Path.Combine(_dir, "layout.txt"), _layout.Distinct(), Encoding.UTF8);
             var distinct = _problems.Distinct().ToList();
             File.WriteAllLines(Path.Combine(_dir, "errors.txt"), distinct, Encoding.UTF8);
             _log.Info("Screenshots: " + _shots.Count + ", problems: " + distinct.Count);
@@ -147,6 +153,12 @@ namespace PddTest.App.Services
         private async Task ShotExam(string t)
         {
             var exam = _state.Study.CreateExam(_state.QuestionsWithMedia);
+            // Show the media layout: give the third question a demo image if no question of this exam has one.
+            if (_demoMedia.Count > 0 && exam.Items.Count > 2 && !exam.Items.Any(i => _state.QuestionsWithMedia.Contains(i.Question.Id)))
+            {
+                _state.Media.Link(exam.Items[2].Question.Id, _demoMedia[0], "Демо сурет");
+                _state.RefreshMediaSet();
+            }
             var quiz = await _main.StartQuiz(exam);
             // Answer a few, flag one, stop on a question that has a demo image if there is one.
             for (int i = 0; i < Math.Min(6, exam.Items.Count); i++)
@@ -197,6 +209,7 @@ namespace PddTest.App.Services
                 string file = Path.Combine(dir, name + ".png");
                 Save(file);
                 _shots.Add(group + "/" + name + ".png");
+                FindClippedText(group + "/" + name);
             }
             catch (Exception ex)
             {
@@ -224,24 +237,63 @@ namespace PddTest.App.Services
             int w = (int)Math.Ceiling(root.ActualWidth);
             int h = (int)Math.Ceiling(root.ActualHeight);
             var bmp = new RenderTargetBitmap(Math.Max(1, w), Math.Max(1, h), 96, 96, PixelFormats.Pbgra32);
-            var visual = new DrawingVisual();
-            using (var dc = visual.RenderOpen())
-            {
+            // Background first (the root grid itself is transparent), then the root at 1:1.
+            var bg = new DrawingVisual();
+            using (var dc = bg.RenderOpen())
                 dc.DrawRectangle((Brush)_window.FindResource("Brush.Bg"), null, new Rect(0, 0, w, h));
-                dc.DrawRectangle(new VisualBrush(root), null, new Rect(0, 0, w, h));
-            }
-            bmp.Render(visual);
+            bmp.Render(bg);
+            bmp.Render(root);
             var enc = new PngBitmapEncoder();
             enc.Frames.Add(BitmapFrame.Create(bmp));
             using (var fs = File.Create(file)) enc.Save(fs);
         }
 
+        /// <summary>
+        /// Client area size. The CI desktop is only 1024×768 and Windows clamps the window to it,
+        /// so the root element gets the exact size and is rendered off-screen at 1:1.
+        /// </summary>
+        /// <summary>
+        /// Layout warnings (layout.txt): single-line text that is cut or shortened with "…",
+        /// and text that ends outside the visible part of its window. Does not fail the run.
+        /// </summary>
+        private void FindClippedText(string shot)
+        {
+            var root = (FrameworkElement)_window.Content;
+            void Walk(DependencyObject d)
+            {
+                if (d is UIElement u && !u.IsVisible) return;
+                if (d is TextBlock tb && tb.ActualWidth > 0 && !string.IsNullOrEmpty(tb.Text) && tb.TextWrapping == TextWrapping.NoWrap)
+                {
+                    var ft = new FormattedText(tb.Text, CultureInfo.CurrentUICulture, tb.FlowDirection,
+                        new Typeface(tb.FontFamily, tb.FontStyle, tb.FontWeight, tb.FontStretch), tb.FontSize, Brushes.Black, 1.0);
+                    double need = ft.WidthIncludingTrailingWhitespace + tb.Padding.Left + tb.Padding.Right;
+                    if (need > tb.ActualWidth + 1.5 && !InsideHorizontalScroll(tb))
+                        _layout.Add(shot + ": cut text \"" + Short(tb.Text) + "\" (" + Math.Round(need) + " > " + Math.Round(tb.ActualWidth) + " px)");
+                }
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++) Walk(VisualTreeHelper.GetChild(d, i));
+            }
+            try { Walk(root); }
+            catch (Exception ex) { _log.Error("Layout check failed", ex); }
+        }
+
+        private static bool InsideHorizontalScroll(DependencyObject d)
+        {
+            for (var p = VisualTreeHelper.GetParent(d); p != null; p = VisualTreeHelper.GetParent(p))
+                if (p is System.Windows.Controls.ScrollViewer sv && sv.ComputedHorizontalScrollBarVisibility == Visibility.Visible) return true;
+            return false;
+        }
+
+        private static string Short(string s) => s.Length > 60 ? s.Substring(0, 60) + "…" : s;
+
         private void SetSize(double w, double h)
         {
-            _window.Width = w;
-            _window.Height = h;
             _window.Left = 0;
             _window.Top = 0;
+            var root = (FrameworkElement)_window.Content;
+            root.Width = w;
+            root.Height = h;
+            root.HorizontalAlignment = HorizontalAlignment.Left;
+            root.VerticalAlignment = VerticalAlignment.Top;
         }
 
         private void SetTheme(ThemeMode theme, int scale)
@@ -305,7 +357,11 @@ namespace PddTest.App.Services
                 string f = Path.Combine(tmp, "demo" + (i + 1) + ".png");
                 DrawDemoImage(f, i);
                 var r = _state.Media.Import(f, _state.MaxMediaBytes);
-                if (r.Item != null) _state.Media.Link(targets[i].Id, r.Item.Id, "Демо сурет " + (i + 1));
+                if (r.Item != null)
+                {
+                    _state.Media.Link(targets[i].Id, r.Item.Id, "Демо сурет " + (i + 1));
+                    _demoMedia.Add(r.Item.Id);
+                }
                 else _problems.Add("seed: demo image import failed: " + r.Status + " " + r.Detail);
             }
             _state.RefreshMediaSet();

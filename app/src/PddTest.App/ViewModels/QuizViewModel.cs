@@ -213,7 +213,7 @@ namespace PddTest.App.ViewModels
                 FeedbackTitle = !item.IsAnswered ? Loc.Get("S.Quiz.NotAnswered") : IsCorrect ? Loc.Get("S.Quiz.Correct") : Loc.Get("S.Quiz.Wrong");
                 var q = item.Question;
                 Explanation = q.Explanation;
-                RuleRefText = string.IsNullOrWhiteSpace(q.RuleRef) ? "" : Loc.Format("S.Quiz.RuleRef", q.RuleRef);
+                RuleRefText = string.IsNullOrWhiteSpace(q.RuleRef) ? "" : Loc.Format("S.Quiz.RuleRef", PddTest.Core.Questions.RuleRefFormat.Display(q.RuleRef));
             }
         }
 

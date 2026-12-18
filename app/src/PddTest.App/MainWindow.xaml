@@ -38,7 +38,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- ===== Navigation ===== -->
-        <Border x:Name="NavBar" Background="{DynamicResource Brush.NavBg}" Width="{StaticResource Nav.Width}">
+        <Border x:Name="NavBar" Background="{DynamicResource Brush.NavBg}" MaxWidth="360">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Top" Margin="0,12,0,12">
                     <Button Style="{StaticResource Btn.Ghost}" Foreground="{DynamicResource Brush.NavText}" HorizontalAlignment="Left" Margin="12,0,0,8"
@@ -68,7 +68,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden" Focusable="False">
                     <StackPanel>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Home}" AutomationProperties.Name="{StaticResource S.Nav.Home}" ToolTip="{StaticResource S.Nav.Home}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Home}"

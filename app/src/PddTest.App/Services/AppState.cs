@@ -72,6 +72,9 @@ namespace PddTest.App.Services
         /// <summary>Kazakh topic name; never the key.</summary>
         public string TopicName(string topic) => Topics.Display(topic, Bank, Loc.Get("S.Topic.Fallback"));
 
+        /// <summary>Short Kazakh topic name for menus, lists and charts; never the key.</summary>
+        public string TopicShortName(string topic) => Topics.DisplayShort(topic, Bank, Loc.Get("S.Topic.Fallback"));
+
         public QuestionLoadResult LoadQuestions()
         {
             var r = Source.Load();

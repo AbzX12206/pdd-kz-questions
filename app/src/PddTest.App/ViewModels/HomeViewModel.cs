@@ -13,13 +13,15 @@ namespace PddTest.App.ViewModels
     {
         public string Key { get; set; } = "";
         public string Name { get; set; } = "";
+        /// <summary>Full official name (tooltip); Name is the short one.</summary>
+        public string FullName { get; set; } = "";
         public int Total { get; set; }
         public int Seen { get; set; }
         public double Coverage { get; set; }
         public double Accuracy { get; set; }
         public string CountText { get; set; } = "";
         public string AccuracyText { get; set; } = "";
-        public string AutomationName => Name + ", " + CountText + ", " + AccuracyText;
+        public string AutomationName => FullName + ", " + CountText + ", " + AccuracyText;
     }
 
     public sealed partial class HomeViewModel : PageViewModel
@@ -65,7 +67,7 @@ namespace PddTest.App.ViewModels
             DueErrors = s.ReviewDue;
             DueText = s.ReviewDue == 0 ? Loc.Get("S.Home.NoDue") : Loc.Format("S.Home.Due", s.ReviewDue);
             ReadinessText = Loc.Get("S.Readiness." + s.Readiness);
-            ReadinessHint = s.RecentExamAverage.HasValue ? Loc.Format("S.Readiness.Avg", Loc.Percent(s.RecentExamAverage.Value)) : Loc.Get("S.Readiness.Hint");
+            ReadinessHint = s.Readiness != Readiness.NotEnoughData && s.RecentExamAverage.HasValue ? Loc.Format("S.Readiness.Avg", Loc.Percent(s.RecentExamAverage.Value)) : Loc.Get("S.Readiness.Hint");
             StreakText = Loc.Format("S.Home.Streak", s.StreakDays);
             int total = bank.OkQuestions.Count;
             MarathonText = data.marathon == null || data.marathon.Order.Count == 0
@@ -75,7 +77,8 @@ namespace PddTest.App.ViewModels
             Topics = s.Topics.Where(t => t.Questions > 0).Select(t => new TopicRow
             {
                 Key = t.Topic,
-                Name = _state.TopicName(t.Topic),
+                Name = _state.TopicShortName(t.Topic),
+                FullName = _state.TopicName(t.Topic),
                 Total = t.Questions,
                 Seen = t.Seen,
                 Coverage = t.Coverage,

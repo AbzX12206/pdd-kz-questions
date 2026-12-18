@@ -164,6 +164,9 @@
                             <Setter TargetName="Bd" Property="BorderThickness" Value="{DynamicResource Border.WidthStrong}" />
                             <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
                         </Trigger>
+                        <Trigger Property="Tag" Value="NoMark">
+                            <Setter TargetName="Mark" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource Brush.Disabled}" />
                         </Trigger>
@@ -234,7 +237,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Border x:Name="Num" Width="34" Height="34" CornerRadius="17" VerticalAlignment="Top" Background="{DynamicResource Brush.SurfaceAlt}"
+                            <Border x:Name="Num" MinWidth="34" MinHeight="34" Padding="6,2" CornerRadius="17" VerticalAlignment="Top" Background="{DynamicResource Brush.SurfaceAlt}"
                                     BorderBrush="{DynamicResource Brush.BorderStrong}" BorderThickness="{DynamicResource Border.Width}">
                                 <TextBlock x:Name="NumText" Text="{Binding Number}" FontSize="{DynamicResource Font.Body}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            Foreground="{DynamicResource Brush.Text}" />
@@ -411,6 +414,9 @@
                             <Setter TargetName="Box" Property="Background" Value="{DynamicResource Brush.Accent}" />
                             <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
                             <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Tag" Value="NoMark">
+                            <Setter TargetName="Mark" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource Brush.Disabled}" />

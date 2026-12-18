@@ -29,7 +29,7 @@
                             <TextBlock Text="{Binding TimerText}" FontWeight="Bold" FontSize="{DynamicResource Font.Subtitle}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Border>
-                    <ToggleButton Style="{StaticResource Chip}" IsChecked="{Binding IsFlagged, Mode=OneWay}" Command="{Binding ToggleFlagCommand}" Margin="0,0,8,0"
+                    <ToggleButton Style="{StaticResource Chip}" Tag="NoMark" IsChecked="{Binding IsFlagged, Mode=OneWay}" Command="{Binding ToggleFlagCommand}" Margin="0,0,8,0"
                                   Visibility="{Binding IsExam, Converter={StaticResource BoolToVis}}"
                                   AutomationProperties.Name="{StaticResource S.Quiz.Flag}" ToolTip="{StaticResource S.Quiz.FlagTip}">
                         <StackPanel Orientation="Horizontal">
@@ -37,14 +37,14 @@
                             <TextBlock Text="{StaticResource S.Quiz.Flag}" VerticalAlignment="Center" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Style="{StaticResource Chip}" IsChecked="{Binding IsFavorite, Mode=OneWay}" Command="{Binding ToggleFavoriteCommand}" Margin="0,0,8,0"
+                    <ToggleButton Style="{StaticResource Chip}" Tag="NoMark" IsChecked="{Binding IsFavorite, Mode=OneWay}" Command="{Binding ToggleFavoriteCommand}" Margin="0,0,8,0"
                                   AutomationProperties.Name="{StaticResource S.Quiz.Favorite}" ToolTip="{StaticResource S.Quiz.FavoriteTip}">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Star}" Width="18" Height="18" Margin="0,0,6,0" />
                             <TextBlock Text="{StaticResource S.Quiz.Favorite}" VerticalAlignment="Center" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Style="{StaticResource Chip}" IsChecked="{Binding NoteOpen, Mode=OneWay}" Command="{Binding ToggleNoteCommand}"
+                    <ToggleButton Style="{StaticResource Chip}" Tag="NoMark" IsChecked="{Binding NoteOpen, Mode=OneWay}" Command="{Binding ToggleNoteCommand}"
                                   AutomationProperties.Name="{StaticResource S.Quiz.Note}" ToolTip="{StaticResource S.Quiz.Note}">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Note}" Width="18" Height="18" Margin="0,0,6,0" />

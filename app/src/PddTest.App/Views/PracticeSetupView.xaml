@@ -45,9 +45,9 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Width="340" Margin="0,0,12,8" Padding="12,8" Background="{DynamicResource Brush.Surface}" CornerRadius="{StaticResource Radius.M}"
+                            <Border Width="300" Margin="0,0,12,8" Padding="12,8" Background="{DynamicResource Brush.Surface}" CornerRadius="{StaticResource Radius.M}"
                                     BorderBrush="{DynamicResource Brush.Border}" BorderThickness="{DynamicResource Border.Width}">
-                                <CheckBox IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Name}">
+                                <CheckBox IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding FullName}" ToolTip="{Binding FullName}">
                                     <DockPanel>
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Style="{StaticResource Text.Muted}" Margin="8,0,0,0" />
                                         <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
