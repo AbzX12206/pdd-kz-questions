@@ -225,7 +225,41 @@
             <!-- Live preview and checks -->
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel Margin="0,0,4,12">
+                    <!-- Checks first: errors must be seen before saving. -->
                     <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Editor.Issues}" Margin="{StaticResource Gap.Bottom.S}" />
+                            <TextBlock Text="{StaticResource S.Editor.NoIssues}" Style="{StaticResource Text.Muted}" TextWrapping="Wrap"
+                                       Visibility="{Binding Issues.Count, Converter={StaticResource EqualsToVis}, ConverterParameter=0}" />
+                            <ItemsControl ItemsSource="{Binding Issues}" Focusable="False" AutomationProperties.LiveSetting="Polite">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="Issue" Style="{StaticResource Badge.Flag}" Margin="0,0,0,6" Padding="8,6" HorizontalAlignment="Stretch"
+                                                AutomationProperties.Name="{Binding AutomationName}">
+                                            <DockPanel>
+                                                <c:Icon x:Name="Glyph" DockPanel.Dock="Left" Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,8,0" VerticalAlignment="Top" />
+                                                <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,6,0,0" Content="{StaticResource S.Editor.SimilarOpen}"
+                                                        Visibility="{Binding HasSimilar, Converter={StaticResource BoolToVis}}"
+                                                        Command="{Binding DataContext.OpenSimilarCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Severity}" FontWeight="SemiBold" FontSize="{DynamicResource Font.Small}" />
+                                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                <Setter TargetName="Issue" Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
+                                                <Setter TargetName="Issue" Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+                                                <Setter TargetName="Glyph" Property="Data" Value="{StaticResource Icon.Cross}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Command="{Binding ReshuffleCommand}" IsEnabled="{Binding ShufflePreview}"
@@ -268,39 +302,6 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource Card}">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Editor.Issues}" Margin="{StaticResource Gap.Bottom.S}" />
-                            <TextBlock Text="{StaticResource S.Editor.NoIssues}" Style="{StaticResource Text.Muted}" TextWrapping="Wrap"
-                                       Visibility="{Binding Issues.Count, Converter={StaticResource EqualsToVis}, ConverterParameter=0}" />
-                            <ItemsControl ItemsSource="{Binding Issues}" Focusable="False" AutomationProperties.LiveSetting="Polite">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border x:Name="Issue" Style="{StaticResource Badge.Flag}" Margin="0,0,0,6" Padding="8,6" HorizontalAlignment="Stretch"
-                                                AutomationProperties.Name="{Binding AutomationName}">
-                                            <DockPanel>
-                                                <c:Icon x:Name="Glyph" DockPanel.Dock="Left" Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,8,0" VerticalAlignment="Top" />
-                                                <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,6,0,0" Content="{StaticResource S.Editor.SimilarOpen}"
-                                                        Visibility="{Binding HasSimilar, Converter={StaticResource BoolToVis}}"
-                                                        Command="{Binding DataContext.OpenSimilarCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                <StackPanel>
-                                                    <TextBlock Text="{Binding Severity}" FontWeight="SemiBold" FontSize="{DynamicResource Font.Small}" />
-                                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
-                                                </StackPanel>
-                                            </DockPanel>
-                                        </Border>
-                                        <DataTemplate.Triggers>
-                                            <DataTrigger Binding="{Binding IsError}" Value="True">
-                                                <Setter TargetName="Issue" Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
-                                                <Setter TargetName="Issue" Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
-                                                <Setter TargetName="Glyph" Property="Data" Value="{StaticResource Icon.Cross}" />
-                                            </DataTrigger>
-                                        </DataTemplate.Triggers>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </Border>
                 </StackPanel>
             </ScrollViewer>
         </Grid>
