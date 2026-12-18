@@ -102,7 +102,7 @@ jobs:
         if: always() && steps.shots.outcome != 'cancelled'
         shell: pwsh
         run: |
-          $version = "1.0.0"
+          $version = ([xml](Get-Content app/Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
           $dist = Join-Path $env:RUNNER_TEMP "dist"
           New-Item -ItemType Directory -Force $dist | Out-Null
           foreach ($rid in "win-x64", "win-x86") {
@@ -121,4 +121,50 @@ jobs:
         with:
           name: portable
           path: ${{ runner.temp }}/dist
+          if-no-files-found: warn
+
+      # Inno Setup installers (per user, no administrator rights), then a silent install / uninstall check.
+      - name: Installers
+        if: always() && steps.shots.outcome != 'cancelled'
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content app/Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress | Out-Null
+            $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { "::error title=Installer::Inno Setup not found"; exit 1 }
+          $out = Join-Path $env:RUNNER_TEMP "installers"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          foreach ($arch in "x64", "x86") {
+            $src = (Resolve-Path "app/src/PddTest.App/bin/Release/net48/win-$arch").Path
+            & $iscc /Q "/DAppVersion=$version" "/DArch=$arch" "/DSourceDir=$src" "/DOutputDir=$out" app/installer/pddtest.iss
+            if ($LASTEXITCODE -ne 0) { "::error title=Installer::ISCC failed for $arch"; exit 1 }
+          }
+          Get-ChildItem $out | ForEach-Object {
+            $mb = [math]::Round($_.Length / 1MB, 1)
+            "- $($_.Name): $mb MB" >> $env:GITHUB_STEP_SUMMARY
+            if ($mb -gt 30) { "::error title=Installer::$($_.Name) is $mb MB (limit 30 MB)" }
+          }
+
+          # Silent per-user install into a temporary folder, check the files, uninstall.
+          $setup = Get-ChildItem $out -Filter "*-win-x64-setup.exe" | Select-Object -First 1
+          $dir = Join-Path $env:RUNNER_TEMP "pdd-install"
+          $p = Start-Process $setup.FullName -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"") -PassThru -Wait
+          if ($p.ExitCode -ne 0) { "::error title=Installer::Silent install exit code $($p.ExitCode)"; exit 1 }
+          foreach ($f in "PddTest.exe", "Data\questions.json", "Data\pdd_text_kk.md", "unins000.exe") {
+            if (-not (Test-Path (Join-Path $dir $f))) { "::error title=Installer::$f missing after install"; exit 1 }
+          }
+          $p = Start-Process (Join-Path $dir "unins000.exe") -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -PassThru -Wait
+          Start-Sleep -Seconds 3
+          if (Test-Path (Join-Path $dir "PddTest.exe")) { "::error title=Installer::PddTest.exe still there after uninstall"; exit 1 }
+          "Installer: silent install and uninstall OK" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload installers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: ${{ runner.temp }}/installers
           if-no-files-found: warn
