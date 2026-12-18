@@ -1,8 +1,9 @@
 # «ПДД тест»: приложение для Windows 10/11 (C#, WPF, .NET Framework 4.8)
 
 Офлайн-тренажёр к теоретическому экзамену по ПДД РК на базе вопросов из `../data/questions.json`.
-Интерфейс только на казахском. Статус: готовы `PddTest.Core` (логика и тесты) и WPF-интерфейс `PddTest.App`;
-инсталлятор Inno Setup, FlaUI-тест, MANUAL.md и PERF.md — следующий этап.
+Интерфейс только на казахском. Готовы: `PddTest.Core` (логика и тесты), WPF-интерфейс `PddTest.App` с редактором
+вопросов, установщик Inno Setup и портативные ZIP (x64, x86), сквозной UI-тест на FlaUI, ручной чек-лист
+`tests/MANUAL.md` и замеры `PERF.md`.
 
 ## Сборка и тесты
 
@@ -14,6 +15,22 @@ dotnet build src/PddTest.App/PddTest.App.csproj -c Release -r win-x64   # или
 Сборка WPF-проекта работает и на Linux (`EnableWindowsTargeting`), запуск — только на Windows с .NET Framework 4.8.
 Готовый портативный вариант: содержимое `src/PddTest.App/bin/Release/net48/win-x64/` (`PddTest.exe`, `Data\`, DLL).
 
+## Установка
+
+- **Установщик** `PddTest-<версия>-win-x64-setup.exe` (или `-win-x86-`): ставит программу для текущего пользователя
+  в `%LOCALAPPDATA%\Programs\PDDTest`, права администратора не нужны. Если нет .NET Framework 4.8, установщик
+  сообщает об этом; положите рядом с ним официальный офлайн-установщик `ndp48-x86-x64-allos-enu.exe` — он предложит
+  его запустить (сам ничего не скачивает). Скрипт: `installer/pddtest.iss`, казахские тексты — `installer/Kazakh.isl`.
+- **Портативный ZIP**: распаковать и запустить `PddTest.exe`.
+- Данные пользователя (прогресс, медиа, правки вопросов) всегда в `%APPDATA%\PDDTest` и при удалении программы
+  сохраняются.
+
+Сборка установщика вручную (Inno Setup 6):
+
+```bat
+ISCC /DAppVersion=1.0.0 /DArch=x64 /DSourceDir=..\src\PddTest.App\bin\Release\net48\win-x64 /DOutputDir=out installer\pddtest.iss
+```
+
 ### Параметры командной строки (для проверок)
 
 | Параметр | Что делает |
@@ -21,12 +38,23 @@ dotnet build src/PddTest.App/PddTest.App.csproj -c Release -r win-x64   # или
 | `--data-dir ПАПКА` | данные (progress.db, media, logs) в этой папке вместо `%APPDATA%\PDDTest` |
 | `--theme Light\|Dark\|HighContrast` | принудительная тема при запуске |
 | `--screenshots ПАПКА` | режим CI: демо-прогресс во временной базе (использовать только с `--data-dir`), снимки всех экранов в трёх темах, при 150 % текста и в минимальном окне 960×640; ошибки привязок, ресурсов и исключения пишутся в `errors.txt`, код выхода 0 — ошибок нет |
+| `--exam-size N` | число вопросов экзамена (5–200), сохраняется как обычная настройка; для UI-теста |
+| `--perf ФАЙЛ` | замеры раздела 10 ТЗ (запуск, память, переключение вопросов) в ФАЙЛ, затем выход; см. `PERF.md` |
 
 ### CI
 
-`.github/workflows/app.yml` на `windows-latest`: юнит-тесты, сборка x64 и x86 с `-warnaserror`, прогон `--screenshots`
-(артефакт `screenshots`, каждая строка `errors.txt` превращается в аннотацию `::error`), портативные ZIP для x64 и x86
-(артефакт `portable`).
+`.github/workflows/app.yml` на `windows-latest`:
+
+1. юнит-тесты Core, сборка x64 и x86 с `-warnaserror`;
+2. прогон `--screenshots` (артефакт `screenshots`; каждая строка `errors.txt` — аннотация `::error`);
+3. UI-тест `tests/PddTest.UiTests` (FlaUI, UI Automation): запуск, экзамен на 5 вопросов, ошибка, разбор ошибок,
+   картинка через стандартный диалог «Открыть», перезапуск, проверка, что вопрос в «Қателер» и картинка сохранились;
+4. замеры `--perf` по 3 раза для x64 и x86 (таблица в сводке, артефакт `perf`);
+5. портативные ZIP (артефакт `portable`) и установщики Inno Setup для x64 и x86 с проверкой тихой установки и
+   удаления (артефакт `installer`).
+
+UI-тест локально: `dotnet test tests/PddTest.UiTests` на Windows после сборки приложения (путь к exe можно задать
+переменной `PDDTEST_EXE`).
 
 ### Строки интерфейса
 
@@ -63,3 +91,11 @@ dotnet build src/PddTest.App/PddTest.App.csproj -c Release -r win-x64   # или
 итог («қанша файл, қай сұрақтарға»), импорт можно отменить.
 
 Форматы: изображения JPG, PNG, BMP, GIF (WebP, если в системе есть кодек), видео MP4 (H.264 + AAC), WMV, AVI.
+
+## Редактор вопросов («Сұрақтар редакторы»)
+
+Правки не меняют `questions.json`: они хранятся в `progress.db` (таблицы `question_edits`, `question_hidden`,
+`question_history`) и в копии `%APPDATA%\PDDTest\user_questions.json`. «Өзгерістерді экспорттау» сохраняет
+изменённые и свои вопросы в формате `questions.json` — такой файл можно приложить к pull request в репозиторий
+(свои вопросы имеют id `user-NNNN`, их нужно переименовать по правилам базы и проверить `scripts/validate.py`).
+Подробности решений — в `NOTES.md`.

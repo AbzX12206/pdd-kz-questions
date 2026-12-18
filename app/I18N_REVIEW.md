@@ -60,7 +60,7 @@
 | Тақырып {0} | Подпись темы без названия | Подходит ли «Тақырып 7» как нейтральная подпись? |
 
 
-Все строки интерфейса (около 360) — в `tools/strings_kk.py`. Их писал не носитель языка; прежде всего стоит проверить:
+Все строки интерфейса (515) — в `tools/strings_kk.py`. Их писал не носитель языка; прежде всего стоит проверить:
 
 | Ключ | Строка | Что проверить |
 |---|---|---|
@@ -235,3 +235,68 @@ id вопроса или пункт ПДД и процент схожести.
 | S.Conflict.New | Базаның жаңа нұсқасы |
 | S.Conflict.Correct | Дұрыс жауап: {0} |
 | S.Conflict.Rule | ПДД тармағы: {0} |
+
+## Установщик (`installer/Kazakh.isl`, `[CustomMessages]` в `installer/pddtest.iss`)
+
+Перевод сообщений мастера Inno Setup сделан не носителем языка. Проверить естественность формулировок, особенно
+кнопки (`&` — буква для Alt) и сообщение об отсутствии .NET Framework 4.8. `%1` — название программы, `%n` — перевод
+строки, `[name]` — название программы.
+
+| Ключ | Строка |
+|---|---|
+| SetupAppTitle | Орнату |
+| SetupWindowTitle | Орнату — %1 |
+| UninstallAppTitle | Жою |
+| UninstallAppFullTitle | %1 жою |
+| ButtonBack | < &Артқа |
+| ButtonNext | &Әрі қарай > |
+| ButtonInstall | &Орнату |
+| ButtonOK | Жарайды |
+| ButtonCancel | Бас тарту |
+| ButtonYes | &Иә |
+| ButtonYesToAll | &Барлығына иә |
+| ButtonNo | &Жоқ |
+| ButtonNoToAll | Барлығына ж&оқ |
+| ButtonFinish | &Аяқтау |
+| ButtonBrowse | &Шолу... |
+| ButtonWizardBrowse | Ш&олу... |
+| ButtonNewFolder | &Жаңа қалта |
+| ExitSetupTitle | Орнатудан шығу |
+| ExitSetupMessage | Орнату аяқталмады. Қазір шықсаңыз, бағдарлама орнатылмайды.%n%nОрнатуды кейін қайта іске қосып, аяқтауға болады.%n%nОрнатудан шығасыз ба? |
+| WelcomeLabel1 | [name] орнату шеберіне қош келдіңіз |
+| WelcomeLabel2 | Бұл бағдарлама компьютеріңізге [name/ver] орнатады.%n%nЖалғастыру алдында басқа қолданбаларды жапқан жөн. |
+| WizardSelectDir | Орнату қалтасын таңдаңыз |
+| SelectDirDesc | [name] қай жерге орнатылсын? |
+| SelectDirLabel3 | [name] мына қалтаға орнатылады. |
+| SelectDirBrowseLabel | Жалғастыру үшін «Әрі қарай» басыңыз. Басқа қалта таңдау үшін «Шолу» басыңыз. |
+| WizardSelectTasks | Қосымша тапсырмаларды таңдаңыз |
+| SelectTasksDesc | Тағы не істеу керек? |
+| SelectTasksLabel2 | [name] орнату кезінде орындалатын қосымша тапсырмаларды таңдап, «Әрі қарай» басыңыз. |
+| WizardReady | Орнатуға дайын |
+| ReadyLabel1 | [name] орнатуға дайын. |
+| ReadyLabel2a | Орнатуды бастау үшін «Орнату» басыңыз, баптауларды өзгерту үшін «Артқа» басыңыз. |
+| ReadyLabel2b | Орнатуды бастау үшін «Орнату» басыңыз. |
+| ReadyMemoDir | Орнату қалтасы: |
+| ReadyMemoTasks | Қосымша тапсырмалар: |
+| WizardPreparing | Орнатуға дайындық |
+| PreparingDesc | [name] орнатуға дайындалуда. |
+| WizardInstalling | Орнатылуда |
+| InstallingLabel | [name] орнатылып жатыр, күте тұрыңыз. |
+| FinishedHeadingLabel | [name] орнату аяқталды |
+| FinishedLabelNoIcons | [name] компьютеріңізге орнатылды. |
+| FinishedLabel | [name] компьютеріңізге орнатылды. Оны орнатылған белгіше арқылы іске қосуға болады. |
+| ClickFinish | Орнатудан шығу үшін «Аяқтау» басыңыз. |
+| StatusExtractFiles | Файлдар шығарылуда... |
+| StatusCreateDirs | Қалталар жасалуда... |
+| StatusCreateIcons | Белгішелер жасалуда... |
+| StatusSavingUninstall | Жою туралы ақпарат сақталуда... |
+| StatusRunProgram | Орнату аяқталуда... |
+| StatusRollback | Өзгерістер кері қайтарылуда... |
+| ConfirmUninstall | %1 және оның барлық бөліктерін жоясыз ба? |
+| UninstallStatusLabel | %1 компьютеріңізден жойылуда, күте тұрыңыз. |
+| UninstalledAll | %1 компьютеріңізден жойылды. |
+| NetMissing (pddtest.iss) | Бұл компьютерде .NET Framework 4.8 жоқ, онсыз «ПДД тест» іске қосылмайды.%n%nОрнату файлының жанына Microsoft ұсынатын офлайн орнатқышты ({#NetOffline}) қойып, орнатуды қайта бастаңыз. Оны интернеті бар басқа компьютерде мына беттен жүктеп алуға болады:%nhttps://dotnet.microsoft.com/download/dotnet-framework/net48 |
+| NetRun (pddtest.iss) | Бұл компьютерде .NET Framework 4.8 жоқ. Жанындағы {#NetOffline} файлы табылды. Оны қазір іске қосасыз ба? (Әкімші құқығы сұралуы мүмкін.) |
+| NetStillMissing (pddtest.iss) | .NET Framework 4.8 әлі орнатылмаған. Оны орнатып (қажет болса компьютерді қайта іске қосып), «ПДД тест» орнатуын қайта бастаңыз. |
+| DesktopIcon (pddtest.iss) | Жұмыс үстелінде белгіше жасау |
+| KeepData (pddtest.iss) | Жеке деректер (прогресс, суреттер, өзгертілген сұрақтар) %APPDATA%\PDDTest қалтасында сақталады және жойылмайды. |
