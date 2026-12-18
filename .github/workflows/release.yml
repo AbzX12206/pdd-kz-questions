@@ -3,10 +3,18 @@ name: release
 # Push a tag v<version> (for example v0.1.0): builds x64 and x86, portable ZIPs and Inno Setup installers,
 # writes SHA-256 checksums and publishes a GitHub Release with all files.
 # Versions 0.x.y and versions with a suffix (v1.0.0-rc1) are published as pre-releases.
+# Without a computer: Actions -> release -> Run workflow (branch main), enter the version: the workflow creates
+# the tag v<version> on the current commit of main together with the release.
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without v, for example 0.1.0 (must match <Version> in app/Directory.Build.props)"
+        required: true
+        default: "0.1.0"
 
 permissions:
   contents: write
@@ -34,7 +42,14 @@ jobs:
         id: ver
         shell: pwsh
         run: |
-          $tag = "${{ github.ref_name }}"
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            if ("${{ github.ref }}" -ne "refs/heads/main") { "::error::Run the release workflow on main"; exit 1 }
+            $tag = "v" + "${{ inputs.version }}".Trim().TrimStart("v")
+            git fetch --tags --quiet
+            if (git tag --list $tag) { "::error::Tag $tag already exists"; exit 1 }
+          } else {
+            $tag = "${{ github.ref_name }}"
+          }
           $version = $tag.TrimStart("v")
           if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { "::error::Tag $tag is not v<major>.<minor>.<patch>"; exit 1 }
           $props = ([xml](Get-Content app/Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
@@ -42,6 +57,7 @@ jobs:
           if ($props -ne $core) { "::error::Tag $tag does not match <Version>$props</Version> in app/Directory.Build.props"; exit 1 }
           $pre = ($version.StartsWith("0.") -or $version.Contains("-"))
           "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
           "prerelease=$($pre.ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
       - name: Unit tests
@@ -114,13 +130,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $version = "${{ steps.ver.outputs.version }}"
-          $tag = "${{ github.ref_name }}"
+          $tag = "${{ steps.ver.outputs.tag }}"
           $dist = Join-Path $env:RUNNER_TEMP "dist"
           $notes = (Get-Content .github/release/notes.md -Raw -Encoding UTF8).Replace("{VERSION}", $version).Replace("{TAG}", $tag).Replace("{REPO}", "${{ github.repository }}")
           $notesFile = Join-Path $env:RUNNER_TEMP "notes.md"
           [IO.File]::WriteAllText($notesFile, $notes, (New-Object Text.UTF8Encoding $false))
           $assets = Get-ChildItem $dist -File | ForEach-Object { $_.FullName }
-          $ghArgs = @("release", "create", $tag) + $assets + @("--title", "PDDTest $version", "--notes-file", $notesFile, "--verify-tag")
+          $ghArgs = @("release", "create", $tag) + $assets + @("--title", "PDDTest $version", "--notes-file", $notesFile)
+          # A pushed tag must exist; a manual run creates the tag on this commit of main.
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") { $ghArgs += @("--target", "${{ github.sha }}") } else { $ghArgs += "--verify-tag" }
           if ("${{ steps.ver.outputs.prerelease }}" -eq "true") { $ghArgs += "--prerelease" }
           & gh @ghArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

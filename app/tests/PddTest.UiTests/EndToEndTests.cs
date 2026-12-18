@@ -32,6 +32,9 @@ namespace PddTest.UiTests
         public EndToEndTests(ITestOutputHelper output)
         {
             _out = output;
+            // While the app loads the question base its window answers UI Automation slowly; the default 2 s is too short.
+            _automation.ConnectionTimeout = TimeSpan.FromSeconds(20);
+            _automation.TransactionTimeout = TimeSpan.FromSeconds(20);
         }
 
         private static string Exe
@@ -98,8 +101,22 @@ namespace PddTest.UiTests
         {
             var args = new[] { "--data-dir", "\"" + _dataDir + "\"" }.Concat(extra);
             _app = Application.Launch(new ProcessStartInfo(Exe, string.Join(" ", args)) { UseShellExecute = false });
-            _window = _app.GetMainWindow(_automation, Wait);
-            Assert.NotNull(_window);
+            // A UIA timeout while the window is still starting is not a failure: ask again for up to a minute.
+            var until = DateTime.UtcNow.AddSeconds(60);
+            while (true)
+            {
+                try
+                {
+                    _window = _app.GetMainWindow(_automation, Wait);
+                    if (_window != null) break;
+                }
+                catch (Exception ex) when (ex is TimeoutException || ex is System.Runtime.InteropServices.COMException)
+                {
+                    _out.WriteLine("Main window not ready yet: " + ex.Message);
+                }
+                Assert.True(DateTime.UtcNow < until, "The main window did not answer UI Automation within 60 s");
+                System.Threading.Thread.Sleep(1000);
+            }
             Assert.NotNull(Find("Nav.Home", Wait)); // the question base is loaded
             _out.WriteLine("Started: " + _window!.Title);
         }
