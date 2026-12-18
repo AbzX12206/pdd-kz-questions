@@ -21,7 +21,7 @@ namespace PddTest.Core.Storage
     /// progress.db: answers, attempts, Leitner state, favorites, notes, media and settings.
     /// One connection guarded by a lock; callers run it off the UI thread.
     /// </summary>
-    public sealed class ProgressStore : IDisposable
+    public sealed partial class ProgressStore : IDisposable
     {
         private static readonly object InitGate = new object();
         private static bool _initialized;

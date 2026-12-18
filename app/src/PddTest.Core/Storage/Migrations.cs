@@ -80,6 +80,30 @@ CREATE TABLE question_media (
 );
 CREATE INDEX ix_question_media_media ON question_media(media_id);
 ",
+            // 2: question editor (the source questions.json is never changed)
+            @"
+CREATE TABLE question_edits (
+  question_id      TEXT PRIMARY KEY,
+  kind             TEXT NOT NULL,            -- modified | own
+  json             TEXT NOT NULL,            -- the question in the questions.json schema
+  base_fingerprint TEXT NOT NULL DEFAULT '', -- source question when saved / when a conflict was resolved
+  base_json        TEXT,                     -- that source question, for comparison
+  created_at       TEXT NOT NULL,
+  updated_at       TEXT NOT NULL
+);
+CREATE TABLE question_hidden (
+  question_id TEXT PRIMARY KEY,
+  hidden_at   TEXT NOT NULL
+);
+CREATE TABLE question_history (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  question_id TEXT NOT NULL,
+  saved_at    TEXT NOT NULL,                 -- date and time only, no user names
+  action      TEXT NOT NULL,                 -- save | revert | delete | hide | show | import | conflict_keep | conflict_take
+  json        TEXT                           -- the question after the action (null when deleted or reverted)
+);
+CREATE INDEX ix_question_history_q ON question_history(question_id, id);
+",
         };
 
         public static int LatestVersion => All.Count;
