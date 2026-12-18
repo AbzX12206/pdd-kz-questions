@@ -167,6 +167,37 @@ namespace PddTest.Core.Tests
             Assert.True(fails.Count == 0, theme + ":\n" + string.Join("\n", fails));
         }
 
+        [Theory]
+        [MemberData(nameof(Themes))]
+        public void Chart_bars_and_scroll_thumb_are_visible(string theme)
+        {
+            var doc = XDocument.Load(Path.Combine(AppDir, "Themes", "Colors." + theme + ".xaml"));
+            var colors = doc.Root!.Elements().Where(e => e.Name.LocalName == "Color")
+                .ToDictionary(e => (string)e.Attribute(X + "Key")!, e => e.Value.Trim());
+            string BrushColor(string key)
+            {
+                var b = doc.Root!.Elements().First(e => e.Name.LocalName == "SolidColorBrush" && (string)e.Attribute(X + "Key")! == key);
+                var v = (string)b.Attribute("Color")!;
+                return v.StartsWith("{") ? colors[v.Trim('{', '}').Split(' ')[1]] : v;
+            }
+            Assert.True(Contrast(BrushColor("Brush.ChartBar"), colors["Color.Surface"]) >= 3.0, "chart bars");
+            // Scroll thumb against the page and card backgrounds.
+            Assert.True(Contrast(BrushColor("Brush.ScrollThumb"), colors["Color.Bg"]) >= 3.0, "scroll thumb on Bg");
+            Assert.True(Contrast(BrushColor("Brush.ScrollThumb"), colors["Color.Surface"]) >= 3.0, "scroll thumb on Surface");
+        }
+
+        [Fact]
+        public void Scroll_thumb_has_a_minimum_length_of_32_px()
+        {
+            var doc = XDocument.Load(Path.Combine(AppDir, "Themes", "Controls.xaml"));
+            var values = doc.Descendants().Where(e => e.Name.LocalName == "Double")
+                .Where(e => ((string?)e.Attribute(X + "Key") ?? "").Contains("ScrollBarButton"))
+                .Select(e => double.Parse(e.Value, System.Globalization.CultureInfo.InvariantCulture)).ToList();
+            Assert.Equal(2, values.Count);
+            // Track takes half of the value as the minimum; the thumb template has a 2 px margin on each side.
+            Assert.All(values, v => Assert.True(v / 2 - 4 >= 32, "thumb minimum " + (v / 2 - 4)));
+        }
+
         private static double Contrast(string a, string b)
         {
             double la = Luminance(a), lb = Luminance(b);

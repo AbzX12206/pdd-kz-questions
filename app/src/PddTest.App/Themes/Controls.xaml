@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:c="clr-namespace:PddTest.App.Controls">
+                    xmlns:c="clr-namespace:PddTest.App.Controls"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- Own copies of the dictionaries this one refers to with StaticResource, so lookups never depend on merge order. -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/PddTest;component/Themes/Tokens.xaml" />
@@ -539,12 +540,18 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Border Background="{DynamicResource Brush.BorderStrong}" CornerRadius="4" Margin="2" />
+                    <Border Background="{DynamicResource Brush.ScrollThumb}" CornerRadius="4" Margin="2" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
     <Style TargetType="ScrollBar">
+        <Style.Resources>
+            <!-- Track uses half of these as the shortest thumb: 36 px, 32 px visible after the thumb margin,
+                 so long lists (480 questions) still have a thumb that can be seen and grabbed, in every theme. -->
+            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">72</sys:Double>
+            <sys:Double x:Key="{x:Static SystemParameters.HorizontalScrollBarButtonWidthKey}">72</sys:Double>
+        </Style.Resources>
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Width" Value="12" />
         <Setter Property="MinWidth" Value="12" />

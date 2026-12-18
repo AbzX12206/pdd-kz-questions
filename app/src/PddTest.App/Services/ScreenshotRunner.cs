@@ -295,6 +295,13 @@ namespace PddTest.App.Services
                     if (need > tb.ActualWidth + 1.5 && !InsideHorizontalScroll(tb))
                         _layout.Add(shot + ": cut text \"" + Short(tb.Text) + "\" (" + Math.Round(need) + " > " + Math.Round(tb.ActualWidth) + " px)");
                 }
+                if (d is System.Windows.Controls.Primitives.Thumb th && th.TemplatedParent is System.Windows.Controls.Primitives.ScrollBar sb && th.ActualHeight > 0)
+                {
+                    // Visible length of the thumb (2 px margin on each side) must stay at least 32 px.
+                    double len = (sb.Orientation == Orientation.Vertical ? th.ActualHeight : th.ActualWidth) - 4;
+                    double track = sb.Orientation == Orientation.Vertical ? sb.ActualHeight : sb.ActualWidth;
+                    if (len < 32 - 0.5 && track >= 40) _problems.Add(shot + ": scroll thumb " + Math.Round(len) + " px (minimum 32)");
+                }
                 for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++) Walk(VisualTreeHelper.GetChild(d, i));
             }
             try { Walk(root); }
