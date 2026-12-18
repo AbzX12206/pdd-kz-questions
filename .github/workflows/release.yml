@@ -1,0 +1,126 @@
+name: release
+
+# Push a tag v<version> (for example v0.1.0): builds x64 and x86, portable ZIPs and Inno Setup installers,
+# writes SHA-256 checksums and publishes a GitHub Release with all files.
+# Versions 0.x.y and versions with a suffix (v1.0.0-rc1) are published as pre-releases.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Version from the tag
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart("v")
+          if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { "::error::Tag $tag is not v<major>.<minor>.<patch>"; exit 1 }
+          $props = ([xml](Get-Content app/Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $core = $version.Split("-")[0]
+          if ($props -ne $core) { "::error::Tag $tag does not match <Version>$props</Version> in app/Directory.Build.props"; exit 1 }
+          $pre = ($version.StartsWith("0.") -or $version.Contains("-"))
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "prerelease=$($pre.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+
+      - name: Unit tests
+        run: dotnet test app/tests/PddTest.Core.Tests -c Release
+
+      - name: Build x64 and x86
+        shell: pwsh
+        run: |
+          foreach ($rid in "win-x64", "win-x86") {
+            dotnet build app/src/PddTest.App/PddTest.App.csproj -c Release -r $rid --no-self-contained -warnaserror
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Portable ZIPs
+        shell: pwsh
+        run: |
+          $version = "${{ steps.ver.outputs.version }}"
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          foreach ($arch in "x64", "x86") {
+            $src = "app/src/PddTest.App/bin/Release/net48/win-$arch"
+            $stage = Join-Path $env:RUNNER_TEMP "stage-$arch/PDDTest"
+            New-Item -ItemType Directory -Force $stage | Out-Null
+            Copy-Item "$src/*" $stage -Recurse -Exclude "*.pdb"
+            Copy-Item app/README.md $stage
+            Compress-Archive -Path $stage -DestinationPath (Join-Path $dist "PDDTest-$version-$arch-portable.zip") -Force
+          }
+
+      - name: Installers
+        shell: pwsh
+        run: |
+          $version = "${{ steps.ver.outputs.version }}"
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress | Out-Null
+            $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { "::error::Inno Setup not found"; exit 1 }
+          foreach ($arch in "x64", "x86") {
+            $src = (Resolve-Path "app/src/PddTest.App/bin/Release/net48/win-$arch").Path
+            & $iscc /Q "/DAppVersion=$version" "/DArch=$arch" "/DSourceDir=$src" "/DOutputDir=$dist" "/DOutputName=PDDTest-$version-$arch-setup" app/installer/pddtest.iss
+            if ($LASTEXITCODE -ne 0) { "::error::ISCC failed for $arch"; exit 1 }
+          }
+          # Silent per-user install and uninstall of the x64 installer.
+          $dir = Join-Path $env:RUNNER_TEMP "pdd-install"
+          $p = Start-Process (Join-Path $dist "PDDTest-$version-x64-setup.exe") -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"") -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or -not (Test-Path (Join-Path $dir "PddTest.exe"))) { "::error::Silent install failed ($($p.ExitCode))"; exit 1 }
+          $p = Start-Process (Join-Path $dir "unins000.exe") -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -PassThru -Wait
+
+      - name: Checksums and file names
+        shell: pwsh
+        run: |
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          $files = Get-ChildItem $dist -File | Sort-Object Name
+          if ($files.Count -ne 4) { "::error::Expected 4 files, got $($files.Count)"; exit 1 }
+          foreach ($f in $files) {
+            if ($f.Name -notmatch '^[A-Za-z0-9.-]+$') { "::error::File name not allowed: $($f.Name)"; exit 1 }
+            if ($f.Length -gt 30MB) { "::error::$($f.Name) is larger than 30 MB"; exit 1 }
+          }
+          # sha256sum format: "<hash>  <file>", LF line ends, so "sha256sum -c checksums.txt" works.
+          $lines = $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
+          [IO.File]::WriteAllText((Join-Path $dist "checksums.txt"), (($lines -join "`n") + "`n"), (New-Object Text.UTF8Encoding $false))
+          Get-Content (Join-Path $dist "checksums.txt")
+          Get-ChildItem $dist | ForEach-Object { "- $($_.Name): $([math]::Round($_.Length / 1MB, 2)) MB" >> $env:GITHUB_STEP_SUMMARY }
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = "${{ steps.ver.outputs.version }}"
+          $tag = "${{ github.ref_name }}"
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          $notes = (Get-Content .github/release/notes.md -Raw -Encoding UTF8).Replace("{VERSION}", $version).Replace("{TAG}", $tag).Replace("{REPO}", "${{ github.repository }}")
+          $notesFile = Join-Path $env:RUNNER_TEMP "notes.md"
+          [IO.File]::WriteAllText($notesFile, $notes, (New-Object Text.UTF8Encoding $false))
+          $assets = Get-ChildItem $dist -File | ForEach-Object { $_.FullName }
+          $ghArgs = @("release", "create", $tag) + $assets + @("--title", "PDDTest $version", "--notes-file", $notesFile, "--verify-tag")
+          if ("${{ steps.ver.outputs.prerelease }}" -eq "true") { $ghArgs += "--prerelease" }
+          & gh @ghArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

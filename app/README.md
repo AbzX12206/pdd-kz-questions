@@ -28,7 +28,7 @@ dotnet build src/PddTest.App/PddTest.App.csproj -c Release -r win-x64   # или
 Сборка установщика вручную (Inno Setup 6):
 
 ```bat
-ISCC /DAppVersion=1.0.0 /DArch=x64 /DSourceDir=..\src\PddTest.App\bin\Release\net48\win-x64 /DOutputDir=out installer\pddtest.iss
+ISCC /DAppVersion=0.1.0 /DArch=x64 /DSourceDir=..\src\PddTest.App\bin\Release\net48\win-x64 /DOutputDir=out installer\pddtest.iss
 ```
 
 ### Параметры командной строки (для проверок)

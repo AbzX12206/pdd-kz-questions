@@ -84,7 +84,7 @@ namespace PddTest.App.Services
             get
             {
                 var v = Assembly.GetExecutingAssembly().GetName().Version;
-                return v == null ? "1.0.0" : v.Major + "." + v.Minor + "." + v.Build;
+                return v == null ? "0.1.0" : v.Major + "." + v.Minor + "." + v.Build;
             }
         }
 
