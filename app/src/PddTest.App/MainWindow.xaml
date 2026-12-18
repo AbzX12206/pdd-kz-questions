@@ -1,0 +1,237 @@
+<Window x:Class="PddTest.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:PddTest.App.ViewModels"
+        xmlns:v="clr-namespace:PddTest.App.Views"
+        xmlns:c="clr-namespace:PddTest.App.Controls"
+        Title="{StaticResource S.App.Title}"
+        Width="1280" Height="800" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="Manual"
+        Background="{DynamicResource Brush.Bg}" Foreground="{DynamicResource Brush.Text}"
+        FontFamily="{StaticResource Font.Main}" FontSize="{DynamicResource Font.Body}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        AllowDrop="True" PreviewKeyDown="OnPreviewKeyDown" DragOver="OnDragOver" Drop="OnDrop">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}"><v:HomeView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExamStartViewModel}"><v:ExamStartView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PracticeSetupViewModel}"><v:PracticeSetupView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:QuizViewModel}"><v:QuizView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ResultViewModel}"><v:ResultView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ErrorsViewModel}"><v:ErrorsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FavoritesViewModel}"><v:FavoritesView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SearchViewModel}"><v:SearchView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StatsViewModel}"><v:StatsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MediaLibraryViewModel}"><v:MediaLibraryView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EditorListViewModel}"><v:EditorListView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:QuestionEditorViewModel}"><v:QuestionEditorView /></DataTemplate>
+
+        <Style x:Key="NavLabel" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Visibility" Value="{Binding DataContext.NavCollapsed, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisInv}}" />
+        </Style>
+    </Window.Resources>
+
+    <!-- On a screen smaller than the minimum size the content keeps its minimum size and scrolls (see OnShellSizeChanged). -->
+    <ScrollViewer x:Name="ShellScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False"
+                  IsTabStop="False" SizeChanged="OnShellSizeChanged">
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="NavColumn" Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Navigation ===== -->
+        <Border x:Name="NavBar" Background="{DynamicResource Brush.NavBg}" MaxWidth="360">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="0,12,0,12">
+                    <Button Style="{StaticResource Btn.Ghost}" Foreground="{DynamicResource Brush.NavText}" HorizontalAlignment="Left" Margin="12,0,0,8"
+                            Command="{Binding ToggleNavCommand}" AutomationProperties.Name="{StaticResource S.Nav.Toggle}" ToolTip="{StaticResource S.Nav.Toggle}">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Menu}" Width="22" Height="22" />
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.App.Short}" Margin="12,0,0,0" FontWeight="Bold" FontSize="{DynamicResource Font.Subtitle}" Foreground="{DynamicResource Brush.NavSelectedText}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,12">
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Search}" AutomationProperties.Name="{StaticResource S.Nav.Search}" ToolTip="{StaticResource S.Nav.SearchTip}"
+                                 IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Search}"
+                                 Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Search}">
+                        <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Search}" />
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Settings}" AutomationProperties.Name="{StaticResource S.Nav.Settings}" ToolTip="{StaticResource S.Nav.Settings}"
+                                 IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Settings}"
+                                 Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Settings}">
+                        <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Settings}" />
+                    </RadioButton>
+                    <Button Style="{StaticResource Btn.Ghost}" Foreground="{DynamicResource Brush.NavText}" HorizontalAlignment="Left" Margin="12,4,0,0"
+                            Command="{Binding ShowKeyboardHelpCommand}" AutomationProperties.Name="{StaticResource S.Nav.Keys}" ToolTip="{StaticResource S.Nav.KeysTip}">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Keyboard}" Width="22" Height="22" />
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Keys}" Margin="12,0,0,0" FontWeight="Normal" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Hidden" Focusable="False">
+                    <StackPanel>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Home}" AutomationProperties.Name="{StaticResource S.Nav.Home}" ToolTip="{StaticResource S.Nav.Home}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Home}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Home}" AutomationProperties.AutomationId="Nav.Home">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Home}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Exam}" AutomationProperties.Name="{StaticResource S.Nav.Exam}" ToolTip="{StaticResource S.Nav.Exam}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Exam}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Exam}" AutomationProperties.AutomationId="Nav.Exam">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Exam}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Practice}" AutomationProperties.Name="{StaticResource S.Nav.Practice}" ToolTip="{StaticResource S.Nav.Practice}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Practice}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Practice}">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Practice}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Errors}" AutomationProperties.Name="{StaticResource S.Nav.Errors}" ToolTip="{StaticResource S.Nav.Errors}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Errors}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Errors}" AutomationProperties.AutomationId="Nav.Errors">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Errors}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Star}" AutomationProperties.Name="{StaticResource S.Nav.Favorites}" ToolTip="{StaticResource S.Nav.Favorites}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Favorites}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Favorites}">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Favorites}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Stats}" AutomationProperties.Name="{StaticResource S.Nav.Stats}" ToolTip="{StaticResource S.Nav.Stats}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Stats}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Stats}">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Stats}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Media}" AutomationProperties.Name="{StaticResource S.Nav.Media}" ToolTip="{StaticResource S.Nav.Media}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Media}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Media}" AutomationProperties.AutomationId="Nav.Media">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Media}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Edit}" AutomationProperties.Name="{StaticResource S.Nav.Editor}" ToolTip="{StaticResource S.Nav.Editor}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Editor}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Editor}">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Editor}" />
+                        </RadioButton>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Page ===== -->
+        <ContentControl x:Name="PageHost" Grid.Column="1" Focusable="False" IsTabStop="False"
+                        Content="{Binding CurrentPage, NotifyOnTargetUpdated=True}" TargetUpdated="OnPageChanged" />
+
+        <!-- ===== Loading / start-up error ===== -->
+        <Grid Grid.ColumnSpan="2" Background="{DynamicResource Brush.Bg}" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="560">
+                <c:Icon Data="{StaticResource Icon.Practice}" Width="48" Height="48" Foreground="{DynamicResource Brush.Accent}" Margin="{StaticResource Gap.Bottom.M}" />
+                <TextBlock Style="{StaticResource Text.Title}" HorizontalAlignment="Center" TextAlignment="Center" Text="{StaticResource S.App.Title}" />
+                <TextBlock Style="{StaticResource Text.Muted}" HorizontalAlignment="Center" Text="{StaticResource S.Loading}"
+                           Visibility="{Binding LoadError, Converter={StaticResource HasValueToVisInv}}" />
+                <Border Style="{StaticResource Banner}" Visibility="{Binding LoadError, Converter={StaticResource HasValueToVis}}"
+                        Background="{DynamicResource Brush.DangerSoft}" BorderBrush="{DynamicResource Brush.Danger}">
+                    <TextBlock Style="{StaticResource Text.Body}" Text="{Binding LoadError}" />
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== Image viewer (full window, wheel zoom) ===== -->
+        <Grid x:Name="ImageViewer" Grid.ColumnSpan="2" Background="{DynamicResource Brush.Overlay}"
+              Visibility="{Binding ImageViewerPath, Converter={StaticResource HasValueToVis}}" IsVisibleChanged="OnViewerVisibleChanged">
+            <ScrollViewer x:Name="ViewerScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" PreviewMouseWheel="OnViewerWheel" Focusable="True"
+                          AutomationProperties.Name="{StaticResource S.Viewer.Name}">
+                <Image x:Name="ViewerImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"
+                       Source="{Binding ImageViewerPath, Converter={StaticResource Image}, ConverterParameter=2400}">
+                    <Image.LayoutTransform>
+                        <ScaleTransform x:Name="ViewerScale" ScaleX="1" ScaleY="1" />
+                    </Image.LayoutTransform>
+                </Image>
+            </ScrollViewer>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16">
+                <Border Background="{DynamicResource Brush.Surface}" CornerRadius="{StaticResource Radius.M}" Padding="10,6" Margin="0,0,8,0">
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Viewer.Hint}" VerticalAlignment="Center" />
+                </Border>
+                <Button Command="{Binding CloseOverlaysCommand}" AutomationProperties.Name="{StaticResource S.Common.Close}" ToolTip="{StaticResource S.Common.CloseEsc}">
+                    <c:Icon Data="{StaticResource Icon.Cross}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== Keyboard help (F1) ===== -->
+        <Grid Grid.ColumnSpan="2" Background="{DynamicResource Brush.Overlay}" Visibility="{Binding KeyboardHelpVisible, Converter={StaticResource BoolToVis}}">
+            <Border Style="{StaticResource Card}" MaxWidth="560" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <StackPanel>
+                    <DockPanel Margin="{StaticResource Gap.Bottom.M}">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Ghost}" Command="{Binding CloseOverlaysCommand}" AutomationProperties.Name="{StaticResource S.Common.Close}">
+                            <c:Icon Data="{StaticResource Icon.Cross}" />
+                        </Button>
+                        <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Keys.Title}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                            <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.Resources>
+                            <Style TargetType="Border" x:Key="Kbd">
+                                <Setter Property="Background" Value="{DynamicResource Brush.SurfaceAlt}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource Brush.BorderStrong}" />
+                                <Setter Property="BorderThickness" Value="1" />
+                                <Setter Property="CornerRadius" Value="4" />
+                                <Setter Property="Padding" Value="8,2" />
+                                <Setter Property="Margin" Value="0,4,16,4" />
+                                <Setter Property="HorizontalAlignment" Value="Left" />
+                            </Style>
+                        </Grid.Resources>
+                        <Border Style="{StaticResource Kbd}" Grid.Row="0"><TextBlock Text="1 – 6" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Option}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="1"><TextBlock Text="Enter, →" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Next}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="2"><TextBlock Text="←" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Prev}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="3"><TextBlock Text="F" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Flag}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="4"><TextBlock Text="S" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Fav}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="5"><TextBlock Text="Space" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Video}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="6"><TextBlock Text="Ctrl+F" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="6" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Search}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="7"><TextBlock Text="Esc" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="7" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Esc}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="8"><TextBlock Text="F11" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="8" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Full}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="9"><TextBlock Text="F1" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="9" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Help}" />
+                        <Border Style="{StaticResource Kbd}" Grid.Row="10"><TextBlock Text="Tab" FontWeight="SemiBold" /></Border>
+                        <TextBlock Grid.Row="10" Grid.Column="1" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{StaticResource S.Keys.Tab}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ===== Toast ===== -->
+        <Border Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,96" Padding="16,10" MaxWidth="640"
+                Background="{DynamicResource Brush.Text}" CornerRadius="{StaticResource Radius.M}"
+                Visibility="{Binding ToastText, Converter={StaticResource HasValueToVis}}"
+                AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding ToastText}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding ToastText}" Foreground="{DynamicResource Brush.Surface}" VerticalAlignment="Center" MaxWidth="460" />
+                <Button Margin="16,0,0,0" Style="{StaticResource Btn.Ghost}" Foreground="{DynamicResource Brush.Surface}" Content="{StaticResource S.Common.Undo}"
+                        Command="{Binding UndoToastCommand}" Visibility="{Binding ToastHasUndo, Converter={StaticResource BoolToVis}}" />
+                <Button Margin="4,0,0,0" Style="{StaticResource Btn.Ghost}" Foreground="{DynamicResource Brush.Surface}" Command="{Binding HideToastCommand}"
+                        AutomationProperties.Name="{StaticResource S.Common.Close}">
+                    <c:Icon Data="{StaticResource Icon.Cross}" Width="16" Height="16" />
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+    </ScrollViewer>
+</Window>

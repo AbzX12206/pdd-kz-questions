@@ -1,0 +1,118 @@
+<UserControl x:Class="PddTest.App.Views.MediaLibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls">
+    <DockPanel Margin="{StaticResource Pad.Page}">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Media}" />
+            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding SummaryText}" Margin="{StaticResource Gap.Bottom.M}" />
+                <WrapPanel Margin="{StaticResource Gap.Bottom.S}">
+                    <Button Style="{StaticResource Btn.Primary}" AutomationProperties.AutomationId="Media.AddFiles" Command="{Binding AddFilesCommand}" Margin="0,0,8,8">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Plus}" Width="16" Height="16" Margin="0,0,6,0" />
+                            <TextBlock Text="{StaticResource S.Media.AddFiles}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding ImportFolderCommand}" Margin="0,0,8,8">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Folder}" Width="16" Height="16" Margin="0,0,6,0" />
+                            <TextBlock Text="{StaticResource S.Media.ImportFolder}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding ImportPackageCommand}" Margin="0,0,8,8" ToolTip="{StaticResource S.Media.ImportPackageTip}">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Import}" Width="16" Height="16" Margin="0,0,6,0" />
+                            <TextBlock Text="{StaticResource S.Media.ImportPackage}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding ExportPackageCommand}" ToolTip="{StaticResource S.Media.ExportPackageTip}" Margin="0,0,8,8">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Export}" Width="16" Height="16" Margin="0,0,6,0" />
+                            <TextBlock Text="{StaticResource S.Media.ExportPackage}" />
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+            <StackPanel Orientation="Horizontal" Margin="{StaticResource Gap.Bottom.M}">
+                <RadioButton Style="{StaticResource Chip}" GroupName="MediaTab" Content="{StaticResource S.Media.TabLibrary}" Margin="{StaticResource Gap.Right.S}"
+                             IsChecked="{Binding Tab, Converter={StaticResource Equals}, ConverterParameter=0}" />
+                <RadioButton Style="{StaticResource Chip}" GroupName="MediaTab" Content="{Binding NoImageText}"
+                             IsChecked="{Binding Tab, Converter={StaticResource Equals}, ConverterParameter=1}" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid>
+            <!-- Library -->
+            <Grid Visibility="{Binding Tab, Converter={StaticResource EqualsToVis}, ConverterParameter=0}" x:Name="LibraryTab">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="620" Visibility="{Binding IsEmptyLibrary, Converter={StaticResource BoolToVis}}">
+                    <c:Icon Data="{StaticResource Icon.Media}" Width="40" Height="40" Foreground="{DynamicResource Brush.TextMuted}" Margin="{StaticResource Gap.Bottom.M}" />
+                    <TextBlock Style="{StaticResource Text.Subtitle}" TextAlignment="Center" Text="{StaticResource S.Media.EmptyTitle}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" TextAlignment="Center" Text="{StaticResource S.Media.EmptyText}" Margin="{StaticResource Gap.Bottom.M}" />
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Text="{StaticResource S.Media.NamingTitle}" Margin="{StaticResource Gap.Bottom.S}" />
+                            <TextBlock Text="{StaticResource S.Media.NamingHint}" TextWrapping="Wrap"
+                                       LineHeight="{Binding FontSize, RelativeSource={RelativeSource Self}, Converter={StaticResource LineHeightConverter}}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <ListBox AutomationProperties.AutomationId="Media.Items" ItemsSource="{Binding Items}" Visibility="{Binding IsEmptyLibrary, Converter={StaticResource BoolToVisInv}}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="{StaticResource S.Nav.Media}" VirtualizingPanel.IsVirtualizing="True">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel AutomationProperties.Name="{Binding Name}">
+                                <Grid DockPanel.Dock="Left" Width="96" Height="72" Margin="0,0,14,0">
+                                    <Border Background="{DynamicResource Brush.SurfaceAlt}" CornerRadius="{StaticResource Radius.S}" />
+                                    <Image Source="{Binding ThumbPath, Converter={StaticResource Image}, ConverterParameter=192}" Stretch="Uniform" />
+                                    <c:Icon Data="{StaticResource Icon.Video}" Width="28" Height="28" Visibility="{Binding IsVideo, Converter={StaticResource BoolToVis}}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                </Grid>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="{StaticResource S.Common.Open}" Margin="{StaticResource Gap.Right.S}"
+                                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    <Button Style="{StaticResource Btn.Ghost}" ToolTip="{StaticResource S.Common.Delete}" AutomationProperties.Name="{StaticResource S.Common.Delete}"
+                                            Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+                                        <c:Icon Data="{StaticResource Icon.Trash}" Width="18" Height="18" />
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Info}" Style="{StaticResource Text.Muted}" />
+                                    <TextBlock Text="{Binding Links}" Style="{StaticResource Text.Muted}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+
+            <!-- Questions that need an image -->
+            <DockPanel Visibility="{Binding Tab, Converter={StaticResource EqualsToVis}, ConverterParameter=1}">
+                <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="{StaticResource S.Media.NamingTitle}" Margin="{StaticResource Gap.Bottom.S}" />
+                        <TextBlock Text="{StaticResource S.Media.NamingHint}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <ListBox ItemsSource="{Binding NoImage}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"
+                         AutomationProperties.Name="{Binding NoImageText}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel AutomationProperties.Name="{Binding Text}">
+                                <Button DockPanel.Dock="Right" Content="{StaticResource S.Common.Open}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                        Command="{Binding DataContext.OpenQuestionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                    <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0">
+                                        <Run Text="{Binding TopicName, Mode=OneWay}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{StaticResource S.Media.FileName}" />
+                                        <Run Text="{Binding FileHint, Mode=OneWay}" FontFamily="Consolas" Foreground="{DynamicResource Brush.Text}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>
