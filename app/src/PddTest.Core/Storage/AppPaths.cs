@@ -25,6 +25,9 @@ namespace PddTest.Core.Storage
         /// <summary>A database imported by the user ("Сұрақтар базасын жаңарту") replaces the bundled one.</summary>
         public string UserQuestions => Path.Combine(Root, "questions.json");
 
+        /// <summary>Copy of the question editor's changes (the tables in progress.db are the main store).</summary>
+        public string UserEdits => Path.Combine(Root, "user_questions.json");
+
         public void EnsureCreated()
         {
             Directory.CreateDirectory(Root);

@@ -47,7 +47,37 @@ namespace PddTest.App.Views
             System.Windows.Automation.AutomationProperties.SetName(this, title);
         }
 
-        private void OnOk(object sender, RoutedEventArgs e) => DialogResult = true;
+        /// <summary>Which button closed the dialog: 0 = OK, 1 = the alternative button, -1 = cancel or closed.</summary>
+        public int Choice { get; private set; } = -1;
+
+        /// <summary>Third button (between cancel and OK) and a wider window for side-by-side content.</summary>
+        public void SetupAlt(string? altText, bool wide)
+        {
+            if (altText != null)
+            {
+                AltButton.Content = altText;
+                AltButton.Visibility = Visibility.Visible;
+            }
+            if (wide)
+            {
+                Width = 900;
+                MaxWidth = 1100;
+                TitleText.MaxWidth = 800;
+                MaxHeight = System.Math.Max(400, SystemParameters.WorkArea.Height - 40);
+            }
+        }
+
+        private void OnAlt(object sender, RoutedEventArgs e)
+        {
+            Choice = 1;
+            DialogResult = true;
+        }
+
+        private void OnOk(object sender, RoutedEventArgs e)
+        {
+            Choice = 0;
+            DialogResult = true;
+        }
 
         private void OnCancel(object sender, RoutedEventArgs e) => DialogResult = false;
     }

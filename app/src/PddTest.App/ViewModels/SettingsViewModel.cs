@@ -185,6 +185,8 @@ namespace PddTest.App.ViewModels
                 _state.RefreshMediaSet();
                 RefreshAbout();
                 _main.ShowToast(Loc.Format("S.Update.Done", loaded.AcceptedCount));
+                // Edited questions whose source text changed: keep mine / take new / later.
+                EditorDialogs.ResolveConflicts(_state, _dialogs);
             }
             catch (Exception ex)
             {
@@ -201,6 +203,7 @@ namespace PddTest.App.ViewModels
             _state.SetBank(loaded);
             _state.RefreshMediaSet();
             RefreshAbout();
+            EditorDialogs.ResolveConflicts(_state, _dialogs);
         }
 
         [RelayCommand]

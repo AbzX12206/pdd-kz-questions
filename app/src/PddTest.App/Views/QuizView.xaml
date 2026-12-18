@@ -158,6 +158,20 @@
                                     Visibility="{Binding NeedsReviewBadge, Converter={StaticResource BoolToVis}}" ToolTip="{StaticResource S.Quiz.NeedsReviewTip}">
                                 <TextBlock Text="{StaticResource S.Quiz.NeedsReview}" FontSize="{DynamicResource Font.Small}" FontWeight="SemiBold" />
                             </Border>
+                            <Border Style="{StaticResource Badge.Modified}" Margin="0,0,8,4" Visibility="{Binding ModifiedBadge, Converter={StaticResource BoolToVis}}" ToolTip="{StaticResource S.Editor.Badge.ModifiedTip}">
+                                <TextBlock Text="{StaticResource S.Editor.Badge.Modified}" FontSize="{DynamicResource Font.Small}" FontWeight="SemiBold" />
+                            </Border>
+                            <Border Style="{StaticResource Badge.Own}" Margin="0,0,8,4" Visibility="{Binding OwnBadge, Converter={StaticResource BoolToVis}}" ToolTip="{StaticResource S.Editor.Badge.OwnTip}">
+                                <TextBlock Text="{StaticResource S.Editor.Badge.Own}" FontSize="{DynamicResource Font.Small}" FontWeight="SemiBold" />
+                            </Border>
+                            <Button Style="{StaticResource Btn.Ghost}" Padding="8,2" Margin="0,0,8,4" Command="{Binding EditQuestionCommand}"
+                                    Visibility="{Binding CanEdit, Converter={StaticResource BoolToVis}}"
+                                    AutomationProperties.Name="{StaticResource S.Editor.Edit}" ToolTip="{StaticResource S.Editor.EditTip}">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:Icon Data="{StaticResource Icon.Edit}" Width="14" Height="14" Margin="0,0,4,0" />
+                                    <TextBlock Text="{StaticResource S.Editor.Edit}" FontSize="{DynamicResource Font.Small}" />
+                                </StackPanel>
+                            </Button>
                         </WrapPanel>
                         <TextBlock x:Name="QuestionTextBlock" Text="{Binding QuestionText}" FontSize="{DynamicResource Font.Question}" FontWeight="SemiBold" TextWrapping="Wrap"
                                    LineHeight="{Binding FontSize, RelativeSource={RelativeSource Self}, Converter={StaticResource LineHeightConverter}}"

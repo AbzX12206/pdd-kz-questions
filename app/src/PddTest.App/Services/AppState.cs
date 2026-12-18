@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PddTest.Core.Common;
+using PddTest.Core.Editing;
 using PddTest.Core.Media;
 using PddTest.Core.Options;
 using PddTest.Core.Questions;
@@ -32,6 +33,7 @@ namespace PddTest.App.Services
             Shuffler = BuildShuffler();
             Media = new MediaLibrary(paths, store, images, log);
             Media.Changed += (_, __) => RefreshMediaSet();
+            Edits = new QuestionEditService(store, paths.UserEdits, SystemClock.Instance, log);
             Study = new StudyService(() => Bank, store, () => Settings, () => Shuffler, () => Config.TopicWeights, SystemClock.Instance);
         }
 
@@ -46,7 +48,24 @@ namespace PddTest.App.Services
         public StudyService Study { get; }
         public AppSettings Settings { get; private set; }
         public OptionShuffler Shuffler { get; private set; }
+        /// <summary>
+        /// The question set every mode uses: source base + the user's overrides + own questions − hidden.
+        /// The source base (<see cref="SourceBank"/>) is never changed.
+        /// </summary>
         public QuestionBank Bank { get; private set; } = QuestionBank.Empty;
+
+        public QuestionBank SourceBank => Merged.Source;
+        public MergeResult Merged { get; private set; } = QuestionMerger.Merge(QuestionBank.Empty, Array.Empty<QuestionEdit>(), Array.Empty<string>());
+        public QuestionEditService Edits { get; }
+
+        private PddText? _pddText;
+
+        /// <summary>Official Kazakh text of the Rules (Data\pdd_text_kk.md), loaded on first use.</summary>
+        public PddText PddText => _pddText ??= LoadPddText();
+
+        public QuestionValidator Validator => new QuestionValidator(Shuffler, PddText);
+
+        public EditKind EditKindOf(string id) => Merged.KindOf(id);
         public QuestionLoadResult? LoadResult { get; private set; }
 
         /// <summary>True when the low-end mode is on (explicitly or detected).</summary>
@@ -88,9 +107,39 @@ namespace PddTest.App.Services
         public void SetBank(QuestionLoadResult r)
         {
             LoadResult = r;
-            Bank = r.Bank;
+            ApplyEdits(r.Bank);
+        }
+
+        /// <summary>Re-reads the editor's changes (after a save, revert, hide or import) and rebuilds <see cref="Bank"/>.</summary>
+        public void RefreshEdits() => ApplyEdits(Merged.Source);
+
+        private void ApplyEdits(QuestionBank source)
+        {
+            try
+            {
+                Merged = Edits.Merge(source);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Question edits could not be applied, using the source base", ex);
+                Merged = QuestionMerger.Merge(source, Array.Empty<QuestionEdit>(), Array.Empty<string>());
+            }
+            Bank = Merged.Bank;
             _search = null;
             BankChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private PddText LoadPddText()
+        {
+            try
+            {
+                return PddText.Load(Path.Combine(DataDir, "pdd_text_kk.md"));
+            }
+            catch (Exception ex)
+            {
+                Log.Error("pdd_text_kk.md could not be read", ex);
+                return PddText.Empty;
+            }
         }
 
         public void SaveSettings(AppSettings s)

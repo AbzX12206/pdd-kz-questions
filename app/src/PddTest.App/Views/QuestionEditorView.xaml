@@ -1,0 +1,308 @@
+<UserControl x:Class="PddTest.App.Views.QuestionEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls"
+             PreviewKeyDown="OnPreviewKeyDown">
+    <UserControl.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,12,0,4" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text}" />
+        </Style>
+        <Style x:Key="FieldHint" TargetType="TextBlock" BasedOn="{StaticResource Text.Muted}">
+            <Setter Property="FontSize" Value="{DynamicResource Font.Small}" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="IconBtn" TargetType="Button" BasedOn="{StaticResource Btn.Ghost}">
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="MinWidth" Value="36" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Margin" Value="2,0,0,0" />
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="{StaticResource Pad.Page}">
+        <!-- Header: title, id, badges, actions. -->
+        <DockPanel DockPanel.Dock="Top" Margin="{StaticResource Gap.Bottom.S}">
+            <StackPanel DockPanel.Dock="Left" Margin="0,0,16,0">
+                <TextBlock Style="{StaticResource Text.Title}" Text="{Binding Title}" Margin="0" />
+                <WrapPanel Margin="0,4,0,0">
+                    <TextBlock Text="{Binding IdText}" Style="{StaticResource Text.Muted}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <Border Style="{StaticResource Badge.Modified}" Visibility="{Binding IsModified, Converter={StaticResource BoolToVis}}" ToolTip="{StaticResource S.Editor.Badge.ModifiedTip}">
+                        <TextBlock Text="{StaticResource S.Editor.Badge.Modified}" FontSize="{DynamicResource Font.Small}" />
+                    </Border>
+                    <Border Style="{StaticResource Badge.Own}" Visibility="{Binding IsOwn, Converter={StaticResource BoolToVis}}" ToolTip="{StaticResource S.Editor.Badge.OwnTip}">
+                        <TextBlock Text="{StaticResource S.Editor.Badge.Own}" FontSize="{DynamicResource Font.Small}" />
+                    </Border>
+                    <Border Style="{StaticResource Badge.Plain}" Visibility="{Binding IsHidden, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{StaticResource S.Editor.Badge.Hidden}" FontSize="{DynamicResource Font.Small}" />
+                    </Border>
+                    <Border Style="{StaticResource Badge.Danger}" Visibility="{Binding HasConflict, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{StaticResource S.Editor.Badge.Conflict}" FontSize="{DynamicResource Font.Small}" />
+                    </Border>
+                </WrapPanel>
+            </StackPanel>
+            <WrapPanel HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button Style="{StaticResource IconBtn}" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}"
+                        AutomationProperties.Name="{StaticResource S.Editor.Undo}" ToolTip="{StaticResource S.Editor.Undo}">
+                    <c:Icon Data="{StaticResource Icon.Undo}" Width="18" Height="18" />
+                </Button>
+                <Button Style="{StaticResource IconBtn}" Command="{Binding RedoCommand}" IsEnabled="{Binding CanRedo}" Margin="2,0,8,0"
+                        AutomationProperties.Name="{StaticResource S.Editor.Redo}" ToolTip="{StaticResource S.Editor.Redo}">
+                    <c:Icon Data="{StaticResource Icon.Redo}" Width="18" Height="18" />
+                </Button>
+                <Button Margin="0,0,8,8" Command="{Binding HistoryCommand}" Visibility="{Binding CanCopy, Converter={StaticResource BoolToVis}}" AutomationProperties.Name="{StaticResource S.Editor.History}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Clock}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Editor.History}" />
+                    </StackPanel>
+                </Button>
+                <Button Margin="0,0,8,8" Command="{Binding CopyFromCommand}" Visibility="{Binding CanCopy, Converter={StaticResource BoolToVis}}"
+                        AutomationProperties.Name="{StaticResource S.Editor.CopyFrom}" ToolTip="{StaticResource S.Editor.CopyFromTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Copy}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Editor.CopyFrom}" />
+                    </StackPanel>
+                </Button>
+                <Button Margin="0,0,8,8" Command="{Binding ToggleHiddenCommand}" Visibility="{Binding CanHide, Converter={StaticResource BoolToVis}}" AutomationProperties.Name="{Binding HideText}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.EyeOff}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{Binding HideText}" />
+                    </StackPanel>
+                </Button>
+                <Button Margin="0,0,8,8" Command="{Binding RevertCommand}" Visibility="{Binding CanRevert, Converter={StaticResource BoolToVis}}" AutomationProperties.Name="{StaticResource S.Editor.Revert}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Undo}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Editor.Revert}" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Btn.Danger}" Margin="0,0,8,8" Command="{Binding DeleteCommand}" Visibility="{Binding CanDelete, Converter={StaticResource BoolToVis}}"
+                        AutomationProperties.Name="{StaticResource S.Editor.Delete}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Trash}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Editor.Delete}" />
+                    </StackPanel>
+                </Button>
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- Footer: save / cancel. -->
+        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{StaticResource S.Editor.Cancel}" Command="{Binding CancelCommand}" Margin="0,0,8,0" />
+                <Button Style="{StaticResource Btn.Primary}" Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" AutomationProperties.Name="{StaticResource S.Editor.Save}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Check}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Editor.Save}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Only the PDD text decides what is correct. -->
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.FlagSoft}" CornerRadius="{StaticResource Radius.M}" Padding="12,8" Margin="{StaticResource Gap.Bottom.S}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Command="{Binding OpenPointCommand}" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="{StaticResource S.Editor.OpenPoint}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Book}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Editor.OpenPoint}" />
+                    </StackPanel>
+                </Button>
+                <c:Icon DockPanel.Dock="Left" Data="{StaticResource Icon.Warning}" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Text}" />
+                <TextBlock Text="{StaticResource S.Editor.Warning}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Text}" />
+            </DockPanel>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" MinWidth="380" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="2*" MinWidth="280" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Form -->
+            <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <StackPanel Margin="0,0,8,12">
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Topic}" Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding Topics}" SelectedItem="{Binding Topic}" DisplayMemberPath="Name" AutomationProperties.Name="{StaticResource S.Editor.Field.Topic}" />
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Text}" />
+                    <TextBox x:Name="QuestionText" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="72" Padding="8,6"
+                             IsUndoEnabled="False" AutomationProperties.Name="{StaticResource S.Editor.Field.Text}" />
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Options}" />
+                    <TextBlock Style="{StaticResource FieldHint}" Text="{StaticResource S.Editor.Field.OptionsHint}" Margin="0,0,0,6" />
+                    <ItemsControl x:Name="OptionList" ItemsSource="{Binding Options}" AllowDrop="True" Focusable="False"
+                                  DragOver="OnOptionDragOver" Drop="OnOptionDrop" AutomationProperties.Name="{StaticResource S.Editor.Field.Options}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="Row" Margin="0,0,0,6" Padding="4" CornerRadius="{StaticResource Radius.M}" BorderThickness="1"
+                                        BorderBrush="{DynamicResource Brush.Border}" Background="{DynamicResource Brush.Surface}">
+                                    <DockPanel>
+                                        <!-- Drag handle: hold and drag to reorder (arrow buttons do the same from the keyboard). -->
+                                        <Border DockPanel.Dock="Left" Background="Transparent" Cursor="SizeAll" Padding="4,0" VerticalAlignment="Center"
+                                                PreviewMouseLeftButtonDown="OnHandleDown" PreviewMouseMove="OnHandleMove" ToolTip="{StaticResource S.Editor.Field.OptionsHint}">
+                                            <c:Icon Data="{StaticResource Icon.Menu}" Width="16" Height="16" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        </Border>
+                                        <RadioButton DockPanel.Dock="Left" IsChecked="{Binding IsCorrect}" VerticalAlignment="Center" Margin="4,0,6,0"
+                                                     AutomationProperties.Name="{Binding CorrectName}" ToolTip="{Binding CorrectName}" />
+                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0" MinWidth="14" />
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Style="{StaticResource IconBtn}" IsEnabled="{Binding CanMoveUp}"
+                                                    Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="{StaticResource S.Editor.Option.Up}" ToolTip="{StaticResource S.Editor.Option.Up}">
+                                                <c:Icon Data="{StaticResource Icon.Up}" Width="16" Height="16" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconBtn}" IsEnabled="{Binding CanMoveDown}"
+                                                    Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="{StaticResource S.Editor.Option.Down}" ToolTip="{StaticResource S.Editor.Option.Down}">
+                                                <c:Icon Data="{StaticResource Icon.Down}" Width="16" Height="16" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconBtn}"
+                                                    Command="{Binding DataContext.RemoveOptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="{StaticResource S.Editor.Option.Remove}" ToolTip="{StaticResource S.Editor.Option.Remove}">
+                                                <c:Icon Data="{StaticResource Icon.Trash}" Width="16" Height="16" />
+                                            </Button>
+                                        </StackPanel>
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Badge.Plain}" Margin="6,0,0,0" Visibility="{Binding IsPinned, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="{StaticResource S.Editor.Option.Pinned}" FontSize="{DynamicResource Font.Small}" />
+                                        </Border>
+                                        <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Padding="6,4" VerticalAlignment="Center" IsUndoEnabled="False"
+                                                 AutomationProperties.Name="{Binding Name}" />
+                                    </DockPanel>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsCorrect}" Value="True">
+                                        <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+                                        <Setter TargetName="Row" Property="BorderThickness" Value="2" />
+                                        <Setter TargetName="Row" Property="Background" Value="{DynamicResource Brush.SuccessSoft}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding HasError}" Value="True">
+                                        <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+                                        <Setter TargetName="Row" Property="BorderThickness" Value="2" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button HorizontalAlignment="Left" Command="{Binding AddOptionCommand}" IsEnabled="{Binding CanAddOption}" AutomationProperties.Name="{StaticResource S.Editor.Option.Add}">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource Icon.Plus}" Width="16" Height="16" Margin="0,0,6,0" />
+                            <TextBlock Text="{StaticResource S.Editor.Option.Add}" />
+                        </StackPanel>
+                    </Button>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Explanation}" />
+                    <TextBox Text="{Binding Explanation, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="56" Padding="8,6" IsUndoEnabled="False"
+                             AutomationProperties.Name="{StaticResource S.Editor.Field.Explanation}" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="Auto" MinWidth="150" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.RuleRef}" />
+                            <TextBox Text="{Binding RuleRef, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" IsUndoEnabled="False" AutomationProperties.Name="{StaticResource S.Editor.Field.RuleRef}" />
+                            <TextBlock Style="{StaticResource FieldHint}" Text="{StaticResource S.Editor.Field.RuleRefHint}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Difficulty}" />
+                            <ComboBox ItemsSource="{Binding Difficulties}" SelectedItem="{Binding Difficulty}" DisplayMemberPath="Name" AutomationProperties.Name="{StaticResource S.Editor.Field.Difficulty}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Signs}" />
+                    <TextBox Text="{Binding Signs, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" IsUndoEnabled="False" AutomationProperties.Name="{StaticResource S.Editor.Field.Signs}" />
+                    <TextBlock Style="{StaticResource FieldHint}" Text="{StaticResource S.Editor.Field.SignsHint}" />
+
+                    <CheckBox Margin="0,12,0,0" IsChecked="{Binding NeedsImage}" Content="{StaticResource S.Editor.Field.NeedsImage}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Live preview and checks -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <StackPanel Margin="0,0,4,12">
+                    <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                        <StackPanel>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Command="{Binding ReshuffleCommand}" IsEnabled="{Binding ShufflePreview}"
+                                        AutomationProperties.Name="{StaticResource S.Editor.Reshuffle}" ToolTip="{StaticResource S.Editor.Reshuffle}">
+                                    <c:Icon Data="{StaticResource Icon.Redo}" Width="16" Height="16" />
+                                </Button>
+                                <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Editor.Preview}" Margin="0" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource FieldHint}" Text="{StaticResource S.Editor.PreviewHint}" Margin="0,2,0,6" />
+                            <CheckBox IsChecked="{Binding ShufflePreview}" Content="{StaticResource S.Editor.PreviewShuffle}" Margin="{StaticResource Gap.Bottom.S}" />
+                            <Border Background="{DynamicResource Brush.SurfaceAlt}" CornerRadius="{StaticResource Radius.S}" Padding="6,2" HorizontalAlignment="Left" Margin="0,0,0,6"
+                                    Visibility="{Binding PreviewTopic, Converter={StaticResource HasValueToVis}}">
+                                <TextBlock Text="{Binding PreviewTopic}" FontSize="{DynamicResource Font.Small}" Foreground="{DynamicResource Brush.TextMuted}" TextWrapping="Wrap" />
+                            </Border>
+                            <TextBlock Text="{Binding PreviewText}" TextWrapping="Wrap" FontSize="{DynamicResource Font.Subtitle}" FontWeight="SemiBold" Margin="{StaticResource Gap.Bottom.S}" />
+                            <ItemsControl ItemsSource="{Binding PreviewOptions}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="Opt" Margin="0,0,0,6" Padding="10,8" CornerRadius="{StaticResource Radius.M}" BorderThickness="1"
+                                                BorderBrush="{DynamicResource Brush.Border}" Background="{DynamicResource Brush.Surface}">
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                                <c:Icon x:Name="Mark" DockPanel.Dock="Right" Data="{StaticResource Icon.Check}" Width="16" Height="16" Margin="6,0,0,0" Visibility="Collapsed" Foreground="{DynamicResource Brush.Success}" />
+                                                <Border DockPanel.Dock="Right" Style="{StaticResource Badge.Plain}" Margin="6,0,0,0" Visibility="{Binding IsPinned, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock Text="{StaticResource S.Editor.Option.Pinned}" FontSize="{DynamicResource Font.Small}" />
+                                                </Border>
+                                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                            </DockPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsCorrect}" Value="True">
+                                                <Setter TargetName="Opt" Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+                                                <Setter TargetName="Opt" Property="Background" Value="{DynamicResource Brush.SuccessSoft}" />
+                                                <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Editor.Issues}" Margin="{StaticResource Gap.Bottom.S}" />
+                            <TextBlock Text="{StaticResource S.Editor.NoIssues}" Style="{StaticResource Text.Muted}" TextWrapping="Wrap"
+                                       Visibility="{Binding Issues.Count, Converter={StaticResource EqualsToVis}, ConverterParameter=0}" />
+                            <ItemsControl ItemsSource="{Binding Issues}" Focusable="False" AutomationProperties.LiveSetting="Polite">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="Issue" Style="{StaticResource Badge.Flag}" Margin="0,0,0,6" Padding="8,6" HorizontalAlignment="Stretch"
+                                                AutomationProperties.Name="{Binding AutomationName}">
+                                            <DockPanel>
+                                                <c:Icon x:Name="Glyph" DockPanel.Dock="Left" Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,8,0" VerticalAlignment="Top" />
+                                                <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,6,0,0" Content="{StaticResource S.Editor.SimilarOpen}"
+                                                        Visibility="{Binding HasSimilar, Converter={StaticResource BoolToVis}}"
+                                                        Command="{Binding DataContext.OpenSimilarCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Severity}" FontWeight="SemiBold" FontSize="{DynamicResource Font.Small}" />
+                                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                <Setter TargetName="Issue" Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
+                                                <Setter TargetName="Issue" Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+                                                <Setter TargetName="Glyph" Property="Data" Value="{StaticResource Icon.Cross}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

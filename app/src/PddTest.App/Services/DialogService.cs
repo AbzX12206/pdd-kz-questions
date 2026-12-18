@@ -15,6 +15,35 @@ namespace PddTest.App.Services
         public bool Confirm(string title, string message, string okText, string? cancelText = null, bool danger = false, object? body = null)
             => Show(DialogKind.Question, title, message, body, okText, cancelText ?? Loc.Get("S.Common.Cancel"), danger, null);
 
+        /// <summary>Three answers: 0 = <paramref name="okText"/>, 1 = <paramref name="altText"/>, -1 = <paramref name="cancelText"/> or closed.</summary>
+        public int Choose(string title, string message, object? body, string okText, string altText, string cancelText, bool wide = false)
+        {
+            if (AutoAnswer.HasValue) return AutoAnswer.Value ? 0 : -1;
+            var dlg = Create();
+            dlg.Setup(DialogKind.Question, title, message, body, okText, cancelText, false, null);
+            dlg.SetupAlt(altText, wide);
+            return dlg.ShowDialog() == true ? dlg.Choice : -1;
+        }
+
+        /// <summary>Info dialog for long content (side-by-side texts, history).</summary>
+        public bool ShowWide(string title, string message, object? body, string okText, string? cancelText = null)
+        {
+            if (AutoAnswer.HasValue) return AutoAnswer.Value;
+            var dlg = Create();
+            dlg.Setup(DialogKind.Info, title, message, body, okText, cancelText, false, null);
+            dlg.SetupAlt(null, true);
+            return dlg.ShowDialog() == true;
+        }
+
+        private static DialogWindow Create()
+        {
+            var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
+            var dlg = new DialogWindow();
+            if (owner != null && owner.IsVisible && !ReferenceEquals(owner, dlg)) dlg.Owner = owner;
+            else dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            return dlg;
+        }
+
         public void Info(string title, string message, object? body = null)
             => Show(DialogKind.Info, title, message, body, Loc.Get("S.Common.Ok"), null, false, null);
 

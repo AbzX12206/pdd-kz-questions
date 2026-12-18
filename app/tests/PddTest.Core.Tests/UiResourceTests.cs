@@ -96,6 +96,7 @@ namespace PddTest.Core.Tests
             Check("S.Update.Fail.", typeof(Questions.LoadFailure), "None");
             Check("S.Startup.NoQuestions.", typeof(Questions.LoadFailure), "None");
             Check("S.Bulk.Skip.", typeof(Media.BulkSkipReason));
+            Check("S.Editor.Issue.", typeof(Editing.IssueCode));
         }
 
         [Fact]

@@ -658,4 +658,33 @@
         <Setter Property="Padding" Value="14,10" />
         <Setter Property="Margin" Value="{StaticResource Gap.Bottom.M}" />
     </Style>
+    <!-- Small labels next to a question: "Өзгертілген", "Өз сұрағым", hidden, conflict. Text keeps Brush.Text for contrast. -->
+    <Style x:Key="Badge" TargetType="Border">
+        <Setter Property="CornerRadius" Value="{StaticResource Radius.S}" />
+        <Setter Property="Padding" Value="6,2" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.Text}" />
+    </Style>
+    <Style x:Key="Badge.Modified" TargetType="Border" BasedOn="{StaticResource Badge}">
+        <Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+    </Style>
+    <Style x:Key="Badge.Own" TargetType="Border" BasedOn="{StaticResource Badge}">
+        <Setter Property="Background" Value="{DynamicResource Brush.SuccessSoft}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+    </Style>
+    <Style x:Key="Badge.Danger" TargetType="Border" BasedOn="{StaticResource Badge}">
+        <Setter Property="Background" Value="{DynamicResource Brush.DangerSoft}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Danger}" />
+    </Style>
+    <Style x:Key="Badge.Flag" TargetType="Border" BasedOn="{StaticResource Badge}">
+        <Setter Property="Background" Value="{DynamicResource Brush.FlagSoft}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Flag}" />
+    </Style>
+    <Style x:Key="Badge.Plain" TargetType="Border" BasedOn="{StaticResource Badge}">
+        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceAlt}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.BorderStrong}" />
+    </Style>
 </ResourceDictionary>

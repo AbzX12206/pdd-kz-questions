@@ -45,6 +45,8 @@
     <None Include="..\..\..\data\questions.json" Link="Data\questions.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\data\config.json" Link="Data\config.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\data\topics_kk.json" Link="Data\topics_kk.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Official Kazakh text of the Rules (cached in the repository): "Тармақты ашу" in the question editor. -->
+    <None Include="..\..\..\data\sources\pdd_text_kk.md" Link="Data\pdd_text_kk.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\LICENSE-DATA" Link="Licenses\LICENSE-DATA.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -102,6 +102,7 @@ namespace PddTest.App.ViewModels
                 case Section.Media: await Navigate<MediaLibraryViewModel>(); break;
                 case Section.Settings: await Navigate<SettingsViewModel>(); break;
                 case Section.Search: await Navigate<SearchViewModel>(); break;
+                case Section.Editor: await Navigate<EditorListViewModel>(); break;
             }
         }
 
@@ -210,6 +211,9 @@ namespace PddTest.App.ViewModels
                     if (CurrentPage is HomeViewModel h) await h.OnNavigatedTo();
                 }
             }
+            // The question base changed under the user's edits since the last run.
+            if (State.Merged.Conflicts.Count > 0 && !(CurrentPage is QuizViewModel))
+                EditorDialogs.ResolveConflicts(State, Dialogs);
         }
     }
 }

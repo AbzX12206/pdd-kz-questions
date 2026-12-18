@@ -53,6 +53,9 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private bool _canGoNext;
         [ObservableProperty] private bool _isLast;
         [ObservableProperty] private bool _needsReviewBadge;
+        [ObservableProperty] private bool _modifiedBadge;
+        [ObservableProperty] private bool _ownBadge;
+        [ObservableProperty] private bool _canEdit;
         [ObservableProperty] private string _answeredText = "";
 
         public QuizViewModel(AppState state, MainViewModel main, DialogService dialogs, MediaActions media)
@@ -153,6 +156,11 @@ namespace PddTest.App.ViewModels
             QuestionText = q.Text;
             TopicName = _state.TopicName(q.Topic);
             NeedsReviewBadge = !q.IsOk;
+            var kind = _state.EditKindOf(q.Id);
+            ModifiedBadge = kind == PddTest.Core.Editing.EditKind.Modified;
+            OwnBadge = kind == PddTest.Core.Editing.EditKind.Own;
+            // Not during a running exam: the form shows the correct answer.
+            CanEdit = !(s.IsExam && !s.IsFinished);
             CanGoPrevious = s.CanGoPrevious;
             CanGoNext = s.CanGoNext;
             IsLast = !s.CanGoNext;
@@ -432,6 +440,21 @@ namespace PddTest.App.ViewModels
 
         [RelayCommand]
         private Task Close() => _main.GoBack();
+
+        /// <summary>"Өңдеу": opens the question in the editor; the change applies from the next session.</summary>
+        [RelayCommand]
+        private Task EditQuestion()
+        {
+            var q = _session?.Current?.Question;
+            if (q == null || !CanEdit) return Task.CompletedTask;
+            var before = _state.Merged;
+            var current = before.All.Find(q.Id) ?? q;
+            return _main.Navigate<QuestionEditorViewModel>(e => e.Init(current, null, async () =>
+            {
+                await _main.Show(this);
+                if (!ReferenceEquals(before, _state.Merged)) _main.ShowToast(Loc.Get("S.Editor.FromQuiz"));
+            }));
+        }
 
         private void OnTick()
         {

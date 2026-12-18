@@ -38,4 +38,10 @@
     <StreamGeometry x:Key="Icon.ZoomIn">M10.5,3.5 A6.5,6.5 0 1 1 10.49,3.5 Z M15.3,15.3 L20.5,20.5 M10.5,7.5 L10.5,13.5 M7.5,10.5 L13.5,10.5</StreamGeometry>
     <StreamGeometry x:Key="Icon.Up">M5,15 L12,8 L19,15</StreamGeometry>
     <StreamGeometry x:Key="Icon.Down">M5,9 L12,16 L19,9</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Edit">M5,3.5 L14,3.5 L18,7.5 L18,11 M14,3.5 L14,7.5 L18,7.5 M5,3.5 L5,20.5 L10,20.5 M8,9 L12,9 M8,12.5 L13,12.5 M12.5,20.5 L13.1,17.6 L19,11.7 L21.3,14 L15.4,19.9 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Eye">M2.5,12 C5,7 8.5,5 12,5 C15.5,5 19,7 21.5,12 C19,17 15.5,19 12,19 C8.5,19 5,17 2.5,12 Z M12,9 A3,3 0 1 1 11.99,9 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.EyeOff">M2.5,12 C5,7 8.5,5 12,5 C15.5,5 19,7 21.5,12 C19,17 15.5,19 12,19 C8.5,19 5,17 2.5,12 Z M4,20 L20,4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Copy">M8,8 L19,8 L19,20 L8,20 Z M5,16 L5,4 L15,4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Redo">M15,5 L19.5,9.5 L15,14 M19.5,9.5 L9.5,9.5 A5,5 0 0 0 9.5,19.5 L14,19.5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Book">M5,4 L17,4 A2,2 0 0 1 19,6 L19,20 L7,20 A2,2 0 0 1 5,18 Z M5,18 A2,2 0 0 1 7,16 L19,16 M9,8 L15,8 M9,11 L14,11</StreamGeometry>
 </ResourceDictionary>

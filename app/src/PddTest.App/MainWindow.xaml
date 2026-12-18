@@ -23,6 +23,8 @@
         <DataTemplate DataType="{x:Type vm:StatsViewModel}"><v:StatsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:MediaLibraryViewModel}"><v:MediaLibraryView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EditorListViewModel}"><v:EditorListView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:QuestionEditorViewModel}"><v:QuestionEditorView /></DataTemplate>
 
         <Style x:Key="NavLabel" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="NoWrap" />
@@ -107,6 +109,11 @@
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Media}"
                                      Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Media}">
                             <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Media}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Edit}" AutomationProperties.Name="{StaticResource S.Nav.Editor}" ToolTip="{StaticResource S.Nav.Editor}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Editor}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Editor}">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Editor}" />
                         </RadioButton>
                     </StackPanel>
                 </ScrollViewer>

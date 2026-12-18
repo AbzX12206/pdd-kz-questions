@@ -67,4 +67,104 @@
             </ListBox>
         </StackPanel>
     </DataTemplate>
+    <!-- Question editor: one read-only version of a question. -->
+    <DataTemplate DataType="{x:Type vm:ConflictSide}">
+        <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="{StaticResource Radius.M}" Padding="12">
+            <StackPanel>
+                <TextBlock Text="{Binding Label}" FontWeight="SemiBold" FontSize="{DynamicResource Font.Subtitle}" TextWrapping="Wrap" Margin="{StaticResource Gap.Bottom.S}" />
+                <TextBlock Text="{Binding Topic}" FontSize="{DynamicResource Font.Small}" Foreground="{DynamicResource Brush.TextMuted}" TextWrapping="Wrap"
+                           Visibility="{Binding Topic, Converter={StaticResource HasValueToVis}}" />
+                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,4,0,8" />
+                <ItemsControl ItemsSource="{Binding Options}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border x:Name="Opt" Margin="0,0,0,4" Padding="8,4" CornerRadius="{StaticResource Radius.S}" BorderThickness="1" BorderBrush="{DynamicResource Brush.Border}">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                    <c:Icon x:Name="Mark" DockPanel.Dock="Right" Data="{StaticResource Icon.Check}" Width="14" Height="14" Margin="6,0,0,0" Visibility="Collapsed" Foreground="{DynamicResource Brush.Success}" />
+                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                </DockPanel>
+                            </Border>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsCorrect}" Value="True">
+                                    <Setter TargetName="Opt" Property="Background" Value="{DynamicResource Brush.SuccessSoft}" />
+                                    <Setter TargetName="Opt" Property="BorderBrush" Value="{DynamicResource Brush.Success}" />
+                                    <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding Correct}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="{Binding Correct, Converter={StaticResource HasValueToVis}}" />
+                <TextBlock Text="{Binding Rule}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextMuted}" Visibility="{Binding Rule, Converter={StaticResource HasValueToVis}}" />
+                <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{DynamicResource Brush.TextMuted}"
+                           Visibility="{Binding Explanation, Converter={StaticResource HasValueToVis}}" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- Conflict after a base update: the user's edit and the new version side by side. -->
+    <DataTemplate DataType="{x:Type vm:ConflictCompareViewModel}">
+        <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter Content="{Binding Mine}" />
+                <ContentPresenter Grid.Column="2" Content="{Binding New}" />
+            </Grid>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <!-- Import of question edits: preview and report. -->
+    <DataTemplate DataType="{x:Type vm:ImportReportViewModel}">
+        <StackPanel>
+            <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="{StaticResource Gap.Bottom.S}" />
+            <TextBlock Text="{Binding HideText}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextMuted}" Margin="{StaticResource Gap.Bottom.S}"
+                       Visibility="{Binding HideText, Converter={StaticResource HasValueToVis}}" />
+            <ListBox ItemsSource="{Binding Lines}" MaxHeight="240" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{Binding Summary}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="{DynamicResource Font.Small}" /></DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- History of a question: date and time only, no names. -->
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+        <StackPanel>
+            <TextBlock Text="{StaticResource S.Editor.HistoryEmpty}" Foreground="{DynamicResource Brush.TextMuted}" Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+            <Grid Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisInv}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="3*" />
+                </Grid.ColumnDefinitions>
+                <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" MaxHeight="380" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="{StaticResource S.Editor.HistoryTitle}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel AutomationProperties.Name="{Binding Line}">
+                                <TextBlock Text="{Binding Line}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Preview}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="40" FontSize="{DynamicResource Font.Small}" Foreground="{DynamicResource Brush.TextMuted}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <ScrollViewer Grid.Column="2" MaxHeight="380" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <TextBlock Text="{Binding Selected.Preview}" TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Grid>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- A fragment of the PDD text for rule_ref. -->
+    <DataTemplate DataType="{x:Type vm:PointTextViewModel}">
+        <ScrollViewer MaxHeight="440" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <TextBox Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0"
+                     AutomationProperties.Name="{StaticResource S.Editor.OpenPoint}" />
+        </ScrollViewer>
+    </DataTemplate>
 </ResourceDictionary>
