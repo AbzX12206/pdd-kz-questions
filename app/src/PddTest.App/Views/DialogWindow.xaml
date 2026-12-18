@@ -29,9 +29,9 @@
                      FontSize="12" Visibility="{Binding IsChecked, ElementName=DetailsToggle, Converter={StaticResource BoolToVis}}" />
         </StackPanel>
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-            <Button x:Name="CancelButton" IsCancel="True" Margin="0,0,8,0" Click="OnCancel" />
-            <Button x:Name="AltButton" Margin="0,0,8,0" Click="OnAlt" Visibility="Collapsed" />
-            <Button x:Name="OkButton" Style="{StaticResource Btn.Primary}" IsDefault="True" Click="OnOk" />
+            <Button x:Name="CancelButton" AutomationProperties.AutomationId="Dialog.Cancel" IsCancel="True" Margin="0,0,8,0" Click="OnCancel" />
+            <Button x:Name="AltButton" AutomationProperties.AutomationId="Dialog.Alt" Margin="0,0,8,0" Click="OnAlt" Visibility="Collapsed" />
+            <Button x:Name="OkButton" AutomationProperties.AutomationId="Dialog.Ok" Style="{StaticResource Btn.Primary}" IsDefault="True" Click="OnOk" />
         </StackPanel>
     </Grid>
 </Window>

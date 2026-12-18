@@ -9,7 +9,7 @@
 
             <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.L}">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Errors.Start}" Command="{Binding StartCommand}" VerticalAlignment="Center"
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Errors.Start}" Command="{Binding StartCommand}" AutomationProperties.AutomationId="Errors.Start" VerticalAlignment="Center"
                             Visibility="{Binding Due, Converter={StaticResource HasValueToVis}}" />
                     <Button DockPanel.Dock="Right" Content="{StaticResource S.Errors.GoPractice}" Command="{Binding PracticeCommand}" VerticalAlignment="Center"
                             Visibility="{Binding Due, Converter={StaticResource HasValueToVisInv}}" />

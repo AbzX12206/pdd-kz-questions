@@ -90,6 +90,16 @@ jobs:
           }
           if ($code -ne 0) { "::error title=Screenshots::Exit code $code (see errors.txt in the screenshots artifact)"; exit 1 }
 
+      # End-to-end UI test through UI Automation (FlaUI): exam, mistake, review, picture, restart.
+      - name: UI test (FlaUI)
+        if: always() && steps.shots.outcome != 'cancelled'
+        shell: pwsh
+        env:
+          PDDTEST_EXE: ${{ github.workspace }}/app/src/PddTest.App/bin/Release/net48/win-x64/PddTest.exe
+        run: |
+          dotnet test app/tests/PddTest.UiTests -c Release --logger "console;verbosity=detailed" --logger "trx;LogFileName=ui.trx" --results-directory "${{ runner.temp }}/uitests"
+          if ($LASTEXITCODE -ne 0) { "::error title=UI test::FlaUI scenario failed (see the log)"; exit 1 }
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -77,12 +77,12 @@
                     <StackPanel>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Home}" AutomationProperties.Name="{StaticResource S.Nav.Home}" ToolTip="{StaticResource S.Nav.Home}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Home}"
-                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Home}">
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Home}" AutomationProperties.AutomationId="Nav.Home">
                             <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Home}" />
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Exam}" AutomationProperties.Name="{StaticResource S.Nav.Exam}" ToolTip="{StaticResource S.Nav.Exam}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Exam}"
-                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Exam}">
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Exam}" AutomationProperties.AutomationId="Nav.Exam">
                             <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Exam}" />
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Practice}" AutomationProperties.Name="{StaticResource S.Nav.Practice}" ToolTip="{StaticResource S.Nav.Practice}"
@@ -92,7 +92,7 @@
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Errors}" AutomationProperties.Name="{StaticResource S.Nav.Errors}" ToolTip="{StaticResource S.Nav.Errors}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Errors}"
-                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Errors}">
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Errors}" AutomationProperties.AutomationId="Nav.Errors">
                             <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Errors}" />
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Star}" AutomationProperties.Name="{StaticResource S.Nav.Favorites}" ToolTip="{StaticResource S.Nav.Favorites}"
@@ -107,7 +107,7 @@
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Media}" AutomationProperties.Name="{StaticResource S.Nav.Media}" ToolTip="{StaticResource S.Nav.Media}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Media}"
-                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Media}">
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Media}" AutomationProperties.AutomationId="Nav.Media">
                             <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Media}" />
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Edit}" AutomationProperties.Name="{StaticResource S.Nav.Editor}" ToolTip="{StaticResource S.Nav.Editor}"

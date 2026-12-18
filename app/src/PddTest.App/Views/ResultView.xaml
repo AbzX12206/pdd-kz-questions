@@ -44,10 +44,10 @@
             </Border>
 
             <WrapPanel Margin="{StaticResource Gap.Bottom.L}">
-                <Button Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Result.ReviewMistakes}" Command="{Binding ReviewMistakesCommand}" Margin="{StaticResource Gap.Right.S}"
+                <Button Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Result.ReviewMistakes}" Command="{Binding ReviewMistakesCommand}" AutomationProperties.AutomationId="Result.ReviewMistakes" Margin="{StaticResource Gap.Right.S}"
                         Visibility="{Binding HasMistakes, Converter={StaticResource BoolToVis}}" />
                 <Button Content="{StaticResource S.Result.Again}" Command="{Binding AgainCommand}" Margin="{StaticResource Gap.Right.S}" />
-                <Button Style="{StaticResource Btn.Ghost}" Content="{StaticResource S.Result.Home}" Command="{Binding HomeCommand}" />
+                <Button Style="{StaticResource Btn.Ghost}" Content="{StaticResource S.Result.Home}" Command="{Binding HomeCommand}" AutomationProperties.AutomationId="Result.Home" />
             </WrapPanel>
 
             <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Result.ByTopic}" />

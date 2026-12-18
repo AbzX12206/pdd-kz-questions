@@ -106,6 +106,13 @@ namespace PddTest.App
                 s.Theme = forced;
                 state.SaveSettings(s);
             }
+            // For UI tests: a short exam (5…200 questions, saved like any setting).
+            if (int.TryParse(Arg(e.Args, "--exam-size"), out int examSize))
+            {
+                var s = state.Settings.Clone();
+                s.ExamQuestionCount = examSize;
+                state.SaveSettings(s);
+            }
             themes.Apply(state.Settings);
             state.LowEndActive = ThemeService.IsLowEnd(state.Settings);
             ImageCache.Capacity = state.LowEndActive ? 60 : 300;

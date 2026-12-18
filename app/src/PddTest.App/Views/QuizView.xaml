@@ -7,7 +7,7 @@
         <!-- ===== Top bar ===== -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="16,10">
             <DockPanel>
-                <Button DockPanel.Dock="Left" Style="{StaticResource Btn.Ghost}" Command="{Binding CloseCommand}" Margin="0,0,8,0"
+                <Button DockPanel.Dock="Left" Style="{StaticResource Btn.Ghost}" Command="{Binding CloseCommand}" AutomationProperties.AutomationId="Quiz.Close" Margin="0,0,8,0"
                         AutomationProperties.Name="{StaticResource S.Quiz.Close}" ToolTip="{StaticResource S.Quiz.Close}">
                     <c:Icon Data="{StaticResource Icon.Left}" />
                 </Button>
@@ -75,11 +75,11 @@
                     </StackPanel>
                 </Button>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource Btn.Danger}" Command="{Binding FinishCommand}" Margin="0,0,8,0" Content="{StaticResource S.Quiz.FinishExam}"
+                    <Button Style="{StaticResource Btn.Danger}" AutomationProperties.AutomationId="Quiz.FinishExam" Command="{Binding FinishCommand}" Margin="0,0,8,0" Content="{StaticResource S.Quiz.FinishExam}"
                             Visibility="{Binding IsExam, Converter={StaticResource BoolToVis}}" />
-                    <Button Command="{Binding FinishCommand}" Margin="0,0,8,0" Content="{StaticResource S.Quiz.FinishSession}"
+                    <Button AutomationProperties.AutomationId="Quiz.FinishSession" Command="{Binding FinishCommand}" Margin="0,0,8,0" Content="{StaticResource S.Quiz.FinishSession}"
                             Visibility="{Binding IsExam, Converter={StaticResource BoolToVisInv}}" />
-                    <Button Style="{StaticResource Btn.Primary}" Command="{Binding NextCommand}" IsEnabled="{Binding CanGoNext}" ToolTip="{StaticResource S.Quiz.NextTip}"
+                    <Button Style="{StaticResource Btn.Primary}" Command="{Binding NextCommand}" AutomationProperties.AutomationId="Quiz.Next" IsEnabled="{Binding CanGoNext}" ToolTip="{StaticResource S.Quiz.NextTip}"
                             AutomationProperties.Name="{StaticResource S.Quiz.Next}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{StaticResource S.Quiz.Next}" />
@@ -179,7 +179,7 @@
                         <Border Style="{StaticResource Banner}" Visibility="{Binding ShowNoImageBanner, Converter={StaticResource BoolToVis}}">
                             <DockPanel>
                                 <c:Icon DockPanel.Dock="Left" Data="{StaticResource Icon.Warning}" Width="20" Height="20" Margin="0,0,10,0" VerticalAlignment="Top" />
-                                <Button DockPanel.Dock="Right" Command="{Binding AddMediaCommand}" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <Button DockPanel.Dock="Right" AutomationProperties.AutomationId="Quiz.AddMedia" Command="{Binding AddMediaCommand}" Margin="12,0,0,0" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
                                         <c:Icon Data="{StaticResource Icon.Plus}" Width="16" Height="16" Margin="0,0,6,0" />
                                         <TextBlock Text="{StaticResource S.Quiz.AddImage}" />
@@ -225,7 +225,7 @@
                                 <ListBox x:Name="Thumbs" ItemsSource="{Binding Media}" SelectedItem="{Binding SelectedMedia}" BorderThickness="0" Background="Transparent"
                                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled" AllowDrop="True"
                                          PreviewMouseLeftButtonDown="OnThumbMouseDown" PreviewMouseMove="OnThumbMouseMove" Drop="OnThumbDrop" DragOver="OnThumbDragOver"
-                                         AutomationProperties.Name="{StaticResource S.Quiz.MediaList}">
+                                         AutomationProperties.Name="{StaticResource S.Quiz.MediaList}" AutomationProperties.AutomationId="Quiz.MediaList">
                                     <ListBox.ItemsPanel>
                                         <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
                                     </ListBox.ItemsPanel>
@@ -248,7 +248,7 @@
                         <ItemsControl ItemsSource="{Binding Options}" Focusable="False" AutomationProperties.Name="{StaticResource S.Quiz.Options}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Button Style="{StaticResource OptionCard}" Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                    <Button Style="{StaticResource OptionCard}" Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" AutomationProperties.AutomationId="Quiz.Option" CommandParameter="{Binding}"
                                             AutomationProperties.Name="{Binding AutomationName}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

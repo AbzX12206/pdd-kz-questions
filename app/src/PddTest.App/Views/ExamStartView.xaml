@@ -45,7 +45,7 @@
                 </DockPanel>
             </Border>
 
-            <Button Style="{StaticResource Btn.Primary}" HorizontalAlignment="Left" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" Padding="24,12">
+            <Button Style="{StaticResource Btn.Primary}" HorizontalAlignment="Left" Command="{Binding StartCommand}" AutomationProperties.AutomationId="Exam.Start" IsEnabled="{Binding CanStart}" Padding="24,12">
                 <StackPanel Orientation="Horizontal">
                     <c:Icon Data="{StaticResource Icon.Play}" Width="18" Height="18" Margin="0,0,8,0" />
                     <TextBlock Text="{StaticResource S.ExamStart.Start}" FontSize="{DynamicResource Font.Subtitle}" />

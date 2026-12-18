@@ -7,7 +7,7 @@
             <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Media}" />
             <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding SummaryText}" Margin="{StaticResource Gap.Bottom.M}" />
                 <WrapPanel Margin="{StaticResource Gap.Bottom.S}">
-                    <Button Style="{StaticResource Btn.Primary}" Command="{Binding AddFilesCommand}" Margin="0,0,8,8">
+                    <Button Style="{StaticResource Btn.Primary}" AutomationProperties.AutomationId="Media.AddFiles" Command="{Binding AddFilesCommand}" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal">
                             <c:Icon Data="{StaticResource Icon.Plus}" Width="16" Height="16" Margin="0,0,6,0" />
                             <TextBlock Text="{StaticResource S.Media.AddFiles}" />
@@ -55,7 +55,7 @@
                         </StackPanel>
                     </Border>
                 </StackPanel>
-                <ListBox ItemsSource="{Binding Items}" Visibility="{Binding IsEmptyLibrary, Converter={StaticResource BoolToVisInv}}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                <ListBox AutomationProperties.AutomationId="Media.Items" ItemsSource="{Binding Items}" Visibility="{Binding IsEmptyLibrary, Converter={StaticResource BoolToVisInv}}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          AutomationProperties.Name="{StaticResource S.Nav.Media}" VirtualizingPanel.IsVirtualizing="True">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
