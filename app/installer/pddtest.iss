@@ -1,10 +1,10 @@
 ﻿; «ПДД тест» — Inno Setup 6 script.
 ; Per-user install (no administrator rights). One installer per architecture:
-;   ISCC /DAppVersion=1.0.0 /DArch=x64 /DSourceDir=..\src\PddTest.App\bin\Release\net48\win-x64 /DOutputDir=out pddtest.iss
+;   ISCC /DAppVersion=0.1.0 /DArch=x64 /DSourceDir=..\src\PddTest.App\bin\Release\net48\win-x64 /DOutputDir=out pddtest.iss
 ; The program makes no network requests; the installer does not download anything either.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "0.1.0"
 #endif
 #ifndef Arch
   #define Arch "x64"
@@ -14,6 +14,9 @@
 #endif
 #ifndef OutputDir
   #define OutputDir "out"
+#endif
+#ifndef OutputName
+  #define OutputName "PddTest-" + AppVersion + "-win-" + Arch + "-setup"
 #endif
 
 #define AppName "ПДД тест"
@@ -35,7 +38,7 @@ DisableWelcomePage=no
 PrivilegesRequired=lowest
 UsedUserAreasWarning=no
 OutputDir={#OutputDir}
-OutputBaseFilename=PddTest-{#AppVersion}-win-{#Arch}-setup
+OutputBaseFilename={#OutputName}
 SetupIconFile=..\src\PddTest.App\Assets\app.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
