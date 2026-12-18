@@ -234,8 +234,12 @@ namespace PddTest.App.Services
         private void Save(string file)
         {
             var root = (FrameworkElement)_window.Content;
-            int w = (int)Math.Ceiling(root.ActualWidth);
-            int h = (int)Math.Ceiling(root.ActualHeight);
+            int w = (int)Math.Ceiling(root.Width);
+            int h = (int)Math.Ceiling(root.Height);
+            // The window is clamped to the CI screen (1024 px wide), so the window arranges the root
+            // into a smaller slot and WPF clips it there. Arrange it again into its full size: no clip.
+            root.Measure(new Size(w, h));
+            root.Arrange(new Rect(0, 0, w, h));
             var bmp = new RenderTargetBitmap(Math.Max(1, w), Math.Max(1, h), 96, 96, PixelFormats.Pbgra32);
             // Background first (the root grid itself is transparent), then the root at 1:1.
             var bg = new DrawingVisual();
@@ -248,10 +252,6 @@ namespace PddTest.App.Services
             using (var fs = File.Create(file)) enc.Save(fs);
         }
 
-        /// <summary>
-        /// Client area size. The CI desktop is only 1024×768 and Windows clamps the window to it,
-        /// so the root element gets the exact size and is rendered off-screen at 1:1.
-        /// </summary>
         /// <summary>
         /// Layout warnings (layout.txt): single-line text that is cut or shortened with "…",
         /// and text that ends outside the visible part of its window. Does not fail the run.
@@ -285,6 +285,10 @@ namespace PddTest.App.Services
 
         private static string Short(string s) => s.Length > 60 ? s.Substring(0, 60) + "…" : s;
 
+        /// <summary>
+        /// Client area size. The CI desktop is only 1024×768 and Windows clamps the window to it,
+        /// so the root element gets the exact size and is rendered at 1:1 (see Save).
+        /// </summary>
         private void SetSize(double w, double h)
         {
             _window.Left = 0;
