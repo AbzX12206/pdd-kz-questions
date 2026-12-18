@@ -24,7 +24,7 @@ namespace PddTest.App.ViewModels
         public string Note { get; }
         public bool HasNote => Note.Length > 0;
         public string RuleRef => RuleRefFormat.Display(Question.RuleRef);
-        public string Signs => string.Join(", ", Question.SignCodes);
+        public string Signs => Question.SignCodes.Count == 0 ? "" : Loc.Format("S.Row.Signs", string.Join(", ", Question.SignCodes));
         public bool NeedsReview => !Question.IsOk;
     }
 

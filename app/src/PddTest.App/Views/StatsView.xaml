@@ -3,47 +3,47 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:PddTest.App.Controls">
     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-        <StackPanel Margin="{StaticResource Pad.Page}" MaxWidth="1200" HorizontalAlignment="Left">
+        <StackPanel Margin="{StaticResource Pad.Page}" MaxWidth="1200">
             <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource S.Nav.Stats}" />
             <Border Style="{StaticResource Banner}" Background="{DynamicResource Brush.AccentSoft}" BorderBrush="{DynamicResource Brush.Accent}"
                     Visibility="{Binding IsEmptyStats, Converter={StaticResource BoolToVis}}">
                 <TextBlock Text="{StaticResource S.Stats.Empty}" TextWrapping="Wrap" />
             </Border>
 
-            <WrapPanel Margin="{StaticResource Gap.Bottom.M}">
-                <Border Style="{StaticResource Card}" Width="200" Margin="{StaticResource Gap.Card}">
+            <UniformGrid Columns="2" Margin="{StaticResource Gap.Bottom.M}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Accuracy}" />
                         <TextBlock Style="{StaticResource Text.Display}" Text="{Binding AccuracyText}" />
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="200" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Stats.Answers}" />
                         <TextBlock Style="{StaticResource Text.Display}" Text="{Binding AnswersText}" />
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="260" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Progress}" />
                         <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding SeenText}" TextWrapping="Wrap" />
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding StreakText}" />
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Width="400" Margin="{StaticResource Gap.Card}">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Card}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Home.Readiness}" />
                         <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding ReadinessText}" TextWrapping="Wrap" />
                         <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding ReadinessHint}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
-            </WrapPanel>
+            </UniformGrid>
 
             <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.L}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Chart}" />
                     <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Stats.ChartHint}" Margin="{StaticResource Gap.Bottom.S}" />
-                    <c:DayChart Days="{Binding Days}" Height="180" BarBrush="{DynamicResource Brush.AccentSoft}" LineBrush="{DynamicResource Brush.Accent}"
+                    <c:DayChart Days="{Binding Days}" Height="180" BarBrush="{DynamicResource Brush.ChartBar}" LineBrush="{DynamicResource Brush.Accent}"
                                 GridBrush="{DynamicResource Brush.Border}" Foreground="{DynamicResource Brush.TextMuted}" AutomationProperties.Name="{StaticResource S.Stats.Chart}" />
                 </StackPanel>
             </Border>

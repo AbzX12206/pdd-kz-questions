@@ -273,6 +273,7 @@
     <sys:String x:Key="S.Resume.Discard" xml:space="preserve">Жаңадан бастау</sys:String>
     <sys:String x:Key="S.Resume.Text" xml:space="preserve">Алдыңғы жолы емтихан аяқталмай қалды. Жалғастырасыз ба?</sys:String>
     <sys:String x:Key="S.Resume.Title" xml:space="preserve">Аяқталмаған емтихан</sys:String>
+    <sys:String x:Key="S.Row.Signs" xml:space="preserve">Белгілер: {0}</sys:String>
     <sys:String x:Key="S.Search.AllTopics" xml:space="preserve">Барлық тақырыптар</sys:String>
     <sys:String x:Key="S.Search.Found" xml:space="preserve">Табылды: {0}</sys:String>
     <sys:String x:Key="S.Search.Hint" xml:space="preserve">Мысалы: «басып озу», «12.4» немесе «3.24».</sys:String>
