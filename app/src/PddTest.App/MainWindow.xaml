@@ -5,8 +5,8 @@
         xmlns:v="clr-namespace:PddTest.App.Views"
         xmlns:c="clr-namespace:PddTest.App.Controls"
         Title="{StaticResource S.App.Title}"
-        Width="1280" Height="800" MinWidth="960" MinHeight="640"
-        WindowStartupLocation="CenterScreen"
+        Width="1280" Height="800" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="Manual"
         Background="{DynamicResource Brush.Bg}" Foreground="{DynamicResource Brush.Text}"
         FontFamily="{StaticResource Font.Main}" FontSize="{DynamicResource Font.Body}"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
@@ -31,6 +31,9 @@
         </Style>
     </Window.Resources>
 
+    <!-- On a screen smaller than the minimum size the content keeps its minimum size and scrolls (see OnShellSizeChanged). -->
+    <ScrollViewer x:Name="ShellScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False"
+                  IsTabStop="False" SizeChanged="OnShellSizeChanged">
     <Grid x:Name="Root">
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="NavColumn" Width="Auto" />
@@ -223,4 +226,5 @@
             </StackPanel>
         </Border>
     </Grid>
+    </ScrollViewer>
 </Window>

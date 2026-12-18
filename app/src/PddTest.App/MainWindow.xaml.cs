@@ -5,10 +5,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using PddTest.App.Controls;
 using PddTest.App.Services;
 using PddTest.App.ViewModels;
+using PddTest.Core.Common;
 
 namespace PddTest.App
 {
@@ -28,6 +31,98 @@ namespace PddTest.App
             DataContext = vm;
             vm.PropertyChanged += OnVmChanged;
             UpdateNavWidth();
+            DpiChanged += (s, e) => Dispatcher.BeginInvoke(new Action(FitToWorkArea));
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+            Closed += (s, e) => Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+        }
+
+        /// <summary>Smallest page area (client area of a 960×600 window); a smaller window scrolls instead of cutting.</summary>
+        public const double MinContentWidth = 940;
+        public const double MinContentHeight = 560;
+        private const double ShellScrollBar = 12; // width of the slim scroll bar (Controls.xaml)
+
+        /// <summary>Screenshot mode sets the client size itself and must not be moved to the CI screen.</summary>
+        public bool KeepWindowAsIs { get; set; }
+
+        public IntPtr Handle => new WindowInteropHelper(this).Handle;
+        public double Scale => VisualTreeHelper.GetDpi(this).DpiScaleX;
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            (PresentationSource.FromVisual(this) as HwndSource)?.AddHook(WndProc);
+            FitToWorkArea();
+        }
+
+        private void OnDisplaySettingsChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(FitToWorkArea));
+
+        /// <summary>
+        /// Puts the window inside the work area of its monitor (taskbar excluded) at the current Windows scale;
+        /// the minimum size shrinks to the work area on small screens (1024×768, 1366×768 at 125–200 %).
+        /// </summary>
+        public void FitToWorkArea()
+        {
+            if (KeepWindowAsIs) return;
+            var work = WorkArea.WorkAreaDip(Handle, Scale);
+            if (work == null) return;
+            var current = new DipRect(Left, Top, double.IsNaN(Width) ? ActualWidth : Width, double.IsNaN(Height) ? ActualHeight : Height);
+            var fit = WindowFit.Fit(work.Value, current);
+            MinWidth = fit.MinWidth;
+            MinHeight = fit.MinHeight;
+            if (WindowState != WindowState.Normal) return;
+            Left = fit.Window.X;
+            Top = fit.Window.Y;
+            Width = fit.Window.Width;
+            Height = fit.Window.Height;
+        }
+
+        /// <summary>True when the window lies inside the work area of its monitor; used by the screenshot check.</summary>
+        public bool FitsWorkArea(out string info)
+        {
+            var work = WorkArea.WorkAreaDip(Handle, Scale);
+            var win = WorkArea.WindowDip(Handle, Scale);
+            info = "work area " + work + ", window " + win + ", scale " + Scale;
+            return work != null && win != null && work.Value.Contains(win.Value, 1.0);
+        }
+
+        private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (msg == WorkArea.WM_GETMINMAXINFO && !KeepWindowAsIs)
+            {
+                // Never let the window be resized larger than the work area, and never require a minimum larger than it.
+                var work = WorkArea.WorkAreaPixels(hwnd);
+                if (work != null)
+                {
+                    var mmi = (WorkArea.MINMAXINFO)System.Runtime.InteropServices.Marshal.PtrToStructure(lParam, typeof(WorkArea.MINMAXINFO));
+                    int ww = work.Value.right - work.Value.left, wh = work.Value.bottom - work.Value.top;
+                    mmi.ptMaxTrackSize.x = Math.Min(mmi.ptMaxTrackSize.x <= 0 ? ww : mmi.ptMaxTrackSize.x, ww);
+                    mmi.ptMaxTrackSize.y = Math.Min(mmi.ptMaxTrackSize.y <= 0 ? wh : mmi.ptMaxTrackSize.y, wh);
+                    mmi.ptMinTrackSize.x = Math.Min(mmi.ptMinTrackSize.x, ww);
+                    mmi.ptMinTrackSize.y = Math.Min(mmi.ptMinTrackSize.y, wh);
+                    System.Runtime.InteropServices.Marshal.StructureToPtr(mmi, lParam, true);
+                }
+            }
+            else if (msg == WorkArea.WM_EXITSIZEMOVE && !KeepWindowAsIs)
+            {
+                // Moved to another monitor: take its minimum size (position is left to the user).
+                var work = WorkArea.WorkAreaDip(hwnd, Scale);
+                if (work != null)
+                {
+                    MinWidth = Math.Min(WindowFit.MinWindowWidth, work.Value.Width);
+                    MinHeight = Math.Min(WindowFit.MinWindowHeight, work.Value.Height);
+                }
+            }
+            return IntPtr.Zero;
+        }
+
+        /// <summary>Content fills the client area, but never gets smaller than the minimum: then the shell scrolls.</summary>
+        private void OnShellSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            double vw = ShellScroll.ActualWidth, vh = ShellScroll.ActualHeight;
+            var (w, h) = WindowFit.ContentSize(vw, vh, MinContentWidth, MinContentHeight);
+            bool scrollX = !double.IsNaN(w), scrollY = !double.IsNaN(h);
+            Root.Width = scrollX ? w : Math.Max(0, vw - (scrollY ? ShellScrollBar : 0));
+            Root.Height = scrollY ? h : Math.Max(0, vh - (scrollX ? ShellScrollBar : 0));
         }
 
         private void OnVmChanged(object? sender, PropertyChangedEventArgs e)

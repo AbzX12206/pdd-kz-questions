@@ -23,7 +23,7 @@ namespace PddTest.App.Services
     /// <summary>
     /// CI mode (--screenshots DIR, always with --data-dir pointing at an empty temporary folder):
     /// fills the temporary database with demo progress, walks every screen in the three themes, at 150 % text and
-    /// in the minimum window size, saves PNGs and writes problems (exceptions, binding and resource errors) to
+    /// in the minimum window size and on small screens (1024×768, 1366×768 at 100 and 150 %), saves PNGs and writes problems (exceptions, binding and resource errors) to
     /// errors.txt. Exit code 0 = no problems. Demo images are drawn here; no third-party media is used.
     /// </summary>
     public sealed class ScreenshotRunner
@@ -34,7 +34,7 @@ namespace PddTest.App.Services
         private readonly AppState _state;
         private readonly MainViewModel _main;
         private readonly ThemeService _theme;
-        private readonly Window _window;
+        private readonly MainWindow _window;
         private readonly List<string> _problems = new List<string>();
         private readonly List<string> _shots = new List<string>();
         private readonly List<string> _layout = new List<string>();
@@ -77,6 +77,11 @@ namespace PddTest.App.Services
             try
             {
                 _window.WindowState = WindowState.Normal;
+                // The real window on the CI desktop (1024×768) must lie inside the work area.
+                bool fits = _window.FitsWorkArea(out var fitInfo);
+                _log.Info("Window on this screen: " + fitInfo);
+                if (!fits) _problems.Add("Window does not fit the screen work area: " + fitInfo);
+                _window.KeepWindowAsIs = true;
                 // No hover effects from wherever the mouse pointer happens to be on the CI desktop.
                 ((FrameworkElement)_window.Content).IsHitTestVisible = false;
                 SetSize(1280, 760);
@@ -130,6 +135,26 @@ namespace PddTest.App.Services
                 await Shot("narrow", "01-home-nav-collapsed", () => _main.NavigateSection(Section.Home));
                 await ShotExam("narrow-nav-collapsed");
                 _main.ToggleNavCommand.Execute(null);
+
+                // Common small screens: the client area of the window as FitToWorkArea places it
+                // (taskbar excluded, Windows scale applied). Below the minimum size the content scrolls.
+                var frame = WorkArea.FrameDip(_window.Handle, _window.Scale);
+                foreach (var (name, sw, sh, scale, taskbar) in new[]
+                {
+                    ("screen-1024x768", 1024, 768, 1.0, 40),
+                    ("screen-1366x768", 1366, 768, 1.0, 40),
+                    ("screen-1366x768-150", 1366, 768, 1.5, 60),
+                })
+                {
+                    var work = WindowFit.WorkAreaToDip(0, 0, sw, sh - taskbar, scale);
+                    var fit = WindowFit.Fit(work, new DipRect(double.NaN, double.NaN, 1280, 800));
+                    if (!work.Contains(fit.Window)) _problems.Add(name + ": window " + fit.Window + " outside work area " + work);
+                    SetSize(Math.Floor(fit.Window.Width - frame.Width), Math.Floor(fit.Window.Height - frame.Height));
+                    _log.Info(name + ": work area " + work + ", window " + fit.Window + ", frame " + frame);
+                    await Shot(name, "01-home", () => _main.NavigateSection(Section.Home));
+                    await ShotExam(name);
+                    await Shot(name, "14-settings", () => _main.NavigateSection(Section.Settings));
+                }
             }
             catch (Exception ex)
             {
@@ -279,7 +304,7 @@ namespace PddTest.App.Services
         private static bool InsideHorizontalScroll(DependencyObject d)
         {
             for (var p = VisualTreeHelper.GetParent(d); p != null; p = VisualTreeHelper.GetParent(p))
-                if (p is System.Windows.Controls.ScrollViewer sv && sv.ComputedHorizontalScrollBarVisibility == Visibility.Visible) return true;
+                if (p is System.Windows.Controls.ScrollViewer sv && sv.Name != "ShellScroll" && sv.ComputedHorizontalScrollBarVisibility == Visibility.Visible) return true;
             return false;
         }
 
@@ -298,6 +323,7 @@ namespace PddTest.App.Services
             root.Height = h;
             root.HorizontalAlignment = HorizontalAlignment.Left;
             root.VerticalAlignment = VerticalAlignment.Top;
+            _window.ShellScroll.ScrollToHome();
         }
 
         private void SetTheme(ThemeMode theme, int scale)
