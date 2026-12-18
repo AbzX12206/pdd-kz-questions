@@ -74,3 +74,164 @@
 | S.Media.NamingHint | (многострочная) | Подсказка о правилах имён файлов для импорта |
 | S.Home.Title | Сәлеметсіз бе! | Приветствие на главной |
 | S.Result.Passed / Failed | Емтихан тапсырылды / тапсырылмады | Вердикт экзамена |
+
+## Редактор вопросов (этап 5.5)
+
+Все строки раздела «Сұрақтар редакторы», формы, проверок и диалога конфликта (151 строк). Их писал не носитель языка.
+Особенно важно проверить предупреждение `S.Editor.Warning`, тексты проверок `S.Editor.Issue.*` (они повторяют правила
+`scripts/validate.py`) и кнопки диалога конфликта `S.Conflict.*`. В `{0}`, `{1}`, `{2}` подставляются номер варианта,
+id вопроса или пункт ПДД и процент схожести.
+
+| Ключ | Строка |
+|---|---|
+| S.Nav.Editor | Сұрақтар редакторы |
+| S.Editor.Title | Сұрақтар редакторы |
+| S.Editor.Subtitle | Сұрақтарды түзетуге, өз сұрағыңызды қосуға және керексізін жасыруға болады. Бастапқы база өзгермейді. |
+| S.Editor.SearchPlaceholder | Мәтін немесе идентификатор бойынша іздеу |
+| S.Editor.Status.All | Барлық күйлер |
+| S.Editor.Status.Ok | Дайын |
+| S.Editor.Status.NeedsReview | Тексерілуде |
+| S.Editor.Filter.Modified | Өзгертілген |
+| S.Editor.Filter.Own | Өз сұрақтарым |
+| S.Editor.Filter.Hidden | Жасырылған |
+| S.Editor.Filter.NoImage | Суреті жоқ |
+| S.Editor.Filter.Conflicts | Қайшылықтар |
+| S.Editor.Badge.Modified | Өзгертілген |
+| S.Editor.Badge.ModifiedTip | Бұл сұрақ сіздің өзгерістеріңізбен көрсетіледі. Түпнұсқаны редактордан қайтаруға болады. |
+| S.Editor.Badge.Own | Өз сұрағым |
+| S.Editor.Badge.OwnTip | Бұл сұрақты сіз қостыңыз. |
+| S.Editor.Badge.Hidden | Жасырылған |
+| S.Editor.Badge.Conflict | Қайшылық |
+| S.Editor.Count | Көрсетілгені: {0} / {1} |
+| S.Editor.Archived | Архивте {0} өзгеріс бар: бұл сұрақтар жаңа базада жоқ, өзгерістер сақталған, бірақ қолданылмайды. |
+| S.Editor.Conflicts | Шешілмеген қайшылықтар: {0} |
+| S.Editor.ResolveConflicts | Қайшылықтарды шешу |
+| S.Editor.New | Жаңа сұрақ |
+| S.Editor.Export | Өзгерістерді экспорттау |
+| S.Editor.Import | Өзгерістерді импорттау |
+| S.Editor.Edit | Өңдеу |
+| S.Editor.EditTip | Осы сұрақты редакторда ашу |
+| S.Editor.Empty | Сүзгіге сай сұрақ жоқ. |
+| S.Editor.FileFilter | JSON файлы (*.json)\|*.json |
+| S.Editor.ExportDone | Экспортталды: {0} сұрақ |
+| S.Editor.ExportEmpty | Экспорттайтын өзгеріс жоқ. |
+| S.Editor.ExportError | Файлды сақтау мүмкін болмады. |
+| S.Editor.ImportTitle | Өзгерістерді импорттау |
+| S.Editor.ImportQuestion | Файлдағы өзгерістерді қолданасыз ба? Бастапқы база өзгермейді. |
+| S.Editor.ImportApply | Импорттау |
+| S.Editor.ImportSummary | Жаңа өз сұрақтары: {0} · жаңартылатын өз сұрақтары: {1} · өзгертілетін сұрақтар: {2} · өзгеріссіз: {3} · қабылданбады: {4} |
+| S.Editor.ImportHide | Жасырылатын сұрақтар: {0} |
+| S.Editor.ImportNothing | Файлда қолданатын өзгеріс жоқ. |
+| S.Editor.ImportBad | Файлды оқу мүмкін болмады: JSON пішімі дұрыс емес немесе сұрақтар тізімі жоқ. |
+| S.Editor.ImportDone | Импортталды: {0} сұрақ |
+| S.Editor.ImportError | Импорттау мүмкін болмады. |
+| S.Editor.ImportLine.AddOwn | {0}: жаңа өз сұрағы ({1}) |
+| S.Editor.ImportLine.UpdateOwn | {0}: өз сұрағы жаңартылады |
+| S.Editor.ImportLine.Override | {0}: сұрақ өзгертіледі |
+| S.Editor.ImportLine.Unchanged | {0}: өзгеріссіз |
+| S.Editor.ImportLine.Rejected | {0}: қабылданбады — {1} |
+| S.Editor.ImportLine.NoId | идентификаторы жоқ немесе қайталанған сұрақ |
+| S.Editor.Form.New | Жаңа сұрақ |
+| S.Editor.Form.Edit | Сұрақты өңдеу |
+| S.Editor.Form.Id | Идентификатор: {0} |
+| S.Editor.Form.NewId | Идентификатор сақтағанда беріледі |
+| S.Editor.Warning | Дұрыс жауапты тек ПДД мәтініне сүйеніп өзгертіңіз. |
+| S.Editor.OpenPoint | Тармақты ашу |
+| S.Editor.PointTitle | ПДД мәтіні: {0} |
+| S.Editor.PointNotFound | Бұл тармақ ПДД мәтінінен табылмады. Тармақ пішімі: «п. 9», «п. 9 8)», «1-қосымша, 3.20». |
+| S.Editor.PointEmpty | Алдымен ПДД тармағын жазыңыз. |
+| S.Editor.Field.Topic | Тақырып |
+| S.Editor.Field.Text | Сұрақ мәтіні |
+| S.Editor.Field.Options | Жауап нұсқалары (3–6) |
+| S.Editor.Field.OptionsHint | Дұрыс жауапты нұсқаның сол жағындағы дөңгелекпен белгілеңіз. Ретін жебелермен немесе тышқанмен сүйреп өзгертуге болады. |
+| S.Editor.Field.Explanation | Түсініктеме |
+| S.Editor.Field.RuleRef | ПДД тармағы |
+| S.Editor.Field.RuleRefHint | Мысалы: п. 9 8); 1-қосымша, 3.20 |
+| S.Editor.Field.Difficulty | Қиындығы |
+| S.Editor.Field.Signs | Белгі кодтары |
+| S.Editor.Field.SignsHint | Үтір арқылы, мысалы: 3.20, 5.19.1 |
+| S.Editor.Field.NeedsImage | Сурет қажет |
+| S.Editor.Difficulty.1 | 1 — жеңіл |
+| S.Editor.Difficulty.2 | 2 — орташа |
+| S.Editor.Difficulty.3 | 3 — күрделі |
+| S.Editor.Option.Add | Нұсқа қосу |
+| S.Editor.Option.Remove | Нұсқаны жою |
+| S.Editor.Option.Up | Жоғары жылжыту |
+| S.Editor.Option.Down | Төмен жылжыту |
+| S.Editor.Option.Name | {0}-нұсқа |
+| S.Editor.Option.Correct | {0}-нұсқа — дұрыс жауап |
+| S.Editor.Option.Pinned | соңында қалады |
+| S.Editor.Preview | Алдын ала қарау |
+| S.Editor.PreviewHint | Тестте сұрақ осылай көрінеді: нұсқалар араластырылады, «барлығы дұрыс» сияқты нұсқалар соңында қалады. |
+| S.Editor.PreviewShuffle | Араластыру |
+| S.Editor.Reshuffle | Қайта араластыру |
+| S.Editor.PreviewEmpty | Сұрақ мәтінін жазыңыз. |
+| S.Editor.Issues | Тексеру |
+| S.Editor.NoIssues | Қате жоқ. |
+| S.Editor.Severity.Error | Қате |
+| S.Editor.Severity.Warning | Ескерту |
+| S.Editor.Save | Сақтау |
+| S.Editor.Cancel | Бас тарту |
+| S.Editor.Hide | Жасыру |
+| S.Editor.Show | Көрсету |
+| S.Editor.Revert | Түпнұсқаға қайтару |
+| S.Editor.Delete | Жою |
+| S.Editor.CopyFrom | Көшірмеден жасау |
+| S.Editor.CopyFromTip | Осы сұрақтың көшірмесінен жаңа өз сұрағыңызды жасау |
+| S.Editor.History | Тарих |
+| S.Editor.Undo | Болдырмау (Ctrl+Z) |
+| S.Editor.Redo | Қайталау (Ctrl+Y) |
+| S.Editor.Saved | Сақталды |
+| S.Editor.SavedOwn | Өз сұрағыңыз сақталды: {0} |
+| S.Editor.SavedSame | Мәтін түпнұсқамен бірдей: өзгеріс алынды |
+| S.Editor.Reverted | Түпнұсқа қайтарылды |
+| S.Editor.HiddenToast | Сұрақ жасырылды: ол емтиханда, жаттығуда, іздеуде және статистикада қолданылмайды. |
+| S.Editor.ShownToast | Сұрақ қайта қолданылады |
+| S.Editor.Deleted | Сұрақ жойылды |
+| S.Editor.FromQuiz | Өзгерістер келесі сессиядан бастап қолданылады. |
+| S.Editor.DeleteTitle | Сұрақты жою |
+| S.Editor.DeleteText | Өз сұрағыңыз біржола жойылады. Жалғастырасыз ба? |
+| S.Editor.RevertTitle | Түпнұсқаға қайтару |
+| S.Editor.RevertText | Сіздің өзгерістеріңіз алынып, базадағы нұсқа қолданылады. Жалғастырасыз ба? |
+| S.Editor.DiscardTitle | Сақталмаған өзгерістер |
+| S.Editor.DiscardText | Өзгерістер сақталмайды. Шығасыз ба? |
+| S.Editor.Discard | Сақтамай шығу |
+| S.Editor.HasErrors | Қателерді түзетіңіз, содан кейін сақтауға болады. |
+| S.Editor.SaveError | Сұрақты сақтау мүмкін болмады. |
+| S.Editor.HistoryTitle | Өзгерістер тарихы |
+| S.Editor.HistoryText | Соңғы {0} өзгеріс (күні мен уақыты). Нұсқаны таңдап, оны формаға қоюға болады. |
+| S.Editor.HistoryEmpty | Тарих бос. |
+| S.Editor.HistoryRestore | Формаға қою |
+| S.Editor.HistoryLine | {0} — {1} |
+| S.Editor.History.save | сақталды |
+| S.Editor.History.revert | түпнұсқа қайтарылды |
+| S.Editor.History.delete | жойылды |
+| S.Editor.History.hide | жасырылды |
+| S.Editor.History.show | көрсетілді |
+| S.Editor.History.import | импортталды |
+| S.Editor.History.conflict_keep | менің нұсқам қалдырылды |
+| S.Editor.History.conflict_take | базаның жаңа нұсқасы алынды |
+| S.Editor.SimilarTitle | Ұқсас сұрақ: {0} |
+| S.Editor.SimilarOpen | Ұқсас сұрақты көру |
+| S.Editor.Issue.EmptyTopic | Тақырып таңдалмаған. |
+| S.Editor.Issue.EmptyText | Сұрақ мәтіні бос. |
+| S.Editor.Issue.TooFewOptions | Кемінде 3 жауап нұсқасы керек. |
+| S.Editor.Issue.TooManyOptions | Жауап нұсқалары 6-дан аспауы керек. |
+| S.Editor.Issue.EmptyOption | {0}-нұсқа бос. |
+| S.Editor.Issue.DuplicateOption | {0}-нұсқа басқа нұсқаны қайталайды. |
+| S.Editor.Issue.NoCorrect | Бір дұрыс жауапты белгілеңіз. |
+| S.Editor.Issue.BadDifficulty | Қиындық 1, 2 немесе 3 болуы керек. |
+| S.Editor.Issue.PinnedNotLast | {0}-нұсқа («барлығы дұрыс» сияқты) соңында тұруы керек. Тестте ол бәрібір соңында көрсетіледі. |
+| S.Editor.Issue.RuleRefMissing | ПДД тармағы көрсетілмеген. Оны көрсеткен жөн. |
+| S.Editor.Issue.RuleRefRemoved | Бастапқы сұрақта ПДД тармағы болған, ол өшірілді. |
+| S.Editor.Issue.RuleRefNotFound | «{1}» тармағы ПДД мәтінінен табылмады. |
+| S.Editor.Issue.SimilarQuestion | Ұқсас сұрақ бар: {1} (ұқсастығы {2} %). |
+| S.Conflict.Title | Базада сұрақ өзгерді |
+| S.Conflict.Text | Сіз өзгерткен сұрақ ({0}) жаңа базада да өзгерген. Қай нұсқаны қалдырасыз? Шешім қабылданғанша сіздің нұсқаңыз қолданылады. |
+| S.Conflict.Keep | Менің нұсқамды қалдыру |
+| S.Conflict.Take | Жаңа нұсқаны алу |
+| S.Conflict.Later | Кейінірек |
+| S.Conflict.Mine | Менің нұсқам |
+| S.Conflict.New | Базаның жаңа нұсқасы |
+| S.Conflict.Correct | Дұрыс жауап: {0} |
+| S.Conflict.Rule | ПДД тармағы: {0} |

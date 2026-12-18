@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using PddTest.App.ViewModels;
+using PddTest.Core.Editing;
 using PddTest.Core.Common;
 using PddTest.Core.Questions;
 using PddTest.Core.Sessions;
@@ -118,6 +119,7 @@ namespace PddTest.App.Services
                         _main.ShowKeyboardHelpCommand.Execute(null);
                     });
                     _main.CloseOverlaysCommand.Execute(null);
+                    await ShotEditor(t);
                 }
 
                 // Large text (150 %), light theme.
@@ -403,6 +405,64 @@ namespace PddTest.App.Services
             }
             _state.RefreshMediaSet();
             try { Directory.Delete(tmp, true); } catch { /* temp */ }
+            SeedEdits();
+        }
+
+        /// <summary>
+        /// Editor demo, only in the temporary data folder of this run: one modified question (top of the list), one hidden,
+        /// one own question copied from a question with a pinned option ("барлығы дұрыс" …).
+        /// </summary>
+        private void SeedEdits()
+        {
+            try
+            {
+                var ok = _state.Bank.OkQuestions.ToList();
+                if (ok.Count < 3) { _problems.Add("seed: too few questions for the editor demo"); return; }
+                var modified = QuestionDraft.From(ok[0]);
+                modified.Text = modified.Text.TrimEnd() + " (түзетілген)";
+                _state.Edits.Save(modified, _state.Merged);
+                _state.Edits.SetHidden(ok[1].Id, true);
+                var pinnedSource = ok.FirstOrDefault(q => q.Options.Any(o => _state.Shuffler.IsPinned(o))) ?? ok[2];
+                var own = QuestionDraft.From(pinnedSource);
+                own.Id = "";
+                _demoOwnSource = pinnedSource;
+                _state.Edits.Save(own, _state.Merged);
+                _demoOwnId = own.Id;
+                _state.RefreshEdits();
+            }
+            catch (Exception ex)
+            {
+                _problems.Add("seed: editor demo failed: " + ex.Message);
+            }
+        }
+
+        private Question? _demoOwnSource;
+        private string _demoOwnId = "";
+
+        /// <summary>Editor: list, form with errors, form with preview.</summary>
+        private async Task ShotEditor(string t)
+        {
+            await Shot(t, "16-editor-list", () => _main.NavigateSection(Section.Editor));
+            await Shot(t, "17-editor-form-errors", async () =>
+            {
+                var src = _demoOwnSource ?? _state.Bank.OkQuestions.First();
+                string pinned = src.Options.FirstOrDefault(o => _state.Shuffler.IsPinned(o)) ?? src.Options[src.Options.Count - 1];
+                string other = src.Options.First(o => !_state.Shuffler.IsPinned(o));
+                var vm = await _main.Navigate<QuestionEditorViewModel>(e => e.Init(null, null, () => _main.NavigateSection(Section.Editor)));
+                vm.SetDraftForDemo(new QuestionDraft
+                {
+                    Topic = src.Topic,
+                    Text = "",
+                    Options = new List<string> { pinned, other, other },
+                    Correct = -1,
+                    Difficulty = 2,
+                });
+            });
+            await Shot(t, "18-editor-form-preview", async () =>
+            {
+                var own = _state.Merged.All.Find(_demoOwnId) ?? _state.Bank.OkQuestions.First();
+                await _main.Navigate<QuestionEditorViewModel>(e => e.Init(own, null, () => _main.NavigateSection(Section.Editor)));
+            });
         }
 
         /// <summary>A simple original schematic (road, cars) so the media layout can be checked.</summary>
