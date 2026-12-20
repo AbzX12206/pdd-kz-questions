@@ -89,7 +89,7 @@ def hatch(n, step, r, angle, width=1.4, color=BLK, cx=50, cy=50, half=None):
 
 
 def slash(color=RED, w=8, rev=False):
-    # diagonal from upper left to lower right (rev: lower left to upper right)
+    # default: from the upper right to the lower left (3.18.1, 4.8); rev: from the upper left to the lower right (3.28)
     a = 45 if not rev else -45
     return rect(46 - w / 2 + 4, 10, w, 80, color, transform=f"rotate({a} 50 50)")
 
@@ -137,13 +137,16 @@ def s_1_30():
 def crossbuck(double=False):
     body = [rect(0, 0, 100, 1, "none")]
     parts = []
-    for a in (35, -35):
-        parts.append(rect(4, 41, 92, 18, WHT, 2, RED, 4, transform=f"rotate({a} 50 50)"))
+    boards = [(4, 41, 92, 18, f"rotate({a} 50 50)") for a in (35, -35)]
     h = 100
     if double:
         h = 130
-        for a, cx in ((35, 50), (-35, 50)):
-            parts.append(rect(28, 101, 44, 18, WHT, 2, RED, 4, transform=f"rotate({a} {cx} 110)"))
+        boards += [(28, 101, 44, 18, f"rotate({a} 50 110)") for a in (35, -35)]
+    # Red outlines first, white boards on top: where the boards cross there is no outline (review 20.12.2026).
+    for x, y, w, hh, tr in boards:
+        parts.append(rect(x - 2, y - 2, w + 4, hh + 4, RED, 4, transform=tr))
+    for x, y, w, hh, tr in boards:
+        parts.append(rect(x + 2, y + 2, w - 4, hh - 4, WHT, 0, transform=tr))
     return svg(100, h, body[1:] + parts)
 
 
@@ -238,14 +241,15 @@ def s_2_5():
 
 @sign("2.6")
 def s_2_6():
-    return prohibit(poly(place(arrow(56, 8, 20, 16), 36, 78, 180), BLK),
-                    poly(place(arrow(56, 8, 20, 16), 64, 22), RED))
+    # Wide heads: the inner corner of each head almost reaches the other arrow (review 20.12.2026).
+    return prohibit(poly(place(arrow(56, 8, 34, 17), 38, 78, 180), BLK),
+                    poly(place(arrow(56, 8, 34, 17), 62, 22), RED))
 
 
 @sign("2.7")
 def s_2_7():
-    return square_blue(poly(place(arrow(56, 8, 20, 16), 36, 78, 180), RED),
-                       poly(place(arrow(56, 8, 20, 16), 64, 22), WHT))
+    return square_blue(poly(place(arrow(56, 8, 34, 17), 38, 78, 180), RED),
+                       poly(place(arrow(56, 8, 34, 17), 62, 22), WHT))
 
 
 # 3. Prohibitory
@@ -287,7 +291,7 @@ def s_3_24():
 @sign("3.25")
 def s_3_25():
     return svg(100, 100, [circle(48, WHT), circle(46, WHT, BLK, 1.5), number_sign("40", color=GRAY),
-                          *hatch(5, 4.5, 45, -45)])
+                          *hatch(5, 4.5, 45, 45)])
 
 
 @sign("3.27")
@@ -297,22 +301,22 @@ def s_3_27():
 
 @sign("3.28")
 def s_3_28():
-    return prohibit(slash(), fill=BLUE)
+    return prohibit(slash(rev=True), fill=BLUE)
 
 
 @sign("3.29")
 def s_3_29():
-    return prohibit(rect(46, 28, 8, 44, WHT), slash(), fill=BLUE)
+    return prohibit(rect(46, 28, 8, 44, WHT), slash(rev=True), fill=BLUE)
 
 
 @sign("3.30")
 def s_3_30():
-    return prohibit(rect(39, 28, 8, 44, WHT), rect(53, 28, 8, 44, WHT), slash(), fill=BLUE)
+    return prohibit(rect(39, 28, 8, 44, WHT), rect(53, 28, 8, 44, WHT), slash(rev=True), fill=BLUE)
 
 
 @sign("3.31")
 def s_3_31():
-    return svg(100, 100, [circle(48, WHT), circle(46, WHT, BLK, 1.5), *hatch(5, 4.5, 45, -45)])
+    return svg(100, 100, [circle(48, WHT), circle(46, WHT, BLK, 1.5), *hatch(5, 4.5, 45, 45)])
 
 
 # 4. Mandatory

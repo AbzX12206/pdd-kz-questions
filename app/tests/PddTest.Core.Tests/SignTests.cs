@@ -199,6 +199,17 @@ namespace PddTest.Core.Tests
                 Assert.All(t.Options, o => Assert.True(o.Verified));
         }
 
+        [Fact]
+        public void Real_catalog_with_verified_signs_feeds_the_quiz_and_the_question_screen()
+        {
+            var cat = Real;
+            Assert.NotEmpty(SignQuizBuilder.Eligible(cat));
+            Assert.True(cat.Find(SignKind.Sign, "3.24")!.IsUsable);
+            var q = TestData.RealBank.OkQuestions.First(x => x.SignCodes.Contains("3.24"));
+            Assert.Contains(cat.PicturesToShow(q, hasUserMedia: false), r => r.Code == "3.24");
+            Assert.Empty(cat.PicturesToShow(q, hasUserMedia: true));
+        }
+
         // ---------- answers, Leitner, migration ----------
 
         [Fact]

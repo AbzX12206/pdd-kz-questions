@@ -6,6 +6,7 @@ Usage: python scripts/build_signs.py
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -86,7 +87,9 @@ def main():
         s["svg"] = f"signs/svg/{f}" if has else None
         s["source"] = DRAWN_SOURCE if has else None
         v = verification.get(f"{s['kind']}:{s['code']}") or {}
-        s["verified"] = bool(has and v.get("verified"))
+        # verified only while the file is the one that was checked (svg_sha256 in verification.json)
+        same = has and v.get("svg_sha256") == hashlib.sha256((SVG_DIR / f).read_bytes()).hexdigest()
+        s["verified"] = bool(has and v.get("verified") and same)
         s["verified_basis"] = v.get("basis") if s["verified"] else None
     out = {"description": "Жол белгілері (1-қосымша) және жол таңбасы (2-қосымша). Атаулар мен сипаттамалар "
                           "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды. Суреттер: "

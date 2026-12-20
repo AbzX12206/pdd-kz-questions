@@ -4,13 +4,14 @@
 - every SVG parses, uses only the subset the app can draw, has no scripts, event handlers or links;
 - (kind, code) pairs are unique and every record has a Kazakh name;
 - every svg path in signs.json exists and every SVG file belongs to a record;
-- verified: true only with a picture and a basis in data/signs/verification.json;
+- verified: true only with a picture, a basis and the checked file's sha256 in data/signs/verification.json;
 - every code from sign_codes in questions.json has a record (or is listed in data/signs/no_record.txt).
 
 Usage: python scripts/validate_signs.py   (exit code 1 on errors)
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -18,7 +19,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from signs_common import DATA, SIGNS_DIR, SVG_DIR, kinds_by_code, load_questions, load_signs, resolve_kind  # noqa: E402
+from signs_common import DATA, SIGNS_DIR, SVG_DIR, kinds_by_code, load_questions, load_signs, resolve_kind, svg_name  # noqa: E402
 
 NS = "{http://www.w3.org/2000/svg}"
 MAX_BYTES = 8 * 1024
@@ -111,6 +112,13 @@ def main():
             errors.append(f"verification.json: unknown record {k}")
         if v.get("verified") and not v.get("basis"):
             errors.append(f"verification.json: {k} verified without basis")
+        if v.get("verified"):
+            f = SVG_DIR / svg_name(kind, code)
+            if not f.exists():
+                errors.append(f"verification.json: {k} verified but {f.name} is missing")
+            elif v.get("svg_sha256") != hashlib.sha256(f.read_bytes()).hexdigest():
+                errors.append(f"verification.json: {k}: {f.name} changed after the check, verify it again "
+                              "(or set verified: false)")
 
     allowed_missing = set()
     nr = SIGNS_DIR / "no_record.txt"
