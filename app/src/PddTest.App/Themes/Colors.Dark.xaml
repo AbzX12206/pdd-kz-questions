@@ -25,6 +25,11 @@
     <Color x:Key="Color.Overlay">#E6000000</Color>
     <Color x:Key="Color.Hover">#252B32</Color>
     <Color x:Key="Color.Disabled">#8A949F</Color>
+    <!-- Sign pictures keep their real colours: always on white, in every theme. -->
+    <Color x:Key="Color.SignBack">#FFFFFF</Color>
+    <Color x:Key="Color.SignText">#1A1A1A</Color>
+    <SolidColorBrush x:Key="Brush.SignBack" Color="{StaticResource Color.SignBack}" />
+    <SolidColorBrush x:Key="Brush.SignText" Color="{StaticResource Color.SignText}" />
     <SolidColorBrush x:Key="Brush.Bg" Color="{StaticResource Color.Bg}" />
     <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
     <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" />

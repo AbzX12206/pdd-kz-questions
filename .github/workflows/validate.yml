@@ -19,5 +19,13 @@ jobs:
           git diff --exit-code data/questions.json
       - name: Validate
         run: python scripts/validate.py
+      - name: Rebuild signs (pictures and signs.json) and check they are up to date
+        run: |
+          python scripts/draw_signs.py
+          python scripts/build_signs.py
+          git status --porcelain data/signs data/signs.json
+          test -z "$(git status --porcelain data/signs data/signs.json)"
+      - name: Validate signs
+        run: python scripts/validate_signs.py
       - name: Stats
         run: python scripts/stats.py >> "$GITHUB_STEP_SUMMARY"

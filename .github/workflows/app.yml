@@ -83,6 +83,8 @@ jobs:
           $index = Join-Path $out "index.txt"
           $count = if (Test-Path $index) { (Get-Content $index).Count } else { 0 }
           "## Screenshots: $count, exit code $code" >> $env:GITHUB_STEP_SUMMARY
+          Write-Host "Screenshots: $count, exit code $code"
+          if (Test-Path $index) { Get-Content $index -Encoding UTF8 | Where-Object { $_ -like '#*' } | ForEach-Object { Write-Host $_ } }
           if (Test-Path $errors) {
             "``````" >> $env:GITHUB_STEP_SUMMARY
             Get-Content $errors -Encoding UTF8 | Select-Object -First 100 >> $env:GITHUB_STEP_SUMMARY
@@ -121,7 +123,9 @@ jobs:
               $v = @{}
               Get-Content $file | ForEach-Object { $k, $val = $_ -split ': ', 2; $v[$k] = $val }
               if ($v["error"]) { "::error title=Perf::$rid run ${n}: $($v['error'])" }
-              "| $rid #$n | $($v['startup_ms']) | $($v['idle_working_set_mb']) | $($v['idle_private_mb']) | $($v['switch_median_ms']) | $($v['switch_p95_ms']) | $($v['switch_max_ms']) |" >> $env:GITHUB_STEP_SUMMARY
+              $row = "| $rid #$n | $($v['startup_ms']) | $($v['idle_working_set_mb']) | $($v['idle_private_mb']) | $($v['switch_median_ms']) | $($v['switch_p95_ms']) | $($v['switch_max_ms']) |"
+              $row >> $env:GITHUB_STEP_SUMMARY
+              Write-Host "perf $row"
             }
           }
           Get-Content (Join-Path $out "win-x64-1.txt") | Where-Object { $_ -match "^(cpu_count|os|questions):" } | ForEach-Object { "- $_" >> $env:GITHUB_STEP_SUMMARY }

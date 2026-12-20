@@ -12,4 +12,6 @@
     <conv:ImageConverter x:Key="Image" />
     <conv:PercentToWidthConverter x:Key="PercentToWidth" />
     <conv:StringKeyConverter x:Key="StringKey" />
+    <conv:SameValueConverter x:Key="SameValue" />
+    <conv:PositiveToBoolConverter x:Key="PositiveToBool" />
 </ResourceDictionary>

@@ -25,6 +25,8 @@
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:EditorListViewModel}"><v:EditorListView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:QuestionEditorViewModel}"><v:QuestionEditorView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SignsViewModel}"><v:SignsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SignQuizViewModel}"><v:SignQuizView /></DataTemplate>
 
         <Style x:Key="NavLabel" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="NoWrap" />
@@ -94,6 +96,11 @@
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Errors}"
                                      Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Errors}" AutomationProperties.AutomationId="Nav.Errors">
                             <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Errors}" />
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Sign}" AutomationProperties.Name="{StaticResource S.Nav.Signs}" ToolTip="{StaticResource S.Nav.Signs}"
+                                     IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Signs}"
+                                     Command="{Binding NavigateSectionCommand}" CommandParameter="{x:Static vm:Section.Signs}" AutomationProperties.AutomationId="Nav.Signs">
+                            <TextBlock Style="{StaticResource NavLabel}" Text="{StaticResource S.Nav.Signs}" />
                         </RadioButton>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Star}" AutomationProperties.Name="{StaticResource S.Nav.Favorites}" ToolTip="{StaticResource S.Nav.Favorites}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Favorites}"

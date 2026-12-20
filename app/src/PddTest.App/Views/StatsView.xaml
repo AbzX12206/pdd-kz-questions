@@ -87,6 +87,9 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
+            <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Signs}" />
+            <TextBlock Text="{Binding SignsText}" TextWrapping="Wrap" Margin="{StaticResource Gap.Bottom.L}" AutomationProperties.AutomationId="Stats.Signs" />
+
             <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Stats.Exams}" />
             <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Stats.NoExams}" Visibility="{Binding Exams, Converter={StaticResource HasValueToVisInv}}" />
             <ItemsControl ItemsSource="{Binding Exams}" Focusable="False">

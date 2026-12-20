@@ -151,7 +151,7 @@ namespace PddTest.Core.Tests
                 ("Accent", "Surface"), ("Accent", "AccentSoft"), ("Success", "Surface"), ("Success", "SuccessSoft"),
                 ("Danger", "Surface"), ("Danger", "DangerSoft"), ("AccentText", "Accent"),
                 ("Surface", "Success"), ("Surface", "Danger"), ("Surface", "Text"),
-                ("NavText", "NavBg"), ("NavSelectedText", "NavSelected"),
+                ("NavText", "NavBg"), ("NavSelectedText", "NavSelected"), ("SignText", "SignBack"),
             };
             var fails = new List<string>();
             foreach (var (fg, bg) in text)

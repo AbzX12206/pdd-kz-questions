@@ -103,6 +103,7 @@ namespace PddTest.App.ViewModels
                 case Section.Settings: await Navigate<SettingsViewModel>(); break;
                 case Section.Search: await Navigate<SearchViewModel>(); break;
                 case Section.Editor: await Navigate<EditorListViewModel>(); break;
+                case Section.Signs: await Navigate<SignsViewModel>(); break;
             }
         }
 

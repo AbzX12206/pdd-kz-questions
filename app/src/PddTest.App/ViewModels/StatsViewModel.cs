@@ -33,6 +33,7 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private List<TopicRow> _weak = new List<TopicRow>();
         [ObservableProperty] private List<ExamRow> _exams = new List<ExamRow>();
         [ObservableProperty] private bool _isEmptyStats;
+        [ObservableProperty] private string _signsText = "";
 
         public StatsViewModel(AppState state)
         {
@@ -66,6 +67,8 @@ namespace PddTest.App.ViewModels
                 Verdict = Loc.Get(e.Passed == true ? "S.Result.PassedShort" : "S.Result.FailedShort"),
                 Duration = Loc.Duration(TimeSpan.FromSeconds(e.DurationSeconds ?? 0)),
             }).ToList();
+            var ss = await Task.Run(() => _state.SignStudy.Stats());
+            SignsText = ss.Answers == 0 ? Loc.Get("S.Stats.SignsNone") : Loc.Format("S.Stats.SignsText", ss.Answers, Loc.Percent(ss.Accuracy), ss.InReview);
             IsBusy = false;
         }
 

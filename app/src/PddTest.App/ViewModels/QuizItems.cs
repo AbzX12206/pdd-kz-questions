@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using PddTest.App.Services;
 
 namespace PddTest.App.ViewModels
 {
@@ -62,5 +63,24 @@ namespace PddTest.App.ViewModels
         public string ThumbPath { get; }
         public bool IsVideo { get; }
         public bool IsImage => !IsVideo;
+    }
+
+    /// <summary>A sign picture shown with a question or in the sign reference.</summary>
+    public sealed class SignPictureViewModel
+    {
+        public SignPictureViewModel(PddTest.Core.Signs.SignRecord record, System.Windows.Media.ImageSource image)
+        {
+            Record = record;
+            Image = image;
+        }
+
+        public PddTest.Core.Signs.SignRecord Record { get; }
+        public System.Windows.Media.ImageSource Image { get; }
+        public string Code => Record.Code;
+        public string Name => Record.Name;
+        public string Caption => Record.Code + " «" + Record.Name + "»";
+
+        /// <summary>Screen readers read the sign's code and name.</summary>
+        public string AutomationName => Loc.Format(Record.Kind == PddTest.Core.Signs.SignKind.Sign ? "S.Signs.PictureName" : "S.Signs.MarkingPictureName", Record.Code, Record.Name);
     }
 }

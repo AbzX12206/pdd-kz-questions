@@ -43,5 +43,6 @@
     <StreamGeometry x:Key="Icon.EyeOff">M2.5,12 C5,7 8.5,5 12,5 C15.5,5 19,7 21.5,12 C19,17 15.5,19 12,19 C8.5,19 5,17 2.5,12 Z M4,20 L20,4</StreamGeometry>
     <StreamGeometry x:Key="Icon.Copy">M8,8 L19,8 L19,20 L8,20 Z M5,16 L5,4 L15,4</StreamGeometry>
     <StreamGeometry x:Key="Icon.Redo">M15,5 L19.5,9.5 L15,14 M19.5,9.5 L9.5,9.5 A5,5 0 0 0 9.5,19.5 L14,19.5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Sign">M12,3.5 L21,19.5 L3,19.5 Z M12,9 L12,14 M12,16.5 L12,17</StreamGeometry>
     <StreamGeometry x:Key="Icon.Book">M5,4 L17,4 A2,2 0 0 1 19,6 L19,20 L7,20 A2,2 0 0 1 5,18 Z M5,18 A2,2 0 0 1 7,16 L19,16 M9,8 L15,8 M9,11 L14,11</StreamGeometry>
 </ResourceDictionary>

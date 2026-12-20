@@ -104,6 +104,28 @@ CREATE TABLE question_history (
 );
 CREATE INDEX ix_question_history_q ON question_history(question_id, id);
 ",
+            // 3: "Белгіні тап": answers and Leitner state of signs, kept apart from questions
+            @"
+CREATE TABLE sign_answers (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  item_key     TEXT NOT NULL,          -- sign:3.24 | marking:1.1
+  task         TEXT NOT NULL,          -- picture_to_name | name_to_picture
+  chosen_key   TEXT NOT NULL,
+  correct      INTEGER NOT NULL,
+  answered_at  TEXT NOT NULL
+);
+CREATE INDEX ix_sign_answers_item ON sign_answers(item_key);
+CREATE INDEX ix_sign_answers_date ON sign_answers(answered_at);
+CREATE TABLE sign_state (
+  item_key     TEXT PRIMARY KEY,
+  box          INTEGER NOT NULL DEFAULT 0,
+  due          TEXT,
+  errors       INTEGER NOT NULL DEFAULT 0,
+  corrects     INTEGER NOT NULL DEFAULT 0,
+  last_at      TEXT,
+  last_correct INTEGER
+);
+",
         };
 
         public static int LatestVersion => All.Count;

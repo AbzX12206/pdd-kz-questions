@@ -26,6 +26,8 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private int _inReview;
         [ObservableProperty] private string _dueText = "";
         [ObservableProperty] private List<BoxRow> _boxes = new List<BoxRow>();
+        [ObservableProperty] private int _signsDue;
+        [ObservableProperty] private string _signsDueText = "";
 
         public ErrorsViewModel(AppState state, MainViewModel main)
         {
@@ -43,6 +45,8 @@ namespace PddTest.App.ViewModels
             InReview = counts.Sum();
             DueText = Due == 0 ? Loc.Get("S.Errors.NoneDue") : Loc.Format("S.Errors.DueCount", Due);
             int max = Math.Max(1, counts.Max());
+            SignsDue = await Task.Run(() => _state.SignStudy.DueItems().Count);
+            SignsDueText = SignsDue == 0 ? Loc.Get("S.Errors.SignsNone") : Loc.Format("S.Errors.SignsDue", SignsDue);
             Boxes = Enumerable.Range(0, Leitner.Boxes).Select(i => new BoxRow
             {
                 Label = Loc.Format("S.Errors.Box", i + 1),
@@ -58,6 +62,9 @@ namespace PddTest.App.ViewModels
             if (Due == 0) return;
             await _main.StartQuiz(_state.Study.CreateErrors());
         }
+
+        [RelayCommand]
+        private Task StartSigns() => _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Errors));
 
         [RelayCommand]
         private Task Practice() => _main.NavigateSection(Section.Practice);

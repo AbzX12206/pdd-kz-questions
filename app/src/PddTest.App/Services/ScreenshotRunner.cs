@@ -16,6 +16,7 @@ using PddTest.App.ViewModels;
 using PddTest.Core.Editing;
 using PddTest.Core.Common;
 using PddTest.Core.Questions;
+using PddTest.Core.Signs;
 using PddTest.Core.Sessions;
 using PddTest.Core.Storage;
 
@@ -87,6 +88,8 @@ namespace PddTest.App.Services
                 ((FrameworkElement)_window.Content).IsHitTestVisible = false;
                 SetSize(1280, 760);
                 await Seed();
+                await ShotSignsReal();
+                SeedSignsDemo();
 
                 foreach (var theme in new[] { ThemeMode.Light, ThemeMode.Dark, ThemeMode.HighContrast })
                 {
@@ -120,6 +123,7 @@ namespace PddTest.App.Services
                     });
                     _main.CloseOverlaysCommand.Execute(null);
                     await ShotEditor(t);
+                    await ShotSigns(t);
                 }
 
                 // Large text (150 %), light theme.
@@ -127,6 +131,7 @@ namespace PddTest.App.Services
                 await Shot("scale150", "01-home", () => _main.NavigateSection(Section.Home));
                 await ShotPractice("scale150");
                 await Shot("scale150", "14-settings", () => _main.NavigateSection(Section.Settings));
+                await ShotSigns("scale150");
 
                 // Minimum window size, collapsed navigation.
                 SetTheme(ThemeMode.Light, 100);
@@ -218,6 +223,92 @@ namespace PddTest.App.Services
             int wrong = (it.Order.CorrectDisplay + 1) % it.Question.Options.Count;
             quiz.SelectIndex(wrong);
             await Shot(t, "06-practice-feedback", () => Task.CompletedTask);
+        }
+
+        // ---------- signs ----------
+
+        /// <summary>The real catalog as shipped: honest states when no sign is verified yet.</summary>
+        private async Task ShotSignsReal()
+        {
+            SetTheme(ThemeMode.Light, 100);
+            _shots.Add("# signs-real: data/signs.json as shipped (" + _state.Signs.Usable.Count() + " verified)");
+            await Shot("signs-real", "19-signs", () => _main.Navigate<SignsViewModel>(vm => vm.SelectKey = "sign:3.24"));
+            await Shot("signs-real", "21-signquiz-setup", () => _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Practice)));
+        }
+
+        /// <summary>
+        /// Layout data only: every sign that has a drawing counts as verified, so that the screens with pictures
+        /// can be checked before the human comparison with the official images is done. Never written to disk.
+        /// </summary>
+        private void SeedSignsDemo()
+        {
+            var demo = new SignCatalog(_state.Signs.All.Select(r => new SignRecord
+            {
+                Code = r.Code, Kind = r.Kind, GroupKey = r.GroupKey, GroupName = r.GroupName, Name = r.Name,
+                NameFromCode = r.NameFromCode, Description = r.Description, RuleRef = r.RuleRef, Svg = r.Svg,
+                Source = r.Source, Verified = r.HasPicture,
+            }));
+            _state.UseSignsForScreenshots(demo);
+            _shots.Add("# from here on: DEMO sign catalog, every drawn sign treated as verified (layout check only)");
+            var rnd = new Random(11);
+            var tasks = _state.SignStudy.CreatePractice(4, 12);
+            foreach (var task in tasks)
+            {
+                int pick = rnd.NextDouble() < 0.7 ? task.CorrectIndex : (task.CorrectIndex + 1) % task.Options.Count;
+                _state.SignStudy.Answer(task, pick);
+            }
+        }
+
+        private async Task ShotSigns(string t)
+        {
+            var cat = _state.Signs;
+            await Shot(t, "19-signs", () => _main.Navigate<SignsViewModel>(vm => vm.SelectKey = "sign:3.24"));
+            await Shot(t, "20-signs-markings", async () =>
+            {
+                var vm = await _main.Navigate<SignsViewModel>(v => v.SelectKey = "marking:1.14.1");
+                vm.Filter = SignFilter.Markings;
+            });
+            await Shot(t, "21-signquiz-setup", () => _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Practice)));
+
+            var rnd = new Random(5);
+            var a = cat.Find(SignKind.Sign, "3.24");
+            var b = cat.Find(SignKind.Sign, "4.1.1");
+            var t1 = a == null ? null : SignQuizBuilder.Build(cat, a, SignTaskType.PictureToName, 4, rnd);
+            var t2 = b == null ? null : SignQuizBuilder.Build(cat, b, SignTaskType.NameToPicture, 6, rnd);
+            if (t1 == null || t2 == null)
+            {
+                _problems.Add("Sign quiz screenshots: no task could be built for 3.24 or 4.1.1");
+                return;
+            }
+            var quiz = await _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Practice));
+            quiz.StartWith(new[] { t1, t2 });
+            await Shot(t, "22-signquiz-picture", () => Task.CompletedTask);
+            await Shot(t, "23-signquiz-picture-wrong", () =>
+            {
+                quiz.ChooseCommand.Execute(quiz.Options[(t1.CorrectIndex + 1) % t1.Options.Count]);
+                return Task.CompletedTask;
+            });
+            await Shot(t, "24-signquiz-names", () =>
+            {
+                quiz.NextCommand.Execute(null);
+                return Task.CompletedTask;
+            });
+            await Shot(t, "25-signquiz-names-right", () =>
+            {
+                quiz.ChooseCommand.Execute(quiz.Options[t2.CorrectIndex]);
+                return Task.CompletedTask;
+            });
+
+            // A question whose sign is shown automatically (no user media).
+            var q = _state.Bank.OkQuestions.FirstOrDefault(x => !_state.QuestionsWithMedia.Contains(x.Id)
+                && _state.SignPicturesFor(x, false).Count > 0 && x.SignCodes.Count > 1)
+                ?? _state.Bank.OkQuestions.FirstOrDefault(x => !_state.QuestionsWithMedia.Contains(x.Id) && _state.SignPicturesFor(x, false).Count > 0);
+            if (q == null)
+            {
+                _problems.Add("No question with a sign picture for the screenshot");
+                return;
+            }
+            await Shot(t, "26-question-sign", () => _main.StartQuiz(_state.Study.CreateFromQuestions(QuizMode.Search, new[] { q }, 0)));
         }
 
         // ---------- capture ----------

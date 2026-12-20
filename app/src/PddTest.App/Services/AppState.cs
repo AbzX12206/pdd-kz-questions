@@ -10,6 +10,7 @@ using PddTest.Core.Media;
 using PddTest.Core.Options;
 using PddTest.Core.Questions;
 using PddTest.Core.Sessions;
+using PddTest.Core.Signs;
 using PddTest.Core.Storage;
 
 namespace PddTest.App.Services
@@ -35,7 +36,23 @@ namespace PddTest.App.Services
             Media.Changed += (_, __) => RefreshMediaSet();
             Edits = new QuestionEditService(store, paths.UserEdits, SystemClock.Instance, log);
             Study = new StudyService(() => Bank, store, () => Settings, () => Shuffler, () => Config.TopicWeights, SystemClock.Instance);
+            SignImages = new SignImages(bundledDataDir, log);
+            SignStudy = new SignStudyService(() => Signs, store, SystemClock.Instance);
         }
+
+        private SignCatalog? _signs;
+
+        /// <summary>Road signs and markings (Data\signs.json), loaded on first use.</summary>
+        public SignCatalog Signs => _signs ??= SignCatalog.LoadFile(Path.Combine(DataDir, "signs.json"), Log);
+
+        /// <summary>Screenshot runs only: replaces the catalog with demo data (see ScreenshotRunner).</summary>
+        internal void UseSignsForScreenshots(SignCatalog catalog) => _signs = catalog;
+
+        public SignImages SignImages { get; }
+        public SignStudyService SignStudy { get; }
+
+        /// <summary>Verified sign pictures shown with a question when it has no media of the user's own.</summary>
+        public IReadOnlyList<SignRecord> SignPicturesFor(Question q, bool hasUserMedia) => Signs.PicturesToShow(q, hasUserMedia);
 
         public AppPaths Paths { get; }
         public ILog Log { get; }
@@ -84,7 +101,7 @@ namespace PddTest.App.Services
             get
             {
                 var v = Assembly.GetExecutingAssembly().GetName().Version;
-                return v == null ? "0.1.0" : v.Major + "." + v.Minor + "." + v.Build;
+                return v == null ? "0.2.0" : v.Major + "." + v.Minor + "." + v.Build;
             }
         }
 
@@ -176,6 +193,6 @@ namespace PddTest.App.Services
         };
 
         public IEnumerable<Question> QuestionsWithoutImage()
-            => Bank.Questions.Where(q => q.NeedsImage && !_withMedia.Contains(q.Id));
+            => Bank.Questions.Where(q => Signs.IsWithoutImage(q, _withMedia.Contains(q.Id)));
     }
 }

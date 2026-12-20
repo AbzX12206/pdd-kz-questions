@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Check data/signs.json and data/signs/svg.
+
+- every SVG parses, uses only the subset the app can draw, has no scripts, event handlers or links;
+- (kind, code) pairs are unique and every record has a Kazakh name;
+- every svg path in signs.json exists and every SVG file belongs to a record;
+- verified: true only with a picture and a basis in data/signs/verification.json;
+- every code from sign_codes in questions.json has a record (or is listed in data/signs/no_record.txt).
+
+Usage: python scripts/validate_signs.py   (exit code 1 on errors)
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from signs_common import DATA, SIGNS_DIR, SVG_DIR, kinds_by_code, load_questions, load_signs, resolve_kind  # noqa: E402
+
+NS = "{http://www.w3.org/2000/svg}"
+MAX_BYTES = 8 * 1024
+ALLOWED = {
+    "svg": {"xmlns", "viewBox", "width", "height"},
+    "g": {"fill", "stroke", "stroke-width", "transform"},
+    "rect": {"x", "y", "width", "height", "rx", "fill", "stroke", "stroke-width", "transform"},
+    "circle": {"cx", "cy", "r", "fill", "stroke", "stroke-width"},
+    "polygon": {"points", "fill", "stroke", "stroke-width", "stroke-linejoin", "transform"},
+    "path": {"d", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "transform"},
+    "text": {"x", "y", "font-size", "font-family", "font-weight", "text-anchor", "fill"},
+}
+COLOR_RE = re.compile(r"^(#[0-9A-Fa-f]{6}|none)$")
+TRANSFORM_RE = re.compile(r"^(\s*(rotate|translate|scale)\([-\d.,\s]+\)\s*)+$")
+PATH_RE = re.compile(r"^[MLHVQCZmlhvqcz\d\s.,-]+$")
+NUM = {"x", "y", "width", "height", "rx", "cx", "cy", "r", "stroke-width", "font-size"}
+
+
+def check_svg(f: Path, errors: list):
+    raw = f.read_bytes()
+    if len(raw) > MAX_BYTES:
+        errors.append(f"{f.name}: {len(raw)} bytes, limit {MAX_BYTES}")
+    low = raw.decode("utf-8", "replace").lower()
+    for bad in ("<script", "<!doctype", "<!entity", "href", "url(", "javascript:", "<foreignobject", "<image"):
+        if bad in low:
+            errors.append(f"{f.name}: forbidden content {bad!r}")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        errors.append(f"{f.name}: not well-formed XML: {e}")
+        return
+    if root.tag != NS + "svg":
+        errors.append(f"{f.name}: root element is not <svg>")
+    vb = (root.get("viewBox") or "").split()
+    if len(vb) != 4 or not all(re.fullmatch(r"-?\d+(\.\d+)?", v) for v in vb):
+        errors.append(f"{f.name}: missing or bad viewBox")
+    for el in root.iter():
+        tag = el.tag.replace(NS, "")
+        if tag not in ALLOWED:
+            errors.append(f"{f.name}: element <{tag}> is not in the supported subset")
+            continue
+        for a, v in el.attrib.items():
+            if a not in ALLOWED[tag]:
+                errors.append(f"{f.name}: <{tag}> attribute {a!r} is not supported")
+            elif a.startswith("on"):
+                errors.append(f"{f.name}: event handler {a}")
+            elif a in ("fill", "stroke") and not COLOR_RE.match(v):
+                errors.append(f"{f.name}: <{tag}> {a}={v!r} is not #RRGGBB or none")
+            elif a == "transform" and not TRANSFORM_RE.match(v):
+                errors.append(f"{f.name}: transform {v!r} not supported")
+            elif a == "d" and not PATH_RE.match(v):
+                errors.append(f"{f.name}: path data uses unsupported commands")
+            elif a in NUM and not re.fullmatch(r"-?\d+(\.\d+)?", v):
+                errors.append(f"{f.name}: <{tag}> {a}={v!r} is not a number")
+        if tag == "text" and not (el.text or "").strip():
+            errors.append(f"{f.name}: empty <text>")
+
+
+def main():
+    errors = []
+    signs = load_signs()
+    seen = set()
+    for s in signs:
+        key = (s["kind"], s["code"])
+        if key in seen:
+            errors.append(f"duplicate record {key}")
+        seen.add(key)
+        if not (s.get("name_kk") or "").strip():
+            errors.append(f"{key}: no name_kk")
+        for field in ("group_key", "group_name_kk", "related_rule_ref", "verified"):
+            if field not in s:
+                errors.append(f"{key}: missing field {field}")
+        if s.get("svg"):
+            if not (DATA / s["svg"]).exists():
+                errors.append(f"{key}: svg {s['svg']} does not exist")
+            if not s.get("source"):
+                errors.append(f"{key}: picture without source")
+        if s.get("verified") and not (s.get("svg") and s.get("verified_basis")):
+            errors.append(f"{key}: verified without a picture or a basis")
+    referenced = {Path(s["svg"]).name for s in signs if s.get("svg")}
+    files = sorted(SVG_DIR.glob("*.svg"))
+    for f in files:
+        check_svg(f, errors)
+        if f.name not in referenced:
+            errors.append(f"{f.name}: no record in signs.json uses this file (run scripts/build_signs.py)")
+    ver = json.loads((SIGNS_DIR / "verification.json").read_text(encoding="utf-8"))["entries"]
+    for k, v in ver.items():
+        kind, _, code = k.partition(":")
+        if (kind, code) not in seen:
+            errors.append(f"verification.json: unknown record {k}")
+        if v.get("verified") and not v.get("basis"):
+            errors.append(f"verification.json: {k} verified without basis")
+
+    allowed_missing = set()
+    nr = SIGNS_DIR / "no_record.txt"
+    if nr.exists():
+        allowed_missing = {ln.split("#")[0].strip() for ln in nr.read_text(encoding="utf-8").splitlines()} - {""}
+    kinds = kinds_by_code(signs)
+    by_key = {(s["kind"], s["code"]): s for s in signs}
+    used = set()
+    for q in load_questions():
+        for c in q.get("sign_codes") or []:
+            k = resolve_kind(q, c, kinds)
+            if k is None:
+                if c not in allowed_missing:
+                    errors.append(f"{q['id']}: sign code {c} has no record in signs.json")
+                continue
+            used.add((k, c))
+    with_pic = sorted(k for k in used if by_key[k].get("svg"))
+    verified = sorted(k for k in used if by_key[k].get("verified"))
+    for e in errors:
+        print("ERROR:", e)
+    print(f"records: {len(signs)}, svg files: {len(files)}, verified: {sum(bool(s.get('verified')) for s in signs)}")
+    print(f"codes used by questions: {len(used)}, with picture: {len(with_pic)}, verified: {len(verified)}")
+    print(f"Errors: {len(errors)}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

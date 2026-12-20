@@ -13,6 +13,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, SOURCE_KK, _sections, leading_codes  # noqa: E402
+from signs_common import SIGNS_DIR, SVG_DIR, group_key, svg_name  # noqa: E402
+
+DRAWN_SOURCE = "Кодпен салынған (scripts/draw_signs.py), бөгде суреттер жоқ"
 
 NAME_RE = re.compile(r'^\S+\s+"([^"]+)"\.?\s*(.*)$')
 
@@ -27,13 +30,15 @@ def main():
         if line.startswith("## "):
             group = line[3:].strip().rstrip(".")
             continue
-        pairs = re.findall(r'(\d+\.\d+(?:\.\d+)*)\s+"([^"]+)"', line)
+        pairs = re.findall(r'(\d+\.\d+(?:\.\d+)*)\.?\s+"([^"]+)"', line)
         if len(pairs) > 1 and line.startswith(pairs[0][0]):
+            last = list(re.finditer(r'(\d+\.\d+(?:\.\d+)*)\.?\s+"([^"]+)"', line))[-1]
+            tail = line[last.end():].lstrip(".").strip()
             for code, name in pairs:
                 if ("sign", code) not in seen:
                     seen.add(("sign", code))
                     signs.append({"code": code, "kind": "sign", "group": group, "name_kk": name.strip(),
-                                  "description_kk": "", "rule_ref": f"1-қосымша, {code}"})
+                                  "description_kk": tail, "rule_ref": f"1-қосымша, {code}"})
             continue
         codes = leading_codes(line)
         m = re.match(r'^(?:[\d.,\s\-–]|және)+"([^"]+)"\.?\s*(.*)$', line)
@@ -57,6 +62,9 @@ def main():
         mm = re.match(r"^\(([^)]*(?:\([^)]*\)[^)]*)?)\)\s*[-–]?\s*(.*)$", rest)
         if mm:
             name, rest = mm.group(1), mm.group(2)
+            # The official text has '("зебра" (ала) -' with one closing bracket missing: close the inner one.
+            if name.count("(") > name.count(")"):
+                name += ")"
         rest = rest.lstrip("-– ").strip()
         for code in codes:
             if ("marking", code) in seen:
@@ -64,8 +72,26 @@ def main():
             seen.add(("marking", code))
             signs.append({"code": code, "kind": "marking", "group": group, "name_kk": name,
                           "description_kk": rest, "rule_ref": f"2-қосымша, {code}"})
+    verification = json.loads((SIGNS_DIR / "verification.json").read_text(encoding="utf-8"))["entries"]
+    for s in signs:
+        s["group_key"] = group_key(s["kind"], s["group"])
+        s["group_name_kk"] = s["group"]
+        if not s["name_kk"]:
+            # Appendix 2 gives no separate name for this marking: "1.1 таңбасы" is how the text refers to it
+            s["name_kk"] = f"{s['code']} таңбасы"
+            s["name_from_code"] = True
+        s["related_rule_ref"] = s["rule_ref"]
+        f = svg_name(s["kind"], s["code"])
+        has = (SVG_DIR / f).exists()
+        s["svg"] = f"signs/svg/{f}" if has else None
+        s["source"] = DRAWN_SOURCE if has else None
+        v = verification.get(f"{s['kind']}:{s['code']}") or {}
+        s["verified"] = bool(has and v.get("verified"))
+        s["verified_basis"] = v.get("basis") if s["verified"] else None
     out = {"description": "Жол белгілері (1-қосымша) және жол таңбасы (2-қосымша). Атаулар мен сипаттамалар "
-                          "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды. Суреттер жоқ.",
+                          "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды. Суреттер: "
+                          "data/signs/svg, кодпен салынған; verified: true тек ресми суретпен салыстырылғандарда.",
+           "schema_version": 2,
            "signs": signs}
     with open(DATA / "signs.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
