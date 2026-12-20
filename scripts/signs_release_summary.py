@@ -1,0 +1,54 @@
+"""Writes the signs section of .github/release/notes.md (between the SIGNS markers) from data/signs.json.
+Run after build_signs.py whenever data/signs/verification.json changes."""
+import re
+from signs_common import ROOT, load_questions, load_signs, kinds_by_code, resolve_kind
+
+NOTES = ROOT / ".github" / "release" / "notes.md"
+
+
+def code_key(c):
+    return [int(x) for x in c.split(".") if x.isdigit()]
+
+
+def main():
+    signs = load_signs()
+    qs = [q for q in load_questions()]
+    kinds = kinds_by_code(signs)
+    rec = {(s["kind"], s["code"]): s for s in signs}
+    used = set()
+    for q in qs:
+        for c in q.get("sign_codes") or []:
+            k = resolve_kind(q, c, kinds)
+            if k:
+                used.add((k, c))
+    drawn = [s for s in signs if s.get("svg")]
+    verified = [s for s in signs if s.get("verified")]
+    no_drawing = sorted((u for u in used if not rec[u].get("svg")), key=lambda u: (u[0], code_key(u[1])))
+    drawn_unverified = sorted((u for u in used if rec[u].get("svg") and not rec[u].get("verified")), key=lambda u: (u[0], code_key(u[1])))
+
+    def fmt(items, kind):
+        return ", ".join(c for k, c in items if k == kind) or "—"
+
+    n_signs = sum(1 for s in signs if s["kind"] == "sign")
+    n_mark = len(signs) - n_signs
+    kk = f"""**Белгілер (0.2.0):** «Белгілер» анықтамалығы ({n_signs} белгі, {n_mark} таңба; атаулары мен сипаттамалары ресми мәтіннен) және
+«Белгіні тап» жаттығуы. Ресми суретпен салыстырылған (`verified`) белгілер: **{len(verified)}**. Сондықтан бұл нұсқада
+суреттер қолданбада әлі көрсетілмейді және «Белгіні тап» тапсырмалары жоқ: олар белгілер салыстырылған соң қосылады."""
+    ru = f"""**Знаки (0.2.0):** справочник «Белгілер» ({n_signs} знаков, {n_mark} элементов разметки; названия и описания дословно из
+официального текста) и режим «Белгіні тап». Знаков, сверенных с официальным изображением (`verified: true`): **{len(verified)}**.
+Поэтому в этой версии рисунки в приложении ещё не показываются, а в «Белгіні тап» нет заданий; они включатся после сверки.
+
+Что осталось без картинки (коды из вопросов базы, {len(used)} всего):
+- нарисованы кодом (всего файлов: {len(drawn)}), но ещё не сверены: знаки {fmt(drawn_unverified, 'sign')}; разметка {fmt(drawn_unverified, 'marking')};
+- не нарисованы (в основном знаки с пиктограммами и таблички; рисовать «примерно» не стали): знаки {fmt(no_drawing, 'sign')}; разметка {fmt(no_drawing, 'marking')}.
+
+Подробно: `docs/SIGNS_INVENTORY.md`."""
+    text = NOTES.read_text(encoding="utf-8")
+    text = re.sub(r"<!-- SIGNS-KK -->.*?<!-- /SIGNS-KK -->", lambda m: "<!-- SIGNS-KK -->\n" + kk + "\n<!-- /SIGNS-KK -->", text, flags=re.S)
+    text = re.sub(r"<!-- SIGNS-RU -->.*?<!-- /SIGNS-RU -->", lambda m: "<!-- SIGNS-RU -->\n" + ru + "\n<!-- /SIGNS-RU -->", text, flags=re.S)
+    NOTES.write_text(text, encoding="utf-8")
+    print(f"verified {len(verified)}, used {len(used)}, drawn unverified {len(drawn_unverified)}, not drawn {len(no_drawing)}")
+
+
+if __name__ == "__main__":
+    main()
