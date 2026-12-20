@@ -27,13 +27,15 @@ def main():
         if line.startswith("## "):
             group = line[3:].strip().rstrip(".")
             continue
-        pairs = re.findall(r'(\d+\.\d+(?:\.\d+)*)\s+"([^"]+)"', line)
+        pairs = re.findall(r'(\d+\.\d+(?:\.\d+)*)\.?\s+"([^"]+)"', line)
         if len(pairs) > 1 and line.startswith(pairs[0][0]):
+            last = list(re.finditer(r'(\d+\.\d+(?:\.\d+)*)\.?\s+"([^"]+)"', line))[-1]
+            tail = line[last.end():].lstrip(".").strip()
             for code, name in pairs:
                 if ("sign", code) not in seen:
                     seen.add(("sign", code))
                     signs.append({"code": code, "kind": "sign", "group": group, "name_kk": name.strip(),
-                                  "description_kk": "", "rule_ref": f"1-қосымша, {code}"})
+                                  "description_kk": tail, "rule_ref": f"1-қосымша, {code}"})
             continue
         codes = leading_codes(line)
         m = re.match(r'^(?:[\d.,\s\-–]|және)+"([^"]+)"\.?\s*(.*)$', line)

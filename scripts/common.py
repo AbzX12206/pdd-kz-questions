@@ -89,7 +89,7 @@ def build_ref_index(path: Path = SOURCE_KK):
         for line in secs.get(sec, []):
             for code in leading_codes(line):
                 refs.add(f"{prefix}, {code}")
-            pairs = re.findall(rf'({CODE})\s+"[^"]+"', line)
+            pairs = re.findall(rf'({CODE})\.?\s+"[^"]+"', line)
             if len(pairs) > 1 and line.startswith(pairs[0]):
                 for code in pairs:
                     refs.add(f"{prefix}, {code}")
@@ -103,6 +103,8 @@ def build_ref_index(path: Path = SOURCE_KK):
 
 def leading_codes(line: str):
     """Sign/marking codes a line starts with, expanding ranges like 1.16.1 - 1.16.3."""
+    # The official text sometimes ends a code with a dot: "5.19.1. - 5.19.3. "Тұйық""
+    line = re.sub(rf"^({CODE})\.(\s*[-–,]\s*)({CODE})\.(?=\s)", r"\1\2\3", line)
     m = CODE_GROUP_RE.match(line)
     if not m:
         return []
