@@ -140,7 +140,8 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Button Command="{Binding DataContext.OpenChapterCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
-                                    HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Cursor="Hand" AutomationProperties.Name="{Binding Title}">
+                                    HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Cursor="Hand" AutomationProperties.Name="{Binding Title}"
+                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
