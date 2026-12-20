@@ -62,6 +62,7 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private bool _modifiedBadge;
         [ObservableProperty] private bool _ownBadge;
         [ObservableProperty] private bool _canEdit;
+        [ObservableProperty] private bool _canReport;
         [ObservableProperty] private string _answeredText = "";
 
         public QuizViewModel(AppState state, MainViewModel main, DialogService dialogs, MediaActions media)
@@ -169,6 +170,8 @@ namespace PddTest.App.ViewModels
             OwnBadge = kind == PddTest.Core.Editing.EditKind.Own;
             // Not during a running exam: the form shows the correct answer.
             CanEdit = !(s.IsExam && !s.IsFinished);
+            // Not during a running exam either; never for the user's own questions.
+            CanReport = CanEdit && _main.Reporter.CanReport(q);
             CanGoPrevious = s.CanGoPrevious;
             CanGoNext = s.CanGoNext;
             IsLast = !s.CanGoNext;
@@ -468,6 +471,13 @@ namespace PddTest.App.ViewModels
         private Task Close() => _main.GoBack();
 
         /// <summary>"Өңдеу": opens the question in the editor; the change applies from the next session.</summary>
+        [RelayCommand]
+        private void ReportError()
+        {
+            var q = _session?.Current?.Question;
+            if (q != null && CanReport) _main.Reporter.Report(q, t => _main.ShowToast(t));
+        }
+
         [RelayCommand]
         private Task EditQuestion()
         {

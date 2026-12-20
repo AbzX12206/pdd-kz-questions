@@ -36,12 +36,16 @@ namespace PddTest.App.ViewModels
             _services = services;
             State = state;
             Dialogs = dialogs;
+            Reporter = new IssueReporter(state, dialogs);
             _toastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(6) };
             _toastTimer.Tick += (_, __) => HideToast();
         }
 
         public AppState State { get; }
         public DialogService Dialogs { get; }
+
+        /// <summary>«Қате туралы хабарлау» for questions and signs.</summary>
+        public IssueReporter Reporter { get; }
 
         public string AppTitle => Loc.Get("S.App.Title");
 

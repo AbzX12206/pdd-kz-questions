@@ -164,6 +164,12 @@ namespace PddTest.App.ViewModels
         }
 
         [RelayCommand]
+        private void ReportSign()
+        {
+            if (Selected != null) _main.Reporter.Report(Selected.Record, t => _main.ShowToast(t));
+        }
+
+        [RelayCommand]
         private Task Practice() => _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Practice));
 
         public override bool HandleKey(Key key, ModifierKeys modifiers)

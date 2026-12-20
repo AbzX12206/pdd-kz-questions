@@ -571,4 +571,20 @@
     <sys:String x:Key="S.Video.Volume" xml:space="preserve">Дыбыс деңгейі</sys:String>
     <sys:String x:Key="S.Viewer.Hint" xml:space="preserve">Тінтуір дөңгелегі — үлкейту, Esc — жабу</sys:String>
     <sys:String x:Key="S.Viewer.Name" xml:space="preserve">Суретті қарау</sys:String>
+
+    <!-- «Қате туралы хабарлау» (0.3.0) -->
+    <sys:String x:Key="S.Report.Button" xml:space="preserve">Қате туралы хабарлау</sys:String>
+    <sys:String x:Key="S.Report.Tip" xml:space="preserve">Сұрақтағы немесе белгідегі қате туралы GitHub-та хабарлама дайындау</sys:String>
+    <sys:String x:Key="S.Report.Title" xml:space="preserve">Қате туралы хабарлау</sys:String>
+    <sys:String x:Key="S.Report.QuestionText" xml:space="preserve">Бұл сұрақ туралы GitHub-та хабарлама ашылады. «Ашу» батырмасы браузерде жаңа хабарлама бетін ашады: төмендегі мәтін онда толтырылып тұрады, «Сіздің түсініктемеңіз» жолына не дұрыс емес екенін жазыңыз. Бағдарлама өзі ешқандай дерек жібермейді.</sys:String>
+    <sys:String x:Key="S.Report.SignText" xml:space="preserve">Бұл белгі туралы GitHub-та хабарлама ашылады. «Ашу» батырмасы браузерде жаңа хабарлама бетін ашады: төмендегі мәтін онда толтырылып тұрады, «Сіздің түсініктемеңіз» жолына не дұрыс емес екенін жазыңыз. Бағдарлама өзі ешқандай дерек жібермейді.</sys:String>
+    <sys:String x:Key="S.Report.Shortened" xml:space="preserve">Сілтеме тым ұзын болмауы үшін сұрақ мәтіні қысқартылды; сұрақ id-і сақталды.</sys:String>
+    <sys:String x:Key="S.Report.Preview" xml:space="preserve">Хабарлама мәтіні</sys:String>
+    <sys:String x:Key="S.Report.Open" xml:space="preserve">Ашу</sys:String>
+    <sys:String x:Key="S.Report.Copy" xml:space="preserve">Көшіру</sys:String>
+    <sys:String x:Key="S.Report.Cancel" xml:space="preserve">Бас тарту</sys:String>
+    <sys:String x:Key="S.Report.Copied" xml:space="preserve">Хабарлама мәтіні алмасу буферіне көшірілді</sys:String>
+    <sys:String x:Key="S.Report.NoBrowser" xml:space="preserve">Браузерді ашу мүмкін болмады. Хабарлама мәтіні алмасу буферіне көшірілді: оны GitHub-тағы жобаның Issues бөліміне қойыңыз.</sys:String>
+    <sys:String x:Key="S.Report.CopyFailed" xml:space="preserve">Мәтінді алмасу буферіне көшіру мүмкін болмады.</sys:String>
+
 </ResourceDictionary>

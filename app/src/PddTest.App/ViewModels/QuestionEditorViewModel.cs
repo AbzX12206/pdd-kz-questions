@@ -166,6 +166,8 @@ namespace PddTest.App.ViewModels
         public bool CanDelete => IsOwn && !IsNew;
         public bool CanRevert => IsModified;
         public bool CanCopy => !IsNew;
+        /// <summary>Only for questions of the base: own and new questions are not in the repository.</summary>
+        public bool CanReport => !IsNew && !IsOwn && _source != null && _main.Reporter.CanReport(_source);
         public bool CanAddOption => Options.Count < QuestionLoader.MaxOptions;
         public bool CanSave => !HasErrors && (IsDirty || IsNew);
         public string HideText => Loc.Get(IsHidden ? "S.Editor.Show" : "S.Editor.Hide");
@@ -463,7 +465,7 @@ namespace PddTest.App.ViewModels
             HasConflict = !string.IsNullOrEmpty(Id) && m.HasConflict(Id);
             Title = Loc.Get(IsNew ? "S.Editor.Form.New" : "S.Editor.Form.Edit");
             IdText = string.IsNullOrEmpty(Id) ? Loc.Get("S.Editor.Form.NewId") : Loc.Format("S.Editor.Form.Id", Id);
-            foreach (var p in new[] { nameof(IsOwn), nameof(IsModified), nameof(IsNew), nameof(CanHide), nameof(CanDelete), nameof(CanRevert),
+            foreach (var p in new[] { nameof(IsOwn), nameof(IsModified), nameof(IsNew), nameof(CanHide), nameof(CanDelete), nameof(CanReport), nameof(CanRevert),
                 nameof(CanCopy), nameof(CanSave), nameof(HideText) })
                 OnPropertyChanged(p);
         }
@@ -588,6 +590,12 @@ namespace PddTest.App.ViewModels
             var text = _state.PddText.Fragment(r);
             if (text.Length == 0) _dialogs.Info(Loc.Format("S.Editor.PointTitle", r), Loc.Get("S.Editor.PointNotFound"));
             else _dialogs.ShowWide(Loc.Format("S.Editor.PointTitle", r), "", new PointTextViewModel(text), Loc.Get("S.Common.Close"));
+        }
+
+        [RelayCommand]
+        private void ReportError()
+        {
+            if (CanReport) _main.Reporter.Report(_source, t => _main.ShowToast(t));
         }
 
         [RelayCommand]

@@ -2,6 +2,12 @@
   "lang": "kk",
   "pdd_edition": "2026-11-03",
   "source_url": "https://adilet.zan.kz/kaz/docs/V2300033003",
+  "issue_report": {
+    "repo_url": "https://github.com/AbzX12206/pdd-kz-questions",
+    "template": "wrong_answer.md",
+    "labels": "wrong-answer",
+    "max_url_length": 8000
+  },
   "min_total_ok": 1000,
   "options_count_share": {"3": 0.10, "4": 0.35, "5": 0.30, "6": 0.25},
   "options_count_tolerance": 0.05,
