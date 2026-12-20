@@ -203,6 +203,10 @@
     <sys:String x:Key="S.Errors.DueCount" xml:space="preserve">Бүгін қайталау керек сұрақтар.</sys:String>
     <sys:String x:Key="S.Errors.GoPractice" xml:space="preserve">Жаттығуға өту</sys:String>
     <sys:String x:Key="S.Errors.NoneDue" xml:space="preserve">Бүгін қайталайтын сұрақ жоқ. Жарайсыз!</sys:String>
+    <sys:String x:Key="S.Errors.Signs" xml:space="preserve">Белгілер</sys:String>
+    <sys:String x:Key="S.Errors.SignsDue" xml:space="preserve">Бүгін қайталау керек белгілер: {0}</sys:String>
+    <sys:String x:Key="S.Errors.SignsNone" xml:space="preserve">Бүгін қайталайтын белгі жоқ.</sys:String>
+    <sys:String x:Key="S.Errors.SignsStart" xml:space="preserve">Белгілерді қайталау</sys:String>
     <sys:String x:Key="S.Errors.Start" xml:space="preserve">Қайталауды бастау</sys:String>
     <sys:String x:Key="S.Errors.Subtitle" xml:space="preserve">Қате жауап берген сұрақтар аралықпен қайталанады: дұрыс жауап берген сайын келесі қайталау кейінірек болады.</sys:String>
     <sys:String x:Key="S.Errors.Today" xml:space="preserve">күн сайын</sys:String>
@@ -335,6 +339,7 @@
     <sys:String x:Key="S.Nav.Search" xml:space="preserve">Іздеу</sys:String>
     <sys:String x:Key="S.Nav.SearchTip" xml:space="preserve">Іздеу (Ctrl+F)</sys:String>
     <sys:String x:Key="S.Nav.Settings" xml:space="preserve">Баптаулар</sys:String>
+    <sys:String x:Key="S.Nav.Signs" xml:space="preserve">Белгілер</sys:String>
     <sys:String x:Key="S.Nav.Stats" xml:space="preserve">Статистика</sys:String>
     <sys:String x:Key="S.Nav.Toggle" xml:space="preserve">Мәзірді жию / жаю</sys:String>
     <sys:String x:Key="S.Option.Correct" xml:space="preserve">Дұрыс</sys:String>
@@ -351,6 +356,8 @@
     <sys:String x:Key="S.Practice.Medium" xml:space="preserve">Орташа</sys:String>
     <sys:String x:Key="S.Practice.SelectAll" xml:space="preserve">Барлығын таңдау</sys:String>
     <sys:String x:Key="S.Practice.SelectNone" xml:space="preserve">Тазалау</sys:String>
+    <sys:String x:Key="S.Practice.SignQuizNone" xml:space="preserve">Әзірге ресми суретпен салыстырылған белгі жоқ.</sys:String>
+    <sys:String x:Key="S.Practice.SignQuizText" xml:space="preserve">Суреті бойынша атауын немесе атауы бойынша суретін табу. Дайын белгілер: {0}</sys:String>
     <sys:String x:Key="S.Practice.Start" xml:space="preserve">Жаттығуды бастау</sys:String>
     <sys:String x:Key="S.Practice.Subtitle" xml:space="preserve">Тақырыптар мен қиындықты таңдаңыз. Әр жауаптан кейін түсіндірме көрсетіледі.</sys:String>
     <sys:String x:Key="S.Practice.Topics" xml:space="preserve">Тақырыптар</sys:String>
@@ -469,6 +476,50 @@
     <sys:String x:Key="S.Settings.ThemeLight" xml:space="preserve">Ашық</sys:String>
     <sys:String x:Key="S.Settings.ThemeSystem" xml:space="preserve">Жүйелік</sys:String>
     <sys:String x:Key="S.Settings.UpdateBase" xml:space="preserve">Сұрақтар базасын жаңарту…</sys:String>
+    <sys:String x:Key="S.SignQuiz.Again" xml:space="preserve">Тағы да</sys:String>
+    <sys:String x:Key="S.SignQuiz.AskName" xml:space="preserve">Бұл қандай белгі?</sys:String>
+    <sys:String x:Key="S.SignQuiz.AskPicture" xml:space="preserve">«{0}» белгісін табыңыз</sys:String>
+    <sys:String x:Key="S.SignQuiz.DueCount" xml:space="preserve">Бүгін қайталау керек белгілер: {0}</sys:String>
+    <sys:String x:Key="S.SignQuiz.Eligible" xml:space="preserve">Жаттығуға дайын белгілер: {0}</sys:String>
+    <sys:String x:Key="S.SignQuiz.Intro" xml:space="preserve">Белгінің суреті көрсетіледі — атауын таңдаңыз; немесе атауы көрсетіледі — суретін таңдаңыз. Қате нұсқалар сол топтың белгілерінен алынады.</sys:String>
+    <sys:String x:Key="S.SignQuiz.KeysHint" xml:space="preserve">1–6 — нұсқаны таңдау, Enter — келесі</sys:String>
+    <sys:String x:Key="S.SignQuiz.Next" xml:space="preserve">Келесі</sys:String>
+    <sys:String x:Key="S.SignQuiz.NoneDue" xml:space="preserve">Бүгін қайталайтын белгі жоқ.</sys:String>
+    <sys:String x:Key="S.SignQuiz.NoneVerified" xml:space="preserve">Әзірге ресми суретпен салыстырылған белгі жоқ, сондықтан жаттығу қолжетімсіз.</sys:String>
+    <sys:String x:Key="S.SignQuiz.OnlyVerified" xml:space="preserve">Тек ресми суретпен салыстырылған белгілер қолданылады.</sys:String>
+    <sys:String x:Key="S.SignQuiz.OptionCount" xml:space="preserve">Жауап нұсқаларының саны</sys:String>
+    <sys:String x:Key="S.SignQuiz.PictureOption" xml:space="preserve">{0}-сурет</sys:String>
+    <sys:String x:Key="S.SignQuiz.Progress" xml:space="preserve">{0} / {1}</sys:String>
+    <sys:String x:Key="S.SignQuiz.PromptPicture" xml:space="preserve">Белгінің суреті</sys:String>
+    <sys:String x:Key="S.SignQuiz.Result" xml:space="preserve">Дұрыс жауаптар: {0} / {1}</sys:String>
+    <sys:String x:Key="S.SignQuiz.ResultHint" xml:space="preserve">Қате жауап берілген белгілер «Қателермен жұмыс» бөлімінде қайталанады.</sys:String>
+    <sys:String x:Key="S.SignQuiz.ReviewErrors" xml:space="preserve">Қателерді қайталау</sys:String>
+    <sys:String x:Key="S.SignQuiz.Right" xml:space="preserve">Дұрыс: {0} «{1}».</sys:String>
+    <sys:String x:Key="S.SignQuiz.Start" xml:space="preserve">Бастау</sys:String>
+    <sys:String x:Key="S.SignQuiz.TextOption" xml:space="preserve">{0}. {1}</sys:String>
+    <sys:String x:Key="S.SignQuiz.Title" xml:space="preserve">Белгіні тап</sys:String>
+    <sys:String x:Key="S.SignQuiz.TitleErrors" xml:space="preserve">Белгіні тап: қателерді қайталау</sys:String>
+    <sys:String x:Key="S.SignQuiz.Wrong" xml:space="preserve">Қате. Дұрыс жауап: {0} «{1}».</sys:String>
+    <sys:String x:Key="S.Signs.Count" xml:space="preserve">Табылды: {0}</sys:String>
+    <sys:String x:Key="S.Signs.Empty" xml:space="preserve">Ештеңе табылмады. Іздеу мәтінін өзгертіп көріңіз.</sys:String>
+    <sys:String x:Key="S.Signs.FilterAll" xml:space="preserve">Барлығы</sys:String>
+    <sys:String x:Key="S.Signs.FilterMarkings" xml:space="preserve">Таңбалау</sys:String>
+    <sys:String x:Key="S.Signs.FilterSigns" xml:space="preserve">Белгілер</sys:String>
+    <sys:String x:Key="S.Signs.KindMarking" xml:space="preserve">Жол таңбасы</sys:String>
+    <sys:String x:Key="S.Signs.KindSign" xml:space="preserve">Жол белгісі</sys:String>
+    <sys:String x:Key="S.Signs.List" xml:space="preserve">Белгілер тізімі</sys:String>
+    <sys:String x:Key="S.Signs.MarkingPictureName" xml:space="preserve">Таңба {0}: {1}</sys:String>
+    <sys:String x:Key="S.Signs.NoPicture" xml:space="preserve">Сурет ресми суретпен әлі салыстырылмаған, сондықтан көрсетілмейді.</sys:String>
+    <sys:String x:Key="S.Signs.NoRelated" xml:space="preserve">Бұл белгі бойынша сұрақ жоқ.</sys:String>
+    <sys:String x:Key="S.Signs.PictureName" xml:space="preserve">Белгі {0}: {1}</sys:String>
+    <sys:String x:Key="S.Signs.Practice" xml:space="preserve">Белгіні тап</sys:String>
+    <sys:String x:Key="S.Signs.PracticeTip" xml:space="preserve">Ресми суретпен салыстырылған белгілер бойынша жаттығу</sys:String>
+    <sys:String x:Key="S.Signs.Related" xml:space="preserve">Осы белгі кездесетін сұрақтар: {0}</sys:String>
+    <sys:String x:Key="S.Signs.RelatedList" xml:space="preserve">Байланысты сұрақтар</sys:String>
+    <sys:String x:Key="S.Signs.RowName" xml:space="preserve">{0} {1}</sys:String>
+    <sys:String x:Key="S.Signs.Search" xml:space="preserve">Код немесе атау бойынша іздеу</sys:String>
+    <sys:String x:Key="S.Signs.Title" xml:space="preserve">Жол белгілері мен таңбалары</sys:String>
+    <sys:String x:Key="S.Signs.VerifiedCount" xml:space="preserve">Барлығы {2} жазба. Суреті салынғаны: {1}, оның ішінде ресми суретпен салыстырылғаны: {0}.</sys:String>
     <sys:String x:Key="S.Startup.Failed" xml:space="preserve">Бағдарламаны іске қосу кезінде қате болды. Мәліметтер журналда.</sys:String>
     <sys:String x:Key="S.Startup.NoDataFolder" xml:space="preserve">Деректер қалтасын құру мүмкін болмады. Бағдарламаға жазуға рұқсаты бар қалта керек.</sys:String>
     <sys:String x:Key="S.Startup.NoDatabase" xml:space="preserve">Прогресс дерекқорын ашу мүмкін болмады.</sys:String>
@@ -484,6 +535,9 @@
     <sys:String x:Key="S.Stats.Empty" xml:space="preserve">Әзірге статистика жоқ. Бірнеше сұраққа жауап беріңіз.</sys:String>
     <sys:String x:Key="S.Stats.Exams" xml:space="preserve">Емтихандар тарихы</sys:String>
     <sys:String x:Key="S.Stats.NoExams" xml:space="preserve">Әзірге емтихан тапсырылмаған.</sys:String>
+    <sys:String x:Key="S.Stats.Signs" xml:space="preserve">Белгіні тап</sys:String>
+    <sys:String x:Key="S.Stats.SignsNone" xml:space="preserve">Әзірге «Белгіні тап» жаттығуы орындалмаған.</sys:String>
+    <sys:String x:Key="S.Stats.SignsText" xml:space="preserve">Жауаптар: {0}, дұрысы: {1}. Қайталауда: {2}.</sys:String>
     <sys:String x:Key="S.Stats.Topics" xml:space="preserve">Тақырыптар бойынша</sys:String>
     <sys:String x:Key="S.Stats.Weak" xml:space="preserve">Әлсіз тақырыптар</sys:String>
     <sys:String x:Key="S.Topic.Fallback" xml:space="preserve">Тақырып {0}</sys:String>

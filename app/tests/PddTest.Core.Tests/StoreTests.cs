@@ -28,7 +28,7 @@ namespace PddTest.Core.Tests
             using var r = cmd.ExecuteReader();
             var tables = new System.Collections.Generic.List<string>();
             while (r.Read()) tables.Add(r.GetString(0));
-            foreach (var t in new[] { "attempts", "answers", "question_state", "favorites", "notes", "media", "question_media", "settings" })
+            foreach (var t in new[] { "attempts", "answers", "question_state", "favorites", "notes", "media", "question_media", "settings", "sign_answers", "sign_state" })
                 Assert.Contains(t, tables);
         }
 

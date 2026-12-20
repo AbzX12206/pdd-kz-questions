@@ -39,6 +39,8 @@ namespace PddTest.App.ViewModels
         public bool CanStart => MatchCount > 0;
         [ObservableProperty] private string _marathonText = "";
         [ObservableProperty] private bool _marathonStarted;
+        [ObservableProperty] private string _signQuizText = "";
+        [ObservableProperty] private bool _canSignQuiz;
 
         public PracticeSetupViewModel(AppState state, MainViewModel main)
         {
@@ -60,9 +62,15 @@ namespace PddTest.App.ViewModels
             int total = _state.Bank.OkQuestions.Count;
             MarathonStarted = m != null && m.Order.Count > 0;
             MarathonText = MarathonStarted ? Loc.Format("S.Home.MarathonContinue", Math.Min(m!.Position + 1, total), total) : Loc.Format("S.Home.MarathonNew", total);
+            int signs = _state.SignStudy.EligibleCount;
+            CanSignQuiz = signs > 0;
+            SignQuizText = signs > 0 ? Loc.Format("S.Practice.SignQuizText", signs) : Loc.Get("S.Practice.SignQuizNone");
             UpdateCount();
             return Task.CompletedTask;
         }
+
+        [RelayCommand]
+        private Task SignQuiz() => _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Practice));
 
         partial void OnDifficulty1Changed(bool value) => UpdateCount();
         partial void OnDifficulty2Changed(bool value) => UpdateCount();

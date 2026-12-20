@@ -43,7 +43,13 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private string _timerText = "";
         [ObservableProperty] private string _timerAutomationName = "";
         [ObservableProperty] private bool _timerWarning;
-        [ObservableProperty] private bool _hasMedia;
+        [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowMediaPanel))] private bool _hasMedia;
+        [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowMediaPanel))] private bool _showSignPictures;
+
+        /// <summary>Media of the user's own, or (when there is none) the verified pictures of the question's signs.</summary>
+        public bool ShowMediaPanel => HasMedia || ShowSignPictures;
+
+        public ObservableCollection<SignPictureViewModel> SignPictures { get; } = new ObservableCollection<SignPictureViewModel>();
         [ObservableProperty] private bool _showNoImageBanner;
         [ObservableProperty] private MediaViewModel? _selectedMedia;
         [ObservableProperty] private string _note = "";
@@ -144,6 +150,8 @@ namespace PddTest.App.ViewModels
                 Options.Clear();
                 Media.Clear();
                 HasMedia = false;
+                SignPictures.Clear();
+                ShowSignPictures = false;
                 ShowNoImageBanner = false;
                 ShowFeedback = false;
                 return;
@@ -256,6 +264,8 @@ namespace PddTest.App.ViewModels
         private void LoadMedia()
         {
             Media.Clear();
+            SignPictures.Clear();
+            ShowSignPictures = false;
             SelectedMedia = null;
             var q = _session?.Current?.Question;
             if (q == null) return;
@@ -270,7 +280,23 @@ namespace PddTest.App.ViewModels
             }
             HasMedia = Media.Count > 0;
             SelectedMedia = Media.FirstOrDefault();
-            ShowNoImageBanner = q.NeedsImage && !HasMedia;
+            {
+                // The user's own media has priority; otherwise show the verified sign pictures automatically.
+                try
+                {
+                    foreach (var r in _state.SignPicturesFor(q, HasMedia))
+                    {
+                        var img = _state.SignImages.Get(r);
+                        if (img != null) SignPictures.Add(new SignPictureViewModel(r, img));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _state.Log.Error("Could not load sign pictures for question", ex);
+                }
+                ShowSignPictures = SignPictures.Count > 0;
+            }
+            ShowNoImageBanner = q.NeedsImage && !HasMedia && !ShowSignPictures;
         }
 
         // ---------- answering and navigation ----------

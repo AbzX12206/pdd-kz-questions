@@ -4,6 +4,11 @@
 
 - `data/signs.json`: 307 жол белгісі (5.19.2, 5.19.3, 5.20.2 қосылды — `build_signs.py` код соңындағы нүктені танымайтын) және 35 жол таңбасы.
 - `docs/SIGNS_INVENTORY.md`, `scripts/signs_inventory.py`: сұрақтардағы белгі кодтарының тізімдемесі.
+- `data/signs.json` кеңейтілді (ескі өрістер сақталды, `schema_version: 2`): `group`, `group_name_kk`, `svg`, `source`,
+  `verified`, `related_rule_ref`. Таңба атауы мәтінде жоқ болса — «<код> таңбасы» (`name_from_code: true`).
+- `data/signs/svg/`: кодпен салынған 49 белгі және 13 таңба (`scripts/draw_signs.py`), бөгде суреттер жоқ.
+- `scripts/validate_signs.py` және CI қадамы; `data/signs/no_record.txt`, `data/signs/verification.json`.
+- `scripts/common.py`: «5.19.1. - 5.19.3.» сияқты нүктемен аяқталған кодтар дұрыс танылады.
 
 ## 0.1.0 — 2026-12-17
 

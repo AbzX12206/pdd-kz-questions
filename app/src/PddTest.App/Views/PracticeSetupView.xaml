@@ -32,6 +32,20 @@
                     </DockPanel>
                 </Border>
 
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" VerticalAlignment="Center" Content="{StaticResource S.SignQuiz.Start}" Command="{Binding SignQuizCommand}"
+                                IsEnabled="{Binding CanSignQuiz}" AutomationProperties.AutomationId="Practice.SignQuiz" />
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <c:Icon Data="{StaticResource Icon.Sign}" Width="22" Height="22" Margin="0,0,8,0" Foreground="{DynamicResource Brush.Accent}" />
+                                <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0" Text="{StaticResource S.SignQuiz.Title}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding SignQuizText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
                 <DockPanel Margin="{StaticResource Gap.Bottom.S}">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button Style="{StaticResource Btn.Ghost}" Content="{StaticResource S.Practice.SelectAll}" Command="{Binding SelectAllCommand}" CommandParameter="True" />

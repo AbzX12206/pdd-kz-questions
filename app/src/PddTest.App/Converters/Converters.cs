@@ -119,4 +119,24 @@ namespace PddTest.App.Converters
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
     }
+
+    /// <summary>True when all bound values are equal (a chip that shows the current choice).</summary>
+    public sealed class SameValueConverter : IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+            => values.Length >= 2 && Equals(values[0]?.ToString(), values[1]?.ToString());
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+            => throw new NotSupportedException();
+    }
+
+    /// <summary>True for a number above zero.</summary>
+    public sealed class PositiveToBoolConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            => value is int i && i > 0;
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            => Binding.DoNothing;
+    }
 }
