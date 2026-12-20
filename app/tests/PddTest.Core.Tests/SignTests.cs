@@ -18,6 +18,28 @@ namespace PddTest.Core.Tests
         private static readonly Lazy<SignCatalog> RealLazy = new Lazy<SignCatalog>(() => SignCatalog.LoadFile(SignsPath));
         private static SignCatalog Real => RealLazy.Value;
 
+        /// <summary>5.18.2 and 3.7: names restored from figure 2 of the Kazakh PDF (data/signs_overrides.json, approved 20.12.2026).</summary>
+        [Theory]
+        [InlineData("5.18.2", "\"Ұсынылатын жылдамдық\" белгісінің әрекеті ету алаңының соңы")]
+        [InlineData("3.7", "Тіркемесі бар көлік құралдарының жүруіне тыйым салынады")]
+        public void Corrected_sign_names_are_full_and_Kazakh(string code, string expected)
+        {
+            var r = Real.Find(SignKind.Sign, code);
+            Assert.NotNull(r);
+            Assert.False(string.IsNullOrWhiteSpace(r!.Name));
+            Assert.Equal(expected, r.Name);
+            // Not cut: quotes are paired, the name is not another sign's name, the description is not the rest of the name.
+            Assert.Equal(0, r.Name.Count(ch => ch == '"') % 2);
+            Assert.DoesNotContain(Real.All, o => o.Kind == SignKind.Sign && o.Code != code && o.Name == r.Name);
+            Assert.False((r.Description ?? "").StartsWith("белгісінің", StringComparison.Ordinal), r.Description);
+            Assert.Matches("[ӘәҒғҚқҢңӨөҰұҮүІіҺһ]", r.Name);
+            // The overrides file names the source of every corrected field.
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(TestData.RepoRoot, "data", "signs_overrides.json")));
+            var entry = doc.RootElement.GetProperty("overrides").EnumerateArray().Single(o => o.GetProperty("key").GetString() == "sign:" + code);
+            Assert.Contains("2-сурет", entry.GetProperty("source").GetString());
+            Assert.Equal(expected, entry.GetProperty("fields").GetProperty("name_kk").GetString());
+        }
+
         private static Question Q(string id, string topic, string ruleRef, params string[] signs)
             => new Question(id, topic, "norm", "Сұрақ?", new[] { "a", "b", "c" }, 0, "", ruleRef, 1, signs, true, new[] { "all" }, "ok", false, "2026-11-03");
 

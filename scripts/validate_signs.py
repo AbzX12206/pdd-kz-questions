@@ -183,6 +183,23 @@ def main():
     verified = sorted(k for k in used if by_key[k].get("verified"))
     for e in errors:
         print("ERROR:", e)
+    # Owner-approved corrections (data/signs_overrides.json) are in signs.json, each with its source.
+    ov_path = DATA / "signs_overrides.json"
+    if ov_path.exists():
+        recs = {f"{s['kind']}:{s['code']}": s for s in signs}
+        for o in json.loads(ov_path.read_text(encoding="utf-8"))["overrides"]:
+            r = recs.get(o["key"])
+            if r is None:
+                errors.append(f"signs_overrides.json: {o['key']} not in signs.json")
+                continue
+            if not o.get("source") or r.get("override_source") != o["source"]:
+                errors.append(f"signs_overrides.json: {o['key']} without the source in signs.json")
+            for field, value in o["fields"].items():
+                if r.get(field) != value:
+                    errors.append(f"signs_overrides.json: {o['key']}.{field} is not applied (run build_signs.py)")
+        for r in signs:
+            if r.get("override_fields") and f"{r['kind']}:{r['code']}" not in {o["key"] for o in json.loads(ov_path.read_text(encoding="utf-8"))["overrides"]}:
+                errors.append(f"{r['kind']}:{r['code']}: override_fields without an entry in signs_overrides.json")
     print(f"records: {len(signs)}, svg files: {len(files)}, verified: {sum(bool(s.get('verified')) for s in signs)}")
     print(f"codes used by questions: {len(used)}, with picture: {len(with_pic)}, verified: {len(verified)}")
     print(f"Errors: {len(errors)}")
