@@ -68,11 +68,12 @@
                 <TextBlock Text="{Binding HitText}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="0,0,20,8" MinWidth="80"
                            AutomationProperties.LiveSetting="Polite" AutomationProperties.AutomationId="Pdd.HitText" />
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                    <Grid Width="150">
+                    <Grid Width="190">
                         <TextBox x:Name="GoToBox" Text="{Binding GoToText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{StaticResource S.Pdd.GoTo}"
                                  AutomationProperties.AutomationId="Pdd.GoTo" Padding="8,6" VerticalContentAlignment="Center" KeyDown="GoToBox_KeyDown"
                                  ToolTip="{StaticResource S.Pdd.GoToTip}" />
                         <TextBlock Text="{StaticResource S.Pdd.GoTo}" Margin="10,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource Brush.TextMuted}"
+                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                    Visibility="{Binding GoToText, Converter={StaticResource HasValueToVisInv}}" />
                     </Grid>
                     <Button Style="{StaticResource Btn.Ghost}" Content="{StaticResource S.Pdd.GoToButton}" Command="{Binding GoToCommand}" Margin="4,0,0,0"
@@ -95,11 +96,11 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <!-- Contents and bookmarks -->
-            <DockPanel Width="270" Margin="0,0,16,0" Visibility="{Binding ShowToc, Converter={StaticResource BoolToVis}}">
+            <DockPanel Margin="0,0,16,0" MaxWidth="320" Visibility="{Binding ShowToc, Converter={StaticResource BoolToVis}}"
+                       Width="{Binding ActualWidth, ElementName=Root, Converter={StaticResource Multiply}, ConverterParameter=0.26}">
                 <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
                     <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.Pdd.Bookmarks}" Margin="0,0,0,4" />
                     <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Pdd.NoBookmarks}" TextWrapping="Wrap"
@@ -116,7 +117,7 @@
                                         <Button Style="{StaticResource Btn.Ghost}" HorizontalContentAlignment="Left" Padding="6,4"
                                                 Command="{Binding DataContext.OpenBookmarkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
                                                 AutomationProperties.Name="{Binding AutomationName}" ToolTip="{Binding Snippet}">
-                                            <TextBlock TextTrimming="CharacterEllipsis">
+                                            <TextBlock TextTrimming="CharacterEllipsis" TextWrapping="NoWrap">
                                                 <Run Text="{Binding Title, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" " /><Run Text="{Binding Snippet, Mode=OneWay}" Foreground="{DynamicResource Brush.TextMuted}" />
                                             </TextBlock>
                                         </Button>
@@ -170,7 +171,57 @@
             </DockPanel>
 
             <!-- The text: virtualised, one item per paragraph, line ≤ 80 characters, line spacing 1.5 -->
-            <ItemsControl x:Name="TextList" Grid.Column="1" ItemsSource="{Binding Blocks}" Focusable="False"
+            <DockPanel Grid.Column="1">
+            <!-- The point at the top: bookmark, related questions, signs named in it -->
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" AutomationProperties.AutomationId="Pdd.Context">
+                <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding ContextTitle}" Margin="0,0,16,4" VerticalAlignment="Center" MaxWidth="520"
+                           TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="Pdd.ContextTitle" AutomationProperties.LiveSetting="Polite" />
+                <Button Style="{StaticResource Btn.Ghost}" Command="{Binding ToggleBookmarkCommand}" Margin="0,0,12,4" Padding="8,4"
+                        AutomationProperties.AutomationId="Pdd.Bookmark" ToolTip="{StaticResource S.Pdd.BookmarkTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Star}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{StaticResource S.Pdd.Bookmark}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentBookmarked}" Value="True">
+                                            <Setter Property="Text" Value="{StaticResource S.Pdd.RemoveBookmark}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Btn.Ghost}" Command="{Binding OpenRelatedCommand}" Margin="0,0,12,4" Padding="8,4" AutomationProperties.AutomationId="Pdd.Related"
+                        IsEnabled="{Binding RelatedCount, Converter={StaticResource PositiveToBool}}" ToolTip="{StaticResource S.Pdd.OpenRelated}"
+                        AutomationProperties.HelpText="{StaticResource S.Pdd.OpenRelated}" Visibility="{Binding ShowLinks, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Search}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{Binding RelatedText}" />
+                    </StackPanel>
+                </Button>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4" Visibility="{Binding ShowLinks, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Pdd.Signs}" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Visibility="{Binding HasContextSigns, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding ContextSigns}" Focusable="False" AutomationProperties.Name="{StaticResource S.Pdd.Signs}" AutomationProperties.AutomationId="Pdd.Signs">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource Btn.Ghost}" Padding="8,2" Margin="0,0,4,0" Content="{Binding Code}" ToolTip="{Binding Name}"
+                                        Command="{Binding DataContext.OpenSignCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding Name}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </WrapPanel>
+            <ItemsControl x:Name="TextList" ItemsSource="{Binding Blocks}" Focusable="False"
                           VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Item"
                           ScrollViewer.CanContentScroll="True" AutomationProperties.Name="{StaticResource S.Pdd.Text}" AutomationProperties.AutomationId="Pdd.Text">
                 <ItemsControl.Template>
@@ -225,50 +276,7 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-
-            <!-- The point at the top: bookmark, related questions, signs named in it -->
-            <StackPanel Grid.Column="2" Width="250" Margin="16,0,0,0" Visibility="{Binding ShowLinks, Converter={StaticResource BoolToVis}}">
-                <TextBlock Style="{StaticResource Text.Subtitle}" Text="{Binding ContextTitle}" TextWrapping="Wrap" AutomationProperties.AutomationId="Pdd.ContextTitle"
-                           AutomationProperties.LiveSetting="Polite" />
-                <Button Style="{StaticResource Btn.Ghost}" Command="{Binding ToggleBookmarkCommand}" HorizontalAlignment="Left" Margin="0,4,0,8"
-                        AutomationProperties.AutomationId="Pdd.Bookmark" ToolTip="{StaticResource S.Pdd.BookmarkTip}">
-                    <StackPanel Orientation="Horizontal">
-                        <c:Icon Data="{StaticResource Icon.Star}" Width="16" Height="16" Margin="0,0,6,0" />
-                        <TextBlock>
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Text" Value="{StaticResource S.Pdd.Bookmark}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding CurrentBookmarked}" Value="True">
-                                            <Setter Property="Text" Value="{StaticResource S.Pdd.RemoveBookmark}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </StackPanel>
-                </Button>
-                <StackPanel Visibility="{Binding ShowLinks, Converter={StaticResource BoolToVis}}">
-                    <TextBlock Text="{Binding RelatedText}" Style="{StaticResource Text.Muted}" TextWrapping="Wrap" />
-                    <Button Style="{StaticResource Btn.Primary}" Content="{StaticResource S.Pdd.OpenRelated}" Command="{Binding OpenRelatedCommand}" HorizontalAlignment="Left"
-                            Margin="0,6,0,12" IsEnabled="{Binding RelatedCount, Converter={StaticResource PositiveToBool}}" AutomationProperties.AutomationId="Pdd.Related" />
-                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.Pdd.Signs}" Visibility="{Binding HasContextSigns, Converter={StaticResource BoolToVis}}" />
-                    <ItemsControl ItemsSource="{Binding ContextSigns}" Focusable="False" AutomationProperties.Name="{StaticResource S.Pdd.Signs}" AutomationProperties.AutomationId="Pdd.Signs">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button Style="{StaticResource Btn.Ghost}" Padding="8,2" Margin="0,4,6,0" Content="{Binding Code}" ToolTip="{Binding Name}"
-                                        Command="{Binding DataContext.OpenSignCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
-                                        AutomationProperties.Name="{Binding Name}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-            </StackPanel>
+            </DockPanel>
         </Grid>
     </DockPanel>
 </UserControl>

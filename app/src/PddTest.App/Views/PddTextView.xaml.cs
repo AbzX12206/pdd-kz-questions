@@ -21,23 +21,27 @@ namespace PddTest.App.Views
             Unloaded += (s, e) => Attach(null);
         }
 
+        // The same view can be reused for a new page (WPF keeps it when the template does not change), and the
+        // page may ask to scroll before the view is attached to it: on attach the view scrolls to the page's position.
         private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (IsLoaded) Attach(DataContext as PddTextViewModel);
         }
 
-        private void OnLoaded(object sender, RoutedEventArgs e)
-        {
-            Attach(DataContext as PddTextViewModel);
-            if (_vm != null) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => ScrollTo(_vm?.TopBlock ?? 0)));
-        }
+        private void OnLoaded(object sender, RoutedEventArgs e) => Attach(DataContext as PddTextViewModel);
 
         private void Attach(PddTextViewModel? vm)
         {
             if (ReferenceEquals(vm, _vm)) return;
             if (_vm != null) _vm.ScrollRequested -= OnScrollRequested;
             _vm = vm;
-            if (_vm != null) _vm.ScrollRequested += OnScrollRequested;
+            if (_vm == null) return;
+            _vm.ScrollRequested += OnScrollRequested;
+            var page = _vm;
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+            {
+                if (ReferenceEquals(page, _vm)) ScrollTo(page.TopBlock);
+            }));
         }
 
         private void OnScrollRequested(int block) => Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => ScrollTo(block)));

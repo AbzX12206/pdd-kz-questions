@@ -173,6 +173,7 @@ namespace PddTest.App.ViewModels
             }
             LoadSaved();
 
+            bool noTarget = false;
             if (_pendingRef != null)
             {
                 var r = _doc.Resolve(_pendingRef);
@@ -189,11 +190,12 @@ namespace PddTest.App.ViewModels
                     Message = string.IsNullOrWhiteSpace(_pendingRef) ? Loc.Get("S.Pdd.NoRef") : Loc.Format("S.Pdd.RefNotFound", _pendingRef);
                     ShowToc = true;
                     _pendingBlock = 0;
+                    noTarget = true;
                 }
                 _pendingRef = null;
             }
             int target = _pendingBlock ?? Math.Max(0, Math.Min(_saved.LastBlock, Blocks.Count - 1));
-            MarkTarget(_pendingBlock);
+            MarkTarget(noTarget ? null : _pendingBlock);
             _pendingBlock = null;
             if (_pendingSearch != null)
             {
@@ -244,7 +246,9 @@ namespace PddTest.App.ViewModels
             {
                 var key = _doc.PointOf(b);
                 var title = key != null ? PddDocument.Label(key) : _doc.ChapterOf(b)?.Title ?? "";
-                Bookmarks.Add(new PddBookmarkItem(b, title, _doc.Snippet(b)));
+                // The snippet starts with the point's own number («10. …»): the title already says it.
+                var snippet = System.Text.RegularExpressions.Regex.Replace(_doc.Snippet(b), @"^\d+(?:[.\-]\d+)*[.)]\s*", "");
+                Bookmarks.Add(new PddBookmarkItem(b, title, snippet));
             }
             foreach (var v in Blocks) v.IsBookmarked = _saved.Bookmarks.Contains(v.Index);
             OnPropertyChanged(nameof(HasBookmarks));

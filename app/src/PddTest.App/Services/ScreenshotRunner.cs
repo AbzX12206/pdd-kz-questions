@@ -329,6 +329,7 @@ namespace PddTest.App.Services
             });
             await Shot(t, "28-pdd-search", async () =>
             {
+                _main.HideToastCommand.Execute(null);
                 var vm = await _main.Navigate<PddTextViewModel>(v => v.OpenSearch("басып озу"));
                 if (!vm.HasHits) _problems.Add("PDD text: no matches for «басып озу»");
                 vm.NextHitCommand.Execute(null);
