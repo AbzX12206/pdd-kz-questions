@@ -48,6 +48,8 @@
     <!-- Road signs and markings: names from the official text, pictures drawn by scripts/draw_signs.py. -->
     <None Include="..\..\..\data\signs.json" Link="Data\signs.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\data\signs\svg\*.svg" Link="Data\signs\svg\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Official images from Appendix 1 (scripts/extract_official_signs.py), JPEG streams exactly as in the official file. -->
+    <None Include="..\..\..\data\signs\official\*.jpg" Link="Data\signs\official\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- Official Kazakh text of the Rules (cached in the repository): "Тармақты ашу" in the question editor. -->
     <None Include="..\..\..\data\sources\pdd_text_kk.md" Link="Data\pdd_text_kk.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\LICENSE-DATA" Link="Licenses\LICENSE-DATA.txt" CopyToOutputDirectory="PreserveNewest" />

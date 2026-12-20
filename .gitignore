@@ -1,3 +1,6 @@
 questions.csv
 __pycache__/
 *.pyc
+
+# Official PDD file (DOCX/PDF) downloaded from adilet.zan.kz: used locally by scripts/extract_official_signs.py, never committed
+data/sources/official/

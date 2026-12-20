@@ -245,7 +245,7 @@ namespace PddTest.App.Services
             var demo = new SignCatalog(_state.Signs.All.Select(r => new SignRecord
             {
                 Code = r.Code, Kind = r.Kind, GroupKey = r.GroupKey, GroupName = r.GroupName, Name = r.Name,
-                NameFromCode = r.NameFromCode, Description = r.Description, RuleRef = r.RuleRef, Svg = r.Svg,
+                NameFromCode = r.NameFromCode, Description = r.Description, RuleRef = r.RuleRef, Svg = r.Svg, Image = r.Image, ImageFormat = r.ImageFormat,
                 Source = r.Source, Verified = r.HasPicture,
             }));
             _state.UseSignsForScreenshots(demo);

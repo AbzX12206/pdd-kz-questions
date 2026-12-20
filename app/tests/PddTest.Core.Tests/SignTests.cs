@@ -25,7 +25,7 @@ namespace PddTest.Core.Tests
             => new SignRecord
             {
                 Code = code, Kind = kind, GroupKey = group, GroupName = group, Name = name,
-                Svg = "signs/svg/" + code + ".svg", Source = "test", Verified = verified,
+                Svg = "signs/svg/" + code + ".svg", Image = "signs/svg/" + code + ".svg", ImageFormat = "svg", Source = "test", Verified = verified,
             };
 
         // ---------- signs.json ----------
@@ -42,7 +42,8 @@ namespace PddTest.Core.Tests
             Assert.Equal(9, cat.Groups.Count);
             Assert.All(cat.All.Where(r => r.Verified), r => Assert.True(r.HasPicture));
             // Every picture named in signs.json exists.
-            Assert.All(cat.All.Where(r => r.HasPicture), r => Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", r.Svg!)), r.Svg));
+            Assert.All(cat.All.Where(r => r.HasPicture), r => Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", r.Image!)), r.Image));
+            Assert.All(cat.All.Where(r => r.Svg != null), r => Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", r.Svg!)), r.Svg));
         }
 
         [Fact]
@@ -208,6 +209,42 @@ namespace PddTest.Core.Tests
             var q = TestData.RealBank.OkQuestions.First(x => x.SignCodes.Contains("3.24"));
             Assert.Contains(cat.PicturesToShow(q, hasUserMedia: false), r => r.Code == "3.24");
             Assert.Empty(cat.PicturesToShow(q, hasUserMedia: true));
+        }
+
+        [Fact]
+        public void Real_catalog_uses_official_raster_pictures_and_keeps_the_drawn_svg_as_fallback()
+        {
+            var s = Real.Find(SignKind.Sign, "3.24")!;
+            Assert.Equal("signs/official/3.24.jpg", s.Image);
+            Assert.Equal("jpeg", s.ImageFormat);
+            Assert.True(s.IsRaster);
+            Assert.True(s.IsUsable);
+            Assert.Equal("signs/svg/3.24.svg", s.Svg);
+            Assert.Contains("приложение 1 к ПДД РК", s.Source ?? "");
+            var m = Real.Find(SignKind.Marking, "1.1")!;
+            Assert.Equal("svg", m.ImageFormat);
+            Assert.False(m.IsRaster);
+            // doubtful matches stay without an official picture and are not verified
+            Assert.False(Real.Find(SignKind.Sign, "5.20.1")!.Verified);
+            Assert.All(Real.All.Where(r => r.IsRaster), r => Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", r.Image!))));
+        }
+
+        [Fact]
+        public void Schema_3_image_fields_are_read_and_svg_is_the_fallback()
+        {
+            var json = "{\"signs\":[" +
+                       "{\"code\":\"3.24\",\"kind\":\"sign\",\"group\":\"g\",\"name_kk\":\"a\",\"svg\":\"signs/svg/a.svg\",\"image\":\"signs/official/3.24.jpg\",\"image_format\":\"jpeg\",\"verified\":true}," +
+                       "{\"code\":\"3.25\",\"kind\":\"sign\",\"group\":\"g\",\"name_kk\":\"b\",\"svg\":\"signs/svg/b.svg\",\"verified\":true}," +
+                       "{\"code\":\"3.26\",\"kind\":\"sign\",\"group\":\"g\",\"name_kk\":\"c\",\"image\":\"signs/official/x.png\",\"verified\":false}]}";
+            var cat = SignCatalog.Parse(json);
+            var a = cat.Find(SignKind.Sign, "3.24")!;
+            Assert.Equal(("signs/official/3.24.jpg", "jpeg", true), (a.Image, a.ImageFormat, a.IsRaster));
+            var b = cat.Find(SignKind.Sign, "3.25")!;
+            Assert.Equal(("signs/svg/b.svg", "svg", false), (b.Image, b.ImageFormat, b.IsRaster));
+            Assert.True(b.IsUsable);
+            var c = cat.Find(SignKind.Sign, "3.26")!;
+            Assert.Equal("png", c.ImageFormat);
+            Assert.False(c.IsUsable);
         }
 
         // ---------- answers, Leitner, migration ----------
