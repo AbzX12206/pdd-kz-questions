@@ -143,12 +143,15 @@ def main():
     w("")
     w("## Коды из вопросов")
     w("")
-    w("| Код | Вид | Название (дословно) | Вопросов | Сложность |")
-    w("|---|---|---|---|---|")
+    w("Сурет: «бар» — есть рисунок в `data/signs/svg`, «✓» — сверен (`verified: true`), «—» — рисунка нет.")
+    w("")
+    w("| Код | Вид | Название (дословно) | Вопросов | Сложность | Сурет |")
+    w("|---|---|---|---|---|---|")
     for (kind, code), n in sorted(used.items(), key=lambda x: (x[0][0] != "sign", _key(x[0][1]))):
         s = by_key[(kind, code)]
         name = s["name_kk"] or "—"
-        w(f"| {code} | {'белгі' if kind == 'sign' else 'таңба'} | {name} | {n} | {tier(kind, code)} |")
+        pic = "✓" if s.get("verified") else "бар" if s.get("svg") else "—"
+        w(f"| {code} | {'белгі' if kind == 'sign' else 'таңба'} | {name} | {n} | {tier(kind, code)} | {pic} |")
     w("")
     ta = sum(1 for s in signs if tier(s["kind"], s["code"]) == "A")
     tb = sum(1 for s in signs if tier(s["kind"], s["code"]) == "B")
