@@ -124,6 +124,7 @@ namespace PddTest.App.Services
                     _main.CloseOverlaysCommand.Execute(null);
                     await ShotEditor(t);
                     await ShotSigns(t);
+                    await ShotPddText(t);
                 }
 
                 // Large text (150 %), light theme.
@@ -132,6 +133,7 @@ namespace PddTest.App.Services
                 await ShotPractice("scale150");
                 await Shot("scale150", "14-settings", () => _main.NavigateSection(Section.Settings));
                 await ShotSigns("scale150");
+                await ShotPddText("scale150");
 
                 // Minimum window size, collapsed navigation.
                 SetTheme(ThemeMode.Light, 100);
@@ -309,6 +311,50 @@ namespace PddTest.App.Services
                 return;
             }
             await Shot(t, "26-question-sign", () => _main.StartQuiz(_state.Study.CreateFromQuestions(QuizMode.Search, new[] { q }, 0)));
+        }
+
+        /// <summary>«ПДД мәтіні»: contents with a bookmark, search, a point opened from a question, a reference that is not in the text.</summary>
+        private async Task ShotPddText(string t)
+        {
+            await Shot(t, "27-pdd-toc", async () =>
+            {
+                var vm = await _main.Navigate<PddTextViewModel>();
+                if (vm.Blocks.Count < 1000) _problems.Add("PDD text: only " + vm.Blocks.Count + " blocks");
+                vm.ShowToc = true;
+                vm.GoToText = "10";
+                vm.GoToCommand.Execute(null);
+                await Settle();
+                if (!vm.CurrentBookmarked) vm.ToggleBookmarkCommand.Execute(null);
+                vm.GoToText = "";
+            });
+            await Shot(t, "28-pdd-search", async () =>
+            {
+                var vm = await _main.Navigate<PddTextViewModel>(v => v.OpenSearch("басып озу"));
+                if (!vm.HasHits) _problems.Add("PDD text: no matches for «басып озу»");
+                vm.NextHitCommand.Execute(null);
+            });
+            var q = _state.Bank.OkQuestions.FirstOrDefault(x => x.Id == "obshchie-001" && !string.IsNullOrWhiteSpace(x.RuleRef))
+                ?? _state.Bank.OkQuestions.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.RuleRef) && x.RuleRef.Contains(")"));
+            if (q == null)
+            {
+                _problems.Add("PDD text: no question with a rule_ref");
+                return;
+            }
+            await Shot(t, "29-pdd-from-question", async () =>
+            {
+                var quiz = await _main.StartQuiz(_state.Study.CreateFromQuestions(QuizMode.Search, new[] { q }, 0));
+                await quiz.OpenRuleCommand.ExecuteAsync(null);
+                if (_main.CurrentPage is PddTextViewModel vm)
+                {
+                    if (vm.HasMessage) _problems.Add("PDD text: rule_ref «" + q.RuleRef + "» of " + q.Id + ": " + vm.Message);
+                }
+                else _problems.Add("PDD text: the rule_ref link of " + q.Id + " did not open the text");
+            });
+            await Shot(t, "30-pdd-not-found", async () =>
+            {
+                var vm = await _main.Navigate<PddTextViewModel>(v => v.OpenRef("999-тармақ"));
+                if (!vm.HasMessage || !vm.ShowToc) _problems.Add("PDD text: a missing point gave no message or no contents");
+            });
         }
 
         // ---------- capture ----------

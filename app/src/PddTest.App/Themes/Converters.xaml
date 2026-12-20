@@ -8,6 +8,7 @@
     <conv:EqualsConverter x:Key="Equals" />
     <conv:EqualsToVisibilityConverter x:Key="EqualsToVis" />
     <conv:LineHeightConverter x:Key="LineHeightConverter" />
+    <conv:MultiplyConverter x:Key="Multiply" />
     <conv:WidthAtLeastConverter x:Key="WidthAtLeast" />
     <conv:ImageConverter x:Key="Image" />
     <conv:PercentToWidthConverter x:Key="PercentToWidth" />

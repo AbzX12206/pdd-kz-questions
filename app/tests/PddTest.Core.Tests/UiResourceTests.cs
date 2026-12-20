@@ -99,6 +99,33 @@ namespace PddTest.Core.Tests
             Check("S.Editor.Issue.", typeof(Editing.IssueCode));
         }
 
+        /// <summary>The «ПДД мәтіні» and «Қате туралы хабарлау» screens have their own Kazakh strings (0.3.0).</summary>
+        [Fact]
+        public void Reader_and_report_strings_are_present_and_Kazakh()
+        {
+            var s = Strings();
+            var required = new[]
+            {
+                "S.Nav.PddText", "S.Pdd.Title", "S.Pdd.Toc", "S.Pdd.Search", "S.Pdd.NextHit", "S.Pdd.PrevHit", "S.Pdd.HitCount", "S.Pdd.NoHits",
+                "S.Pdd.GoTo", "S.Pdd.GoToNotFound", "S.Pdd.RefNotFound", "S.Pdd.ParentOnly", "S.Pdd.NoRef", "S.Pdd.Bookmarks", "S.Pdd.Bookmark",
+                "S.Pdd.RemoveBookmark", "S.Pdd.Related", "S.Pdd.OpenRelated", "S.Pdd.Signs", "S.Pdd.Back", "S.Pdd.OpenRuleTip",
+                "S.Report.Button", "S.Report.Title", "S.Report.Open", "S.Report.Copy", "S.Report.Cancel", "S.Report.Copied", "S.Report.NoBrowser",
+            };
+            foreach (var k in required) Assert.True(s.ContainsKey(k), k + " is missing");
+            Assert.Equal("ПДД мәтіні", s["S.Nav.PddText"]);
+            Assert.Equal("Қате туралы хабарлау", s["S.Report.Button"]);
+            Assert.Equal("Ашу", s["S.Report.Open"]);
+            Assert.Equal("Көшіру", s["S.Report.Copy"]);
+            Assert.Equal("Бас тарту", s["S.Report.Cancel"]);
+            // Text strings are Cyrillic and none of them is left in Russian (no letters ы/э/ъ that Kazakh UI text here never needs).
+            foreach (var k in required.Where(k => k != "S.Pdd.HitCount"))
+            {
+                Assert.Matches("[А-Яа-яӘәҒғҚқҢңӨөҰұҮүІіҺһ]", s[k]);
+                Assert.DoesNotMatch("[ЭэЪъ]", s[k]);
+            }
+            Assert.Contains("GitHub", s["S.Report.QuestionText"]);
+        }
+
         [Fact]
         public void Strings_are_valid_format_strings_and_not_empty()
         {

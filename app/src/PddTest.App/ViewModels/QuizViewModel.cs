@@ -470,13 +470,23 @@ namespace PddTest.App.ViewModels
         [RelayCommand]
         private Task Close() => _main.GoBack();
 
-        /// <summary>"Өңдеу": opens the question in the editor; the change applies from the next session.</summary>
         [RelayCommand]
         private void ReportError()
         {
             var q = _session?.Current?.Question;
             if (q != null && CanReport) _main.Reporter.Report(q, t => _main.ShowToast(t));
         }
+
+        /// <summary>The question's rule_ref in «ПДД мәтіні»; «Артқа» returns to this question.</summary>
+        [RelayCommand]
+        private Task OpenRule()
+        {
+            var q = _session?.Current?.Question;
+            if (q == null || string.IsNullOrWhiteSpace(q.RuleRef)) return Task.CompletedTask;
+            return _main.OpenRules(q.RuleRef, this);
+        }
+
+        /// <summary>"Өңдеу": opens the question in the editor; the change applies from the next session.</summary>
 
         [RelayCommand]
         private Task EditQuestion()

@@ -320,8 +320,15 @@
                                 <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap" FontSize="{DynamicResource Font.Body}"
                                            LineHeight="{Binding FontSize, RelativeSource={RelativeSource Self}, Converter={StaticResource LineHeightConverter}}"
                                            Visibility="{Binding Explanation, Converter={StaticResource HasValueToVis}}" />
-                                <TextBlock Text="{Binding RuleRefText}" Style="{StaticResource Text.Muted}" Margin="0,8,0,0" FontWeight="SemiBold"
-                                           Visibility="{Binding RuleRefText, Converter={StaticResource HasValueToVis}}" />
+                                <Button Style="{StaticResource Btn.Ghost}" Command="{Binding OpenRuleCommand}" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="8,4"
+                                        Visibility="{Binding RuleRefText, Converter={StaticResource HasValueToVis}}" ToolTip="{StaticResource S.Pdd.OpenRuleTip}"
+                                        AutomationProperties.Name="{Binding RuleRefText}" AutomationProperties.HelpText="{StaticResource S.Pdd.OpenRuleTip}"
+                                        AutomationProperties.AutomationId="Quiz.OpenRule">
+                                    <StackPanel Orientation="Horizontal">
+                                        <c:Icon Data="{StaticResource Icon.Book}" Width="16" Height="16" Margin="0,0,6,0" />
+                                        <TextBlock Text="{Binding RuleRefText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Button>
                             </StackPanel>
                         </Border>
 

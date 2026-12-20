@@ -578,8 +578,9 @@ namespace PddTest.App.ViewModels
             }
         }
 
+        /// <summary>«Тармақты ашу»: the same «ПДД мәтіні» screen, in a dialog so that unsaved edits stay as they are.</summary>
         [RelayCommand]
-        private void OpenPoint()
+        private async Task OpenPoint()
         {
             var r = (RuleRef ?? "").Trim();
             if (r.Length == 0)
@@ -587,9 +588,11 @@ namespace PddTest.App.ViewModels
                 _dialogs.Info(Loc.Get("S.Editor.OpenPoint"), Loc.Get("S.Editor.PointEmpty"));
                 return;
             }
-            var text = _state.PddText.Fragment(r);
-            if (text.Length == 0) _dialogs.Info(Loc.Format("S.Editor.PointTitle", r), Loc.Get("S.Editor.PointNotFound"));
-            else _dialogs.ShowWide(Loc.Format("S.Editor.PointTitle", r), "", new PointTextViewModel(text), Loc.Get("S.Common.Close"));
+            var reader = new PddTextViewModel(_state, _main) { Embedded = true, ShowToc = false };
+            reader.OpenRef(r);
+            await reader.OnNavigatedTo();
+            _dialogs.ShowWide(Loc.Format("S.Editor.PointTitle", r), "", reader, Loc.Get("S.Common.Close"));
+            reader.OnNavigatedFrom();
         }
 
         [RelayCommand]
@@ -628,12 +631,6 @@ namespace PddTest.App.ViewModels
             _committed = d.Clone();
             Check();
         }
-    }
-
-    public sealed class PointTextViewModel
-    {
-        public PointTextViewModel(string text) { Text = text; }
-        public string Text { get; }
     }
 
     public sealed class HistoryRow

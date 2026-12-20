@@ -95,9 +95,14 @@
                             <Border Style="{StaticResource Badge.Plain}" Margin="0,0,8,4">
                                 <TextBlock Text="{Binding KindText}" FontSize="{DynamicResource Font.Small}" FontWeight="SemiBold" />
                             </Border>
-                            <Border Style="{StaticResource Badge.Plain}" Margin="0,0,8,4">
-                                <TextBlock Text="{Binding Record.RuleRef}" FontSize="{DynamicResource Font.Small}" FontWeight="SemiBold" />
-                            </Border>
+                            <Button Style="{StaticResource Btn.Ghost}" Padding="8,2" Margin="0,0,8,4" Command="{Binding DataContext.OpenRuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    Visibility="{Binding Record.RuleRef, Converter={StaticResource HasValueToVis}}" ToolTip="{StaticResource S.Pdd.OpenRuleTip}"
+                                    AutomationProperties.Name="{Binding Record.RuleRef}" AutomationProperties.HelpText="{StaticResource S.Pdd.OpenRuleTip}" AutomationProperties.AutomationId="Signs.OpenRule">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:Icon Data="{StaticResource Icon.Book}" Width="14" Height="14" Margin="0,0,4,0" />
+                                    <TextBlock Text="{Binding Record.RuleRef}" FontSize="{DynamicResource Font.Small}" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Button>
                             <Button Style="{StaticResource Btn.Ghost}" Padding="8,2" Margin="0,0,8,4" Command="{Binding DataContext.ReportSignCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                     AutomationProperties.Name="{StaticResource S.Report.Button}" AutomationProperties.AutomationId="Signs.Report" ToolTip="{StaticResource S.Report.Tip}">
                                 <StackPanel Orientation="Horizontal">

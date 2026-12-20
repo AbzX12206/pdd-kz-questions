@@ -335,6 +335,7 @@
     <sys:String x:Key="S.Nav.Keys" xml:space="preserve">Пернелер</sys:String>
     <sys:String x:Key="S.Nav.KeysTip" xml:space="preserve">Пернетақта тіркесімдері (F1)</sys:String>
     <sys:String x:Key="S.Nav.Media" xml:space="preserve">Медиа кітапханасы</sys:String>
+    <sys:String x:Key="S.Nav.PddText" xml:space="preserve">ПДД мәтіні</sys:String>
     <sys:String x:Key="S.Nav.Practice" xml:space="preserve">Жаттығу</sys:String>
     <sys:String x:Key="S.Nav.Search" xml:space="preserve">Іздеу</sys:String>
     <sys:String x:Key="S.Nav.SearchTip" xml:space="preserve">Іздеу (Ctrl+F)</sys:String>
@@ -346,6 +347,36 @@
     <sys:String x:Key="S.Option.CorrectAnswer" xml:space="preserve">Дұрыс жауап</sys:String>
     <sys:String x:Key="S.Option.Selected" xml:space="preserve">Таңдалды</sys:String>
     <sys:String x:Key="S.Option.Wrong" xml:space="preserve">Қате</sys:String>
+    <sys:String x:Key="S.Pdd.Back" xml:space="preserve">Артқа</sys:String>
+    <sys:String x:Key="S.Pdd.Bookmark" xml:space="preserve">Бетбелгі қою</sys:String>
+    <sys:String x:Key="S.Pdd.BookmarkTip" xml:space="preserve">Жоғарыдағы тармақты бетбелгіге қосу немесе алып тастау (Ctrl+D)</sys:String>
+    <sys:String x:Key="S.Pdd.Bookmarked" xml:space="preserve">Бетбелгі қойылды</sys:String>
+    <sys:String x:Key="S.Pdd.Bookmarks" xml:space="preserve">Бетбелгілер</sys:String>
+    <sys:String x:Key="S.Pdd.GoTo" xml:space="preserve">Тармақ нөмірі</sys:String>
+    <sys:String x:Key="S.Pdd.GoToButton" xml:space="preserve">Өту</sys:String>
+    <sys:String x:Key="S.Pdd.GoToNotFound" xml:space="preserve">«{0}» тармағы мәтінде табылмады. Мазмұннан таңдаңыз.</sys:String>
+    <sys:String x:Key="S.Pdd.GoToTip" xml:space="preserve">Мысалы: 12, 2 1), 10.3, 3.24 (белгі)</sys:String>
+    <sys:String x:Key="S.Pdd.HitCount" xml:space="preserve">{0} / {1}</sys:String>
+    <sys:String x:Key="S.Pdd.NextHit" xml:space="preserve">Келесі сәйкестік (F3)</sys:String>
+    <sys:String x:Key="S.Pdd.NoBookmarks" xml:space="preserve">Бетбелгі жоқ. Тармақты белгілеу үшін «Бетбелгі қою» (Ctrl+D).</sys:String>
+    <sys:String x:Key="S.Pdd.NoHits" xml:space="preserve">Табылмады</sys:String>
+    <sys:String x:Key="S.Pdd.NoRef" xml:space="preserve">Сұрақта қағидалар тармағы көрсетілмеген. Мазмұннан таңдаңыз.</sys:String>
+    <sys:String x:Key="S.Pdd.NoText" xml:space="preserve">Қағидалар мәтіні жүктелмеді. Бағдарламаны қайта орнатып көріңіз.</sys:String>
+    <sys:String x:Key="S.Pdd.OpenRelated" xml:space="preserve">Сұрақтарды ашу</sys:String>
+    <sys:String x:Key="S.Pdd.OpenRule" xml:space="preserve">Тармақты ашу</sys:String>
+    <sys:String x:Key="S.Pdd.OpenRuleTip" xml:space="preserve">Қағидалар тармағын «ПДД мәтіні» бөлімінде ашу</sys:String>
+    <sys:String x:Key="S.Pdd.ParentOnly" xml:space="preserve">{0} тармақшасы мәтінде бөлек белгіленбеген: {1} ашылды.</sys:String>
+    <sys:String x:Key="S.Pdd.PrevHit" xml:space="preserve">Алдыңғы сәйкестік (Shift+F3)</sys:String>
+    <sys:String x:Key="S.Pdd.RefNotFound" xml:space="preserve">«{0}» сілтемесі бойынша тармақ мәтінде табылмады. Мазмұннан таңдаңыз.</sys:String>
+    <sys:String x:Key="S.Pdd.Related" xml:space="preserve">Осы тармаққа сілтейтін сұрақтар: {0}</sys:String>
+    <sys:String x:Key="S.Pdd.RemoveBookmark" xml:space="preserve">Бетбелгіні алып тастау</sys:String>
+    <sys:String x:Key="S.Pdd.Search" xml:space="preserve">Мәтіннен іздеу</sys:String>
+    <sys:String x:Key="S.Pdd.Signs" xml:space="preserve">Тармақтағы белгілер:</sys:String>
+    <sys:String x:Key="S.Pdd.Subtitle" xml:space="preserve">Қазақстан Республикасының Жол жүрісі қағидалары: ресми мәтін, бағдарламаға кіріктірілген</sys:String>
+    <sys:String x:Key="S.Pdd.Text" xml:space="preserve">Қағидалар мәтіні</sys:String>
+    <sys:String x:Key="S.Pdd.Title" xml:space="preserve">ПДД мәтіні</sys:String>
+    <sys:String x:Key="S.Pdd.Toc" xml:space="preserve">Мазмұны</sys:String>
+    <sys:String x:Key="S.Pdd.TocTip" xml:space="preserve">Мазмұнды көрсету немесе жасыру</sys:String>
     <sys:String x:Key="S.Practice.Difficulty" xml:space="preserve">Қиындық</sys:String>
     <sys:String x:Key="S.Practice.Easy" xml:space="preserve">Жеңіл</sys:String>
     <sys:String x:Key="S.Practice.Hard" xml:space="preserve">Қиын</sys:String>
@@ -410,6 +441,19 @@
     <sys:String x:Key="S.Reject.MissingId" xml:space="preserve">идентификатор жоқ</sys:String>
     <sys:String x:Key="S.Reject.MissingQuestionText" xml:space="preserve">сұрақ мәтіні жоқ</sys:String>
     <sys:String x:Key="S.Reject.NotAnObject" xml:space="preserve">жазба нысан емес</sys:String>
+    <sys:String x:Key="S.Report.Button" xml:space="preserve">Қате туралы хабарлау</sys:String>
+    <sys:String x:Key="S.Report.Cancel" xml:space="preserve">Бас тарту</sys:String>
+    <sys:String x:Key="S.Report.Copied" xml:space="preserve">Хабарлама мәтіні алмасу буферіне көшірілді</sys:String>
+    <sys:String x:Key="S.Report.Copy" xml:space="preserve">Көшіру</sys:String>
+    <sys:String x:Key="S.Report.CopyFailed" xml:space="preserve">Мәтінді алмасу буферіне көшіру мүмкін болмады.</sys:String>
+    <sys:String x:Key="S.Report.NoBrowser" xml:space="preserve">Браузерді ашу мүмкін болмады. Хабарлама мәтіні алмасу буферіне көшірілді: оны GitHub-тағы жобаның Issues бөліміне қойыңыз.</sys:String>
+    <sys:String x:Key="S.Report.Open" xml:space="preserve">Ашу</sys:String>
+    <sys:String x:Key="S.Report.Preview" xml:space="preserve">Хабарлама мәтіні</sys:String>
+    <sys:String x:Key="S.Report.QuestionText" xml:space="preserve">Бұл сұрақ туралы GitHub-та хабарлама ашылады. «Ашу» батырмасы браузерде жаңа хабарлама бетін ашады: төмендегі мәтін онда толтырылып тұрады, «Сіздің түсініктемеңіз» жолына не дұрыс емес екенін жазыңыз. Бағдарлама өзі ешқандай дерек жібермейді.</sys:String>
+    <sys:String x:Key="S.Report.Shortened" xml:space="preserve">Сілтеме тым ұзын болмауы үшін сұрақ мәтіні қысқартылды; сұрақ id-і сақталды.</sys:String>
+    <sys:String x:Key="S.Report.SignText" xml:space="preserve">Бұл белгі туралы GitHub-та хабарлама ашылады. «Ашу» батырмасы браузерде жаңа хабарлама бетін ашады: төмендегі мәтін онда толтырылып тұрады, «Сіздің түсініктемеңіз» жолына не дұрыс емес екенін жазыңыз. Бағдарлама өзі ешқандай дерек жібермейді.</sys:String>
+    <sys:String x:Key="S.Report.Tip" xml:space="preserve">Сұрақтағы немесе белгідегі қате туралы GitHub-та хабарлама дайындау</sys:String>
+    <sys:String x:Key="S.Report.Title" xml:space="preserve">Қате туралы хабарлау</sys:String>
     <sys:String x:Key="S.Result.Again" xml:space="preserve">Қайтадан</sys:String>
     <sys:String x:Key="S.Result.Answered" xml:space="preserve">Жауап берілді: {0} / {1}</sys:String>
     <sys:String x:Key="S.Result.ByTopic" xml:space="preserve">Тақырыптар бойынша</sys:String>
@@ -571,20 +615,4 @@
     <sys:String x:Key="S.Video.Volume" xml:space="preserve">Дыбыс деңгейі</sys:String>
     <sys:String x:Key="S.Viewer.Hint" xml:space="preserve">Тінтуір дөңгелегі — үлкейту, Esc — жабу</sys:String>
     <sys:String x:Key="S.Viewer.Name" xml:space="preserve">Суретті қарау</sys:String>
-
-    <!-- «Қате туралы хабарлау» (0.3.0) -->
-    <sys:String x:Key="S.Report.Button" xml:space="preserve">Қате туралы хабарлау</sys:String>
-    <sys:String x:Key="S.Report.Tip" xml:space="preserve">Сұрақтағы немесе белгідегі қате туралы GitHub-та хабарлама дайындау</sys:String>
-    <sys:String x:Key="S.Report.Title" xml:space="preserve">Қате туралы хабарлау</sys:String>
-    <sys:String x:Key="S.Report.QuestionText" xml:space="preserve">Бұл сұрақ туралы GitHub-та хабарлама ашылады. «Ашу» батырмасы браузерде жаңа хабарлама бетін ашады: төмендегі мәтін онда толтырылып тұрады, «Сіздің түсініктемеңіз» жолына не дұрыс емес екенін жазыңыз. Бағдарлама өзі ешқандай дерек жібермейді.</sys:String>
-    <sys:String x:Key="S.Report.SignText" xml:space="preserve">Бұл белгі туралы GitHub-та хабарлама ашылады. «Ашу» батырмасы браузерде жаңа хабарлама бетін ашады: төмендегі мәтін онда толтырылып тұрады, «Сіздің түсініктемеңіз» жолына не дұрыс емес екенін жазыңыз. Бағдарлама өзі ешқандай дерек жібермейді.</sys:String>
-    <sys:String x:Key="S.Report.Shortened" xml:space="preserve">Сілтеме тым ұзын болмауы үшін сұрақ мәтіні қысқартылды; сұрақ id-і сақталды.</sys:String>
-    <sys:String x:Key="S.Report.Preview" xml:space="preserve">Хабарлама мәтіні</sys:String>
-    <sys:String x:Key="S.Report.Open" xml:space="preserve">Ашу</sys:String>
-    <sys:String x:Key="S.Report.Copy" xml:space="preserve">Көшіру</sys:String>
-    <sys:String x:Key="S.Report.Cancel" xml:space="preserve">Бас тарту</sys:String>
-    <sys:String x:Key="S.Report.Copied" xml:space="preserve">Хабарлама мәтіні алмасу буферіне көшірілді</sys:String>
-    <sys:String x:Key="S.Report.NoBrowser" xml:space="preserve">Браузерді ашу мүмкін болмады. Хабарлама мәтіні алмасу буферіне көшірілді: оны GitHub-тағы жобаның Issues бөліміне қойыңыз.</sys:String>
-    <sys:String x:Key="S.Report.CopyFailed" xml:space="preserve">Мәтінді алмасу буферіне көшіру мүмкін болмады.</sys:String>
-
 </ResourceDictionary>
