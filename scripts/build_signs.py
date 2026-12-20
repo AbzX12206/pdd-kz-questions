@@ -97,7 +97,8 @@ def main():
             s["image"], s["image_format"] = off["file"], off["format"]
             s["source"] = official["source"]
             s["verified"] = True
-            s["verified_basis"] = f"Рисунок взят из официального файла (стр. {off['pdf_page']} PDF), см. docs/SIGNS_OFFICIAL.md"
+            s["verified_basis"] = (f"Рисунок взят из официального файла (казахский PDF, стр. {off['pdf_page']}); код совпадает "
+                                    f"с сопоставлением по русскому PDF (стр. {off['pdf_page_ru']}), см. docs/SIGNS_OFFICIAL.md")
         else:
             s["image"] = s["svg"]
             s["image_format"] = "svg" if has else None

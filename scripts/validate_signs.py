@@ -130,8 +130,13 @@ def main():
             errors.append(f"{f.name}: not a PNG")
         if len(raw) > 64 * 1024:
             errors.append(f"{f.name}: {len(raw)} bytes, more than 64 KB")
+        if e.get("kk_code", code) != code or e.get("ru_code", code) != code:
+            errors.append(f"official/index.json: {code}: the Kazakh and Russian matchings disagree")
         if e["file"] not in used_images:
             errors.append(f"{f.name}: no record in signs.json uses this file (run scripts/build_signs.py)")
+    shas = [e["sha256"] for e in official["images"].values()]
+    if len(shas) != len(set(shas)):
+        errors.append("official/index.json: the same picture is used for several codes")
     for f in official_dir.glob("*"):
         if f.name != "index.json" and f.name not in {Path(e["file"]).name for e in official["images"].values()}:
             errors.append(f"official/{f.name}: not listed in official/index.json")
