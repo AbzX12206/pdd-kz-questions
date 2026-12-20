@@ -18,9 +18,9 @@ namespace PddTest.Core.Editing
         private static readonly Regex SubRe = new Regex(@"^(\d+(?:-\d+)?)\) ", RegexOptions.CultureInvariant);
         private const string Code = @"\d+\.\d+(?:\.\d+)*";
         private static readonly Regex CodeRe = new Regex(Code, RegexOptions.CultureInvariant);
-        private static readonly Regex CodeGroupRe = new Regex(@"^(" + Code + @"(?:\s*(?:,|-|–|және)\s*" + Code + @")*)\.?(?=[\s\-–(""])", RegexOptions.CultureInvariant);
-        private static readonly Regex SepRe = new Regex(Code + @"\s*(,|-|–|және)?", RegexOptions.CultureInvariant);
-        private static readonly Regex PairRe = new Regex("(" + Code + @")\s+""[^""]+""", RegexOptions.CultureInvariant);
+        private static readonly Regex CodeGroupRe = new Regex(@"^(" + Code + @"(?:\.?\s*(?:,|-|–|және)\s*" + Code + @")*)\.?(?=[\s\-–(""])", RegexOptions.CultureInvariant);
+        private static readonly Regex SepRe = new Regex(Code + @"\.?\s*(,|-|–|және)?", RegexOptions.CultureInvariant);
+        private static readonly Regex PairRe = new Regex("(" + Code + @")\.?\s+""[^""]+""", RegexOptions.CultureInvariant);
 
         private readonly Dictionary<string, (int Start, int End)> _refs = new Dictionary<string, (int, int)>(StringComparer.Ordinal);
         private readonly string[] _lines;
@@ -44,6 +44,20 @@ namespace PddTest.Core.Editing
         public IEnumerable<string> Refs => _refs.Keys;
 
         public bool Contains(string reference) => _refs.ContainsKey(reference.Trim());
+
+        /// <summary>The source lines (data/sources/pdd_text_kk.md) the index refers to.</summary>
+        public IReadOnlyList<string> Lines => _lines;
+
+        /// <summary>First line of a reference (0-based) and the line after its end.</summary>
+        public bool TryGetRange(string reference, out int start, out int end)
+        {
+            if (_refs.TryGetValue((reference ?? "").Trim(), out var r)) { start = r.Start; end = r.End; return true; }
+            start = end = -1;
+            return false;
+        }
+
+        /// <summary>Every reference with its first line.</summary>
+        public IEnumerable<KeyValuePair<string, int>> Starts => _refs.Select(p => new KeyValuePair<string, int>(p.Key, p.Value.Start));
 
         public static IReadOnlyList<string> SplitRefs(string? ruleRef)
             => (ruleRef ?? "").Split(';').Select(r => r.Trim()).Where(r => r.Length > 0).ToList();

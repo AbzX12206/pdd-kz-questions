@@ -36,12 +36,16 @@ namespace PddTest.App.ViewModels
             _services = services;
             State = state;
             Dialogs = dialogs;
+            Reporter = new IssueReporter(state, dialogs);
             _toastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(6) };
             _toastTimer.Tick += (_, __) => HideToast();
         }
 
         public AppState State { get; }
         public DialogService Dialogs { get; }
+
+        /// <summary>«Қате туралы хабарлау» for questions and signs.</summary>
+        public IssueReporter Reporter { get; }
 
         public string AppTitle => Loc.Get("S.App.Title");
 
@@ -59,7 +63,8 @@ namespace PddTest.App.ViewModels
             if (CurrentPage != null)
             {
                 CurrentPage.OnNavigatedFrom();
-                if (!(CurrentPage is QuizViewModel)) _previous = CurrentPage;
+                // A quiz, and the rules text opened from a page (it returns there itself), are not pages to go back to.
+                if (!(CurrentPage is QuizViewModel) && !(CurrentPage is PddTextViewModel r && r.CanGoBack)) _previous = CurrentPage;
             }
             CurrentPage = page;
             CurrentSection = page.Section;
@@ -104,6 +109,7 @@ namespace PddTest.App.ViewModels
                 case Section.Search: await Navigate<SearchViewModel>(); break;
                 case Section.Editor: await Navigate<EditorListViewModel>(); break;
                 case Section.Signs: await Navigate<SignsViewModel>(); break;
+                case Section.PddText: await Navigate<PddTextViewModel>(); break;
             }
         }
 
@@ -131,6 +137,10 @@ namespace PddTest.App.ViewModels
         }
 
         public void OpenImage(string path) => ImageViewerPath = path;
+
+        /// <summary>Opens «ПДД мәтіні» at a rule_ref; «Артқа» returns to <paramref name="from"/>.</summary>
+        public Task OpenRules(string? ruleRef, PageViewModel from)
+            => Navigate<PddTextViewModel>(vm => vm.OpenRef(ruleRef, () => Show(from)));
 
         public void ShowToast(string text, Action? undo = null)
         {

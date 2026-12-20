@@ -65,6 +65,13 @@
                         <TextBlock Text="{StaticResource S.Editor.CopyFrom}" />
                     </StackPanel>
                 </Button>
+                <Button Margin="0,0,8,8" Command="{Binding ReportErrorCommand}" Visibility="{Binding CanReport, Converter={StaticResource BoolToVis}}"
+                        AutomationProperties.Name="{StaticResource S.Report.Button}" AutomationProperties.AutomationId="Editor.Report" ToolTip="{StaticResource S.Report.Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Report.Button}" />
+                    </StackPanel>
+                </Button>
                 <Button Margin="0,0,8,8" Command="{Binding ToggleHiddenCommand}" Visibility="{Binding CanHide, Converter={StaticResource BoolToVis}}" AutomationProperties.Name="{Binding HideText}">
                     <StackPanel Orientation="Horizontal">
                         <c:Icon Data="{StaticResource Icon.EyeOff}" Width="16" Height="16" Margin="0,0,6,0" />

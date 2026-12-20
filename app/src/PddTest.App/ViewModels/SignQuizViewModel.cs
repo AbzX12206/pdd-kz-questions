@@ -186,6 +186,13 @@ namespace PddTest.App.ViewModels
                 : Loc.Format("S.SignQuiz.Wrong", Current.Answer.Code, Current.Answer.Name);
         }
 
+        /// <summary>Only after the answer: the report names the sign.</summary>
+        [RelayCommand]
+        private void ReportSign()
+        {
+            if (IsRunning && Answered) _main.Reporter.Report(Current.Answer, t => _main.ShowToast(t));
+        }
+
         [RelayCommand]
         private void Next()
         {

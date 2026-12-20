@@ -9,6 +9,7 @@ using PddTest.Core.Editing;
 using PddTest.Core.Media;
 using PddTest.Core.Options;
 using PddTest.Core.Questions;
+using PddTest.Core.Rules;
 using PddTest.Core.Sessions;
 using PddTest.Core.Signs;
 using PddTest.Core.Storage;
@@ -80,6 +81,11 @@ namespace PddTest.App.Services
         /// <summary>Official Kazakh text of the Rules (Data\pdd_text_kk.md), loaded on first use.</summary>
         public PddText PddText => _pddText ??= LoadPddText();
 
+        private PddDocument? _pddDocument;
+
+        /// <summary>The text split into blocks for «ПДД мәтіні» (built on first use).</summary>
+        public PddDocument PddDocument => _pddDocument ??= PddDocument.From(PddText);
+
         public QuestionValidator Validator => new QuestionValidator(Shuffler, PddText);
 
         public EditKind EditKindOf(string id) => Merged.KindOf(id);
@@ -101,7 +107,7 @@ namespace PddTest.App.Services
             get
             {
                 var v = Assembly.GetExecutingAssembly().GetName().Version;
-                return v == null ? "0.2.1" : v.Major + "." + v.Minor + "." + v.Build;
+                return v == null ? "0.3.0" : v.Major + "." + v.Minor + "." + v.Build;
             }
         }
 

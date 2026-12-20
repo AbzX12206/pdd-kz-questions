@@ -17,6 +17,7 @@ namespace PddTest.App.ViewModels
         Search,
         Editor,
         Signs,
+        PddText,
     }
 
     /// <summary>Base for screens shown in the main window.</summary>

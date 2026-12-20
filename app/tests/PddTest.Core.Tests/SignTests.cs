@@ -225,7 +225,7 @@ namespace PddTest.Core.Tests
             Assert.Equal("svg", m.ImageFormat);
             Assert.False(m.IsRaster);
             // doubtful matches stay without an official picture and are not verified
-            Assert.False(Real.Find(SignKind.Sign, "5.20.1")!.Verified);
+            Assert.False(Real.Find(SignKind.Sign, "5.21.2")!.Verified);
             Assert.All(Real.All.Where(r => r.IsRaster), r => Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", r.Image!))));
         }
 
@@ -245,6 +245,54 @@ namespace PddTest.Core.Tests
             var c = cat.Find(SignKind.Sign, "3.26")!;
             Assert.Equal("png", c.ImageFormat);
             Assert.False(c.IsUsable);
+        }
+
+        /// <summary>Pictures that may legitimately be shared by several codes (none so far).</summary>
+        private static readonly HashSet<string> AllowedSharedPictures = new HashSet<string>();
+
+        [Fact]
+        public void Random_30_official_mappings_have_the_same_code_and_group_in_the_table_and_the_record()
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(
+                File.ReadAllText(Path.Combine(TestData.RepoRoot, "data", "signs", "official", "index.json")));
+            var images = doc.RootElement.GetProperty("images").EnumerateObject().ToList();
+            Assert.True(images.Count >= 290, "official/index.json: " + images.Count);
+            int seed = Environment.TickCount;
+            var rnd = new Random(seed);
+            foreach (var p in images.OrderBy(_ => rnd.Next()).Take(30))
+            {
+                string code = p.Name, why = $"{code} (seed {seed})";
+                var e = p.Value;
+                Assert.True(e.GetProperty("kk_code").GetString() == code, why + ": kk_code");
+                Assert.True(e.GetProperty("ru_code").GetString() == code, why + ": ru_code");
+                Assert.True(e.GetProperty("file").GetString() == $"signs/official/{code}.jpg", why + ": file");
+                var r = Real.Find(SignKind.Sign, code);
+                Assert.True(r != null, why + ": no record");
+                Assert.True(r!.Image == e.GetProperty("file").GetString(), why + ": record uses another picture");
+                Assert.True(r.GroupKey == e.GetProperty("group").GetString(), why + $": group {r.GroupKey} / {e.GetProperty("group")}");
+                Assert.True(r.GroupKey == "sign-" + code.Split('.')[0], why + ": group of the code");
+                Assert.True(r.Verified, why + ": not verified");
+            }
+            var dup = images.GroupBy(p => p.Value.GetProperty("sha256").GetString()).Where(g => g.Count() > 1)
+                .SelectMany(g => g.Select(p => p.Name)).Where(c => !AllowedSharedPictures.Contains(c)).ToList();
+            Assert.True(dup.Count == 0, "same picture for several codes: " + string.Join(", ", dup));
+            var byFile = Real.All.Where(x => x.IsRaster).GroupBy(x => x.Image).Where(g => g.Count() > 1).Select(g => g.Key).ToList();
+            Assert.True(byFile.Count == 0, "records sharing a picture file: " + string.Join(", ", byFile));
+        }
+
+        [Fact]
+        public void Doubtful_official_codes_have_no_picture_and_are_not_verified()
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(
+                File.ReadAllText(Path.Combine(TestData.RepoRoot, "data", "signs", "official", "index.json")));
+            foreach (var p in doc.RootElement.GetProperty("doubtful").EnumerateObject())
+                foreach (var code in p.Name.Split(new[] { ", " }, StringSplitOptions.None))
+                {
+                    var r = Real.Find(SignKind.Sign, code);
+                    if (r == null) continue; // letter variants that have no record
+                    Assert.False(r.IsRaster, code);
+                    Assert.False(r.Verified && !r.Image!.StartsWith("signs/svg/"), code);
+                }
         }
 
         // ---------- answers, Leitner, migration ----------

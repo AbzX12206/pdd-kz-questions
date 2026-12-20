@@ -89,6 +89,14 @@
             <DockPanel>
                 <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Primary}" Content="{StaticResource S.SignQuiz.Next}" Command="{Binding NextCommand}"
                         IsEnabled="{Binding Answered}" AutomationProperties.AutomationId="SignQuiz.Next" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Ghost}" Margin="0,0,12,0" Command="{Binding ReportSignCommand}"
+                        Visibility="{Binding Answered, Converter={StaticResource BoolToVis}}" AutomationProperties.AutomationId="SignQuiz.Report"
+                        AutomationProperties.Name="{StaticResource S.Report.Button}" ToolTip="{StaticResource S.Report.Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <c:Icon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,0,6,0" />
+                        <TextBlock Text="{StaticResource S.Report.Button}" />
+                    </StackPanel>
+                </Button>
                 <TextBlock Text="{StaticResource S.SignQuiz.KeysHint}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" TextWrapping="Wrap" />
             </DockPanel>
         </Border>

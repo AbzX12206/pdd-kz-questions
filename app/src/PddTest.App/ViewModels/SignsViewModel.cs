@@ -164,6 +164,21 @@ namespace PddTest.App.ViewModels
         }
 
         [RelayCommand]
+        private Task OpenRule()
+        {
+            var r = Selected?.Record.RuleRef;
+            if (string.IsNullOrWhiteSpace(r)) return Task.CompletedTask;
+            SelectKey = Selected!.Record.Key;
+            return _main.OpenRules(r, this);
+        }
+
+        [RelayCommand]
+        private void ReportSign()
+        {
+            if (Selected != null) _main.Reporter.Report(Selected.Record, t => _main.ShowToast(t));
+        }
+
+        [RelayCommand]
         private Task Practice() => _main.Navigate<SignQuizViewModel>(vm => vm.Configure(SignQuizStart.Practice));
 
         public override bool HandleKey(Key key, ModifierKeys modifiers)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using PddTest.Core.Reports;
 
 namespace PddTest.Core.Questions
 {
@@ -24,12 +25,17 @@ namespace PddTest.Core.Questions
             "дұрыс жауап жоқ",
         };
 
-        public DataConfig(IReadOnlyDictionary<string, double> topicWeights, IReadOnlyList<string> pinnedMarkers, string pddEdition)
+        public DataConfig(IReadOnlyDictionary<string, double> topicWeights, IReadOnlyList<string> pinnedMarkers, string pddEdition,
+            IssueReportSettings? issueReport = null)
         {
             TopicWeights = topicWeights;
             PinnedMarkers = pinnedMarkers;
             PddEdition = pddEdition;
+            IssueReport = issueReport ?? IssueReportSettings.Default;
         }
+
+        /// <summary>Where «Қате туралы хабарлау» sends the user ("issue_report" in config.json).</summary>
+        public IssueReportSettings IssueReport { get; }
 
         public static DataConfig Default { get; } = new DataConfig(new Dictionary<string, double>(), DefaultPinnedMarkers, "");
 
@@ -88,7 +94,14 @@ namespace PddTest.Core.Questions
                 .ToList();
 
             var edition = root.TryGetProperty("pdd_edition", out var e) && e.ValueKind == JsonValueKind.String ? e.GetString() ?? "" : "";
-            return new DataConfig(weights, all, edition);
+            var report = IssueReportSettings.Default;
+            if (root.TryGetProperty("issue_report", out var ir) && ir.ValueKind == JsonValueKind.Object)
+            {
+                string S(string k, string d) => ir.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? d : d;
+                int max = ir.TryGetProperty("max_url_length", out var m) && m.ValueKind == JsonValueKind.Number && m.TryGetInt32(out var mi) ? mi : report.MaxUrlLength;
+                report = new IssueReportSettings(S("repo_url", report.RepoUrl), S("template", report.Template), S("labels", report.Labels), max);
+            }
+            return new DataConfig(weights, all, edition, report);
         }
     }
 }

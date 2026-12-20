@@ -96,6 +96,7 @@ namespace PddTest.App
             sc.AddSingleton<EditorListViewModel>();
             sc.AddTransient<QuestionEditorViewModel>();
             sc.AddTransient<SignsViewModel>();
+            sc.AddTransient<PddTextViewModel>();
             sc.AddTransient<SignQuizViewModel>();
             _services = sc.BuildServiceProvider();
 

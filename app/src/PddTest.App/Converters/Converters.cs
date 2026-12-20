@@ -77,6 +77,15 @@ namespace PddTest.App.Converters
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
     }
 
+    /// <summary>Number × parameter (e.g. font size × 1.5 for the reader's line height, × 38 for an 80-character line).</summary>
+    public sealed class MultiplyConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            => value is double d ? Math.Round(d * double.Parse(parameter?.ToString() ?? "1", CultureInfo.InvariantCulture), 1) : 0.0;
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+    }
+
     /// <summary>True when the width is at least the parameter (wide layout).</summary>
     public sealed class WidthAtLeastConverter : IValueConverter
     {
