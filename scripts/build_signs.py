@@ -21,6 +21,28 @@ DRAWN_SOURCE = "Кодпен салынған (scripts/draw_signs.py), бөгд�
 NAME_RE = re.compile(r'^\S+\s+"([^"]+)"\.?\s*(.*)$')
 
 
+OVERRIDES = DATA / "signs_overrides.json"
+
+
+def apply_overrides(signs):
+    """Owner-approved corrections from data/signs_overrides.json (names taken from the official figure 2).
+    Each entry also records what the text gives now: if the text changes, stop so the correction is checked again."""
+    if not OVERRIDES.exists():
+        return
+    by_key = {f"{s['kind']}:{s['code']}": s for s in signs}
+    for o in json.loads(OVERRIDES.read_text(encoding="utf-8"))["overrides"]:
+        s = by_key.get(o["key"])
+        if s is None:
+            sys.exit(f"signs_overrides.json: {o['key']} is not in the text")
+        for field, was in o["text"].items():
+            if s.get(field) != was:
+                sys.exit(f"signs_overrides.json: {o['key']}.{field} in the text is now {s.get(field)!r}, expected {was!r}: check the override")
+        for field, value in o["fields"].items():
+            s[field] = value
+        s["override_fields"] = sorted(o["fields"])
+        s["override_source"] = o["source"]
+
+
 def main():
     lines = SOURCE_KK.read_text(encoding="utf-8").splitlines()
     secs = _sections(lines)
@@ -73,6 +95,7 @@ def main():
             seen.add(("marking", code))
             signs.append({"code": code, "kind": "marking", "group": group, "name_kk": name,
                           "description_kk": rest, "rule_ref": f"2-қосымша, {code}"})
+    apply_overrides(signs)
     verification = json.loads((SIGNS_DIR / "verification.json").read_text(encoding="utf-8"))["entries"]
     off_index = SIGNS_DIR / "official" / "index.json"
     official = json.loads(off_index.read_text(encoding="utf-8")) if off_index.exists() else {"images": {}, "source": ""}
@@ -106,7 +129,8 @@ def main():
             s["verified"] = drawn_ok
             s["verified_basis"] = v.get("basis") if drawn_ok else None
     out = {"description": "Жол белгілері (1-қосымша) және жол таңбасы (2-қосымша). Атаулар мен сипаттамалар "
-                          "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды. Сурет (image): ресми "
+                          "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды; ерекшеліктер — data/signs_overrides.json "
+                          "(override_fields, override_source: ресми 2-суреттің қазақша жазуы). Сурет (image): ресми "
                           "қосымшадағы сурет (data/signs/official, image_format: jpeg) немесе кодпен салынған SVG "
                           "(data/signs/svg). verified: true — ресми сурет немесе ресми суретпен салыстырылған SVG.",
            "schema_version": 3,
