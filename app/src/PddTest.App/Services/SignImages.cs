@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using PddTest.Core.Common;
 using PddTest.Core.Signs;
 
@@ -27,33 +28,53 @@ namespace PddTest.App.Services
             _log = log;
         }
 
-        /// <summary>The picture of a record, or null when it has none or the file cannot be read.</summary>
+        /// <summary>
+        /// The picture of a record (official raster image or drawn SVG), or null when it has none or the file cannot be read.
+        /// </summary>
         public ImageSource? Get(SignRecord? r)
         {
-            if (r?.Svg == null) return null;
+            if (r?.Image == null) return null;
             lock (_cache)
             {
-                if (_cache.TryGetValue(r.Svg, out var img)) return img;
-                img = Load(r.Svg);
-                _cache[r.Svg] = img;
+                if (_cache.TryGetValue(r.Image, out var img)) return img;
+                img = Load(r.Image, r.ImageFormat);
+                _cache[r.Image] = img;
                 return img;
             }
         }
 
-        private ImageSource? Load(string relative)
+        private ImageSource? Load(string relative, string? format)
         {
             try
             {
                 var path = Path.GetFullPath(Path.Combine(_dataDir, relative.Replace('/', Path.DirectorySeparatorChar)));
                 var root = Path.GetFullPath(_dataDir);
-                if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("svg path outside the data folder");
-                return Build(SvgLite.Parse(File.ReadAllText(path)));
+                if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("picture path outside the data folder");
+                if (format == "svg") return Build(SvgLite.Parse(File.ReadAllText(path)));
+                if (format == "jpeg" || format == "png") return LoadBitmap(path);
+                throw new InvalidOperationException("unknown picture format: " + format);
             }
             catch (Exception ex)
             {
                 _log.Error("Sign picture could not be read: " + relative, ex);
                 return null;
             }
+        }
+
+        /// <summary>Official images are small (about 230 px): decoded once, frozen, file not kept open.</summary>
+        private static BitmapImage LoadBitmap(string path)
+        {
+            var bmp = new BitmapImage();
+            using (var fs = File.OpenRead(path))
+            {
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
+                bmp.StreamSource = fs;
+                bmp.EndInit();
+            }
+            bmp.Freeze();
+            return bmp;
         }
 
         public static DrawingImage Build(SvgDocument doc)

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Ресми белгі суреттері: ҚЖЖ 1-қосымшасынан (03.11.2026 редакциясы) 291 сурет өзгеріссіз алынды (`data/signs/official/`,
+  `scripts/extract_official_signs.py`, есеп — `docs/SIGNS_OFFICIAL.md`). `signs.json` `schema_version: 3`: `image`,
+  `image_format` өрістері, `svg` — қосалқы сурет. `verified: true` — 304 (291 ресми сурет, 13 таңба). Күмәнді 16 белгі
+  `verified` емес. Таңбалардың ресми суреттері кодтар бойынша жоқ.
+- Белгілерді салыстыру (2026-12-20): 54 сурет ресми суретпен сәйкес (`verified: true`), 8 сурет ескертулер бойынша
+  түзетілді және қайта салыстыруды күтеді. `verification.json` тексерілген файлдың `svg_sha256` хэшін сақтайды.
+
 - `data/signs.json`: 307 жол белгісі (5.19.2, 5.19.3, 5.20.2 қосылды — `build_signs.py` код соңындағы нүктені танымайтын) және 35 жол таңбасы.
 - `docs/SIGNS_INVENTORY.md`, `scripts/signs_inventory.py`: сұрақтардағы белгі кодтарының тізімдемесі.
 - `data/signs.json` кеңейтілді (ескі өрістер сақталды, `schema_version: 2`): `group`, `group_name_kk`, `svg`, `source`,

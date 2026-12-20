@@ -21,28 +21,44 @@ def main():
             k = resolve_kind(q, c, kinds)
             if k:
                 used.add((k, c))
-    drawn = [s for s in signs if s.get("svg")]
     verified = [s for s in signs if s.get("verified")]
-    no_drawing = sorted((u for u in used if not rec[u].get("svg")), key=lambda u: (u[0], code_key(u[1])))
-    drawn_unverified = sorted((u for u in used if rec[u].get("svg") and not rec[u].get("verified")), key=lambda u: (u[0], code_key(u[1])))
+    official = [s for s in verified if s.get("image_format") != "svg"]
+    official_kinds = {s["kind"] for s in official}
+    srt = lambda items: sorted(items, key=lambda u: (u[0], code_key(u[1])))
+    no_drawing = srt(u for u in used if not rec[u].get("verified") and not rec[u].get("svg"))
+    drawn_unverified = srt(u for u in used if rec[u].get("svg") and not rec[u].get("verified"))
 
     def fmt(items, kind):
         return ", ".join(c for k, c in items if k == kind) or "—"
 
     n_signs = sum(1 for s in signs if s["kind"] == "sign")
     n_mark = len(signs) - n_signs
-    kk = f"""**Белгілер (0.2.0):** «Белгілер» анықтамалығы ({n_signs} белгі, {n_mark} таңба; атаулары мен сипаттамалары ресми мәтіннен) және
-«Белгіні тап» жаттығуы. Ресми суретпен салыстырылған (`verified`) белгілер: **{len(verified)}**. Сондықтан бұл нұсқада
-суреттер қолданбада әлі көрсетілмейді және «Белгіні тап» тапсырмалары жоқ: олар белгілер салыстырылған соң қосылады."""
-    ru = f"""**Знаки (0.2.0):** справочник «Белгілер» ({n_signs} знаков, {n_mark} элементов разметки; названия и описания дословно из
-официального текста) и режим «Белгіні тап». Знаков, сверенных с официальным изображением (`verified: true`): **{len(verified)}**.
-Поэтому в этой версии рисунки в приложении ещё не показываются, а в «Белгіні тап» нет заданий; они включатся после сверки.
+    nv = len(verified)
+    nvq = sum(1 for u in used if rec[u].get("verified"))
+    no = len(official)
+    src = (official[0]["source"] if official else "")
+    if nv:
+        kk_state = (f"Олар қолданбада суретімен көрсетіледі, «Белгіні тап» жаттығуына қатысады және сұрақ жанында "
+                    f"автоматты түрде шығады (сұрақтардағы кодтардың {nvq}-і).")
+        ru_state = (f"Только они показываются в приложении с рисунком, участвуют в «Белгіні тап» и появляются рядом с вопросом "
+                    f"(из кодов, встречающихся в вопросах, — {nvq}).")
+    else:
+        kk_state = "Сондықтан бұл нұсқада суреттер қолданбада әлі көрсетілмейді және «Белгіні тап» тапсырмалары жоқ."
+        ru_state = "Поэтому в этой версии рисунки в приложении ещё не показываются, а в «Белгіні тап» нет заданий."
+    kk = f"""**Белгілер:** «Белгілер» анықтамалығы ({n_signs} белгі, {n_mark} таңба; атаулары мен сипаттамалары ресми мәтіннен) және
+«Белгіні тап» жаттығуы. Ресми суретпен салыстырылған (`verified`) белгілер: **{nv}** (оның ішінде ПДД-ның ресми
+қосымшасынан алынған суреттер: {no}; қалғаны — ресми суретпен салыстырылған сызба таңбалар). {kk_state}"""
+    ru = f"""**Знаки:** справочник «Белгілер» ({n_signs} знаков, {n_mark} элементов разметки; названия и описания дословно из
+официального текста) и режим «Белгіні тап». Сверено с официальным изображением (`verified: true`): **{nv}**. Рисунков, взятых
+без изменений из официального приложения к ПДД РК ({src.split("редакция ")[-1] if src else "—"}, источник — adilet.zan.kz): {no}; остальные {nv - no} —
+нарисованная разметка, сверенная с официальным рисунком. {ru_state}
 
-Что осталось без картинки (коды из вопросов базы, {len(used)} всего):
-- нарисованы кодом (всего файлов: {len(drawn)}), но ещё не сверены: знаки {fmt(drawn_unverified, 'sign')}; разметка {fmt(drawn_unverified, 'marking')};
-- не нарисованы (в основном знаки с пиктограммами и таблички; рисовать «примерно» не стали): знаки {fmt(no_drawing, 'sign')}; разметка {fmt(no_drawing, 'marking')}.
+Что осталось без картинки (коды из вопросов базы, {len(used)} всего, без картинки — {len(used) - nvq}):
+- нарисованы кодом, но ещё не сверены: знаки {fmt(drawn_unverified, 'sign')}; разметка {fmt(drawn_unverified, 'marking')};
+- нет ни официального рисунка с однозначным кодом, ни нарисованного: знаки {fmt(no_drawing, 'sign')}; разметка {fmt(no_drawing, 'marking')}
+  (в приложении 2 к ПДД у разметки нет отдельных рисунков по кодам; сомнительные сопоставления знаков не помечены verified).
 
-Подробно: `docs/SIGNS_INVENTORY.md`."""
+Подробно: `docs/SIGNS_OFFICIAL.md`, `docs/SIGNS_INVENTORY.md`."""
     text = NOTES.read_text(encoding="utf-8")
     text = re.sub(r"<!-- SIGNS-KK -->.*?<!-- /SIGNS-KK -->", lambda m: "<!-- SIGNS-KK -->\n" + kk + "\n<!-- /SIGNS-KK -->", text, flags=re.S)
     text = re.sub(r"<!-- SIGNS-RU -->.*?<!-- /SIGNS-RU -->", lambda m: "<!-- SIGNS-RU -->\n" + ru + "\n<!-- /SIGNS-RU -->", text, flags=re.S)

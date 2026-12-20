@@ -30,8 +30,19 @@ namespace PddTest.Core.Signs
         public string Description { get; set; } = "";
         public string RuleRef { get; set; } = "";
 
-        /// <summary>Path of the picture relative to the data folder (signs/svg/3.24.svg), or null.</summary>
+        /// <summary>Path of the drawn picture relative to the data folder (signs/svg/3.24.svg), or null. Fallback only.</summary>
         public string? Svg { get; set; }
+
+        /// <summary>
+        /// Picture the app shows, relative to the data folder: the official image (signs/official/3.24.jpg) when there is one,
+        /// otherwise the drawn SVG. Null when there is none.
+        /// </summary>
+        public string? Image { get; set; }
+
+        /// <summary>"svg", "jpeg" or "png".</summary>
+        public string? ImageFormat { get; set; }
+
+        public bool IsRaster => ImageFormat == "jpeg" || ImageFormat == "png";
 
         public string? Source { get; set; }
 
@@ -41,7 +52,7 @@ namespace PddTest.Core.Signs
         /// <summary>"sign:3.24" or "marking:1.1": unique across both appendices.</summary>
         public string Key => KeyOf(Kind, Code);
 
-        public bool HasPicture => !string.IsNullOrEmpty(Svg);
+        public bool HasPicture => !string.IsNullOrEmpty(Image);
 
         /// <summary>Can be used in "Белгіні тап" and shown with questions.</summary>
         public bool IsUsable => HasPicture && Verified;
@@ -170,6 +181,11 @@ namespace PddTest.Core.Signs
                     fromCode = true;
                 }
                 string? svg = Str(e, "svg");
+                if (string.IsNullOrEmpty(svg)) svg = null;
+                // Schema 2 without "image": the drawn SVG is the picture.
+                string? image = Str(e, "image");
+                if (string.IsNullOrEmpty(image)) image = svg;
+                string? format = Str(e, "image_format") ?? (image == null ? null : FormatOf(image));
                 list.Add(new SignRecord
                 {
                     Code = code,
@@ -180,12 +196,20 @@ namespace PddTest.Core.Signs
                     NameFromCode = fromCode,
                     Description = Str(e, "description_kk") ?? "",
                     RuleRef = Str(e, "related_rule_ref") ?? Str(e, "rule_ref") ?? "",
-                    Svg = string.IsNullOrEmpty(svg) ? null : svg,
+                    Svg = svg,
+                    Image = image,
+                    ImageFormat = format,
                     Source = Str(e, "source"),
-                    Verified = Bool(e, "verified") && !string.IsNullOrEmpty(svg),
+                    Verified = Bool(e, "verified") && image != null,
                 });
             }
             return new SignCatalog(list);
+        }
+
+        private static string? FormatOf(string path)
+        {
+            var ext = Path.GetExtension(path).ToLowerInvariant();
+            return ext switch { ".svg" => "svg", ".jpg" => "jpeg", ".jpeg" => "jpeg", ".png" => "png", _ => null };
         }
 
         private static string DefaultGroupKey(SignKind kind, string group)

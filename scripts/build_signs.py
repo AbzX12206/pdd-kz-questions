@@ -6,6 +6,7 @@ Usage: python scripts/build_signs.py
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -73,6 +74,8 @@ def main():
             signs.append({"code": code, "kind": "marking", "group": group, "name_kk": name,
                           "description_kk": rest, "rule_ref": f"2-қосымша, {code}"})
     verification = json.loads((SIGNS_DIR / "verification.json").read_text(encoding="utf-8"))["entries"]
+    off_index = SIGNS_DIR / "official" / "index.json"
+    official = json.loads(off_index.read_text(encoding="utf-8")) if off_index.exists() else {"images": {}, "source": ""}
     for s in signs:
         s["group_key"] = group_key(s["kind"], s["group"])
         s["group_name_kk"] = s["group"]
@@ -83,15 +86,29 @@ def main():
         s["related_rule_ref"] = s["rule_ref"]
         f = svg_name(s["kind"], s["code"])
         has = (SVG_DIR / f).exists()
-        s["svg"] = f"signs/svg/{f}" if has else None
-        s["source"] = DRAWN_SOURCE if has else None
+        s["svg"] = f"signs/svg/{f}" if has else None  # drawn picture: fallback when there is no official one
         v = verification.get(f"{s['kind']}:{s['code']}") or {}
-        s["verified"] = bool(has and v.get("verified"))
-        s["verified_basis"] = v.get("basis") if s["verified"] else None
+        # a drawn picture is verified only while the file is the one that was checked (svg_sha256 in verification.json)
+        same = has and v.get("svg_sha256") == hashlib.sha256((SVG_DIR / f).read_bytes()).hexdigest()
+        drawn_ok = bool(has and v.get("verified") and same)
+        off = official["images"].get(s["code"]) if s["kind"] == "sign" else None
+        if off and (DATA / off["file"]).exists() and \
+                hashlib.sha256((DATA / off["file"]).read_bytes()).hexdigest() == off["sha256"]:
+            s["image"], s["image_format"] = off["file"], off["format"]
+            s["source"] = official["source"]
+            s["verified"] = True
+            s["verified_basis"] = f"Рисунок взят из официального файла (стр. {off['pdf_page']} PDF), см. docs/SIGNS_OFFICIAL.md"
+        else:
+            s["image"] = s["svg"]
+            s["image_format"] = "svg" if has else None
+            s["source"] = DRAWN_SOURCE if has else None
+            s["verified"] = drawn_ok
+            s["verified_basis"] = v.get("basis") if drawn_ok else None
     out = {"description": "Жол белгілері (1-қосымша) және жол таңбасы (2-қосымша). Атаулар мен сипаттамалар "
-                          "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды. Суреттер: "
-                          "data/signs/svg, кодпен салынған; verified: true тек ресми суретпен салыстырылғандарда.",
-           "schema_version": 2,
+                          "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды. Сурет (image): ресми "
+                          "қосымшадағы сурет (data/signs/official, image_format: jpeg) немесе кодпен салынған SVG "
+                          "(data/signs/svg). verified: true — ресми сурет немесе ресми суретпен салыстырылған SVG.",
+           "schema_version": 3,
            "signs": signs}
     with open(DATA / "signs.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
