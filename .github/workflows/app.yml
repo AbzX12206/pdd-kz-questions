@@ -92,6 +92,19 @@ jobs:
           }
           if ($code -ne 0) { "::error title=Screenshots::Exit code $code (see errors.txt in the screenshots artifact)"; exit 1 }
 
+      # TEMPORARY: prints selected screenshots to the log (artifact storage is not reachable from the review session).
+      - name: TEMP dump screenshots
+        if: always() && steps.shots.outcome != 'cancelled'
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "screenshots"
+          foreach ($f in "light/19-signs","light/20-signs-markings","light/21-signquiz-setup","light/22-signquiz-picture","light/23-signquiz-picture-wrong","light/24-signquiz-names","light/25-signquiz-names-right","light/26-question-sign","dark/24-signquiz-names","highcontrast/22-signquiz-picture","highcontrast/19-signs","scale150/19-signs","scale150/24-signquiz-names","scale150/26-question-sign","signs-real/19-signs","signs-real/21-signquiz-setup","light/07-practice-setup","light/08-errors","light/11-stats") {
+            $p = Join-Path $out "$f.png"
+            if (-not (Test-Path $p)) { Write-Host "B64MISSING $f"; continue }
+            $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes($p))
+            for ($i = 0; $i -lt $b.Length; $i += 8000) { Write-Host ("B64 $f " + $b.Substring($i, [Math]::Min(8000, $b.Length - $i))) }
+          }
+
       # End-to-end UI test through UI Automation (FlaUI): exam, mistake, review, picture, restart.
       - name: UI test (FlaUI)
         if: always() && steps.shots.outcome != 'cancelled'
