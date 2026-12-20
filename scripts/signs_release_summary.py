@@ -1,5 +1,6 @@
 """Writes the signs section of .github/release/notes.md (between the SIGNS markers) from data/signs.json.
 Run after build_signs.py whenever data/signs/verification.json changes."""
+import json
 import re
 from signs_common import ROOT, load_questions, load_signs, kinds_by_code, resolve_kind
 
@@ -28,6 +29,11 @@ def main():
     no_drawing = srt(u for u in used if not rec[u].get("verified") and not rec[u].get("svg"))
     drawn_unverified = srt(u for u in used if rec[u].get("svg") and not rec[u].get("verified"))
 
+    # Signs of the catalogue whose picture is doubtful or missing (not only the codes used by questions).
+    signs_no_picture = [x["code"] for x in sorted(signs, key=lambda x: code_key(x["code"])) if x["kind"] == "sign" and not x.get("verified")]
+    index = json.loads((ROOT / "data" / "signs" / "official" / "index.json").read_text(encoding="utf-8"))
+    doubtful_blocks = list(index.get("doubtful") or {})
+
     def fmt(items, kind):
         return ", ".join(c for k, c in items if k == kind) or "—"
 
@@ -45,9 +51,11 @@ def main():
     else:
         kk_state = "Сондықтан бұл нұсқада суреттер қолданбада әлі көрсетілмейді және «Белгіні тап» тапсырмалары жоқ."
         ru_state = "Поэтому в этой версии рисунки в приложении ещё не показываются, а в «Белгіні тап» нет заданий."
+    kk_doubt = (f" Суреті күмәнді болғандықтан көрсетілмейтін белгілер ({len(signs_no_picture)}): {', '.join(signs_no_picture)}."
+                if signs_no_picture else "")
     kk = f"""**Белгілер:** «Белгілер» анықтамалығы ({n_signs} белгі, {n_mark} таңба; атаулары мен сипаттамалары ресми мәтіннен) және
 «Белгіні тап» жаттығуы. Ресми суретпен салыстырылған (`verified`) белгілер: **{nv}** (оның ішінде ПДД-ның ресми
-қосымшасынан алынған суреттер: {no}; қалғаны — ресми суретпен салыстырылған сызба таңбалар). {kk_state}"""
+қосымшасынан алынған суреттер: {no}; қалғаны — ресми суретпен салыстырылған сызба таңбалар). {kk_state}{kk_doubt}"""
     ru = f"""**Знаки:** справочник «Белгілер» ({n_signs} знаков, {n_mark} элементов разметки; названия и описания дословно из
 официального текста) и режим «Белгіні тап». Сверено с официальным изображением (`verified: true`): **{nv}**. Рисунков, взятых
 без изменений из официального приложения к ПДД РК ({src.split("редакция ")[-1] if src else "—"}, источник — adilet.zan.kz): {no}; остальные {nv - no} —
@@ -57,6 +65,10 @@ def main():
 - нарисованы кодом, но ещё не сверены: знаки {fmt(drawn_unverified, 'sign')}; разметка {fmt(drawn_unverified, 'marking')};
 - нет ни официального рисунка с однозначным кодом, ни нарисованного: знаки {fmt(no_drawing, 'sign')}; разметка {fmt(no_drawing, 'marking')}
   (в приложении 2 к ПДД у разметки нет отдельных рисунков по кодам; сомнительные сопоставления знаков не помечены verified).
+
+Знаки справочника без проверенного рисунка (всего {len(signs_no_picture)}): {", ".join(signs_no_picture) or "—"}. Причина — сомнительное
+сопоставление в официальном рисунке 2: в блоках {"; ".join(doubtful_blocks) or "—"} картинок больше, чем подписей, и ни
+казахская, ни русская версия PDF не говорит однозначно, какая картинка чья. Они ждут решения и показываются без рисунка.
 
 Подробно: `docs/SIGNS_OFFICIAL.md`, `docs/SIGNS_INVENTORY.md`."""
     text = NOTES.read_text(encoding="utf-8")
