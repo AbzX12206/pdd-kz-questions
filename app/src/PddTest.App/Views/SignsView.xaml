@@ -71,7 +71,7 @@
                                                Visibility="{Binding ShowPicture, Converter={StaticResource BoolToVisInv}}" />
                                 </Grid>
                             </Border>
-                            <TextBlock DockPanel.Dock="Left" Text="{Binding Code}" FontWeight="Bold" MinWidth="56" VerticalAlignment="Center" />
+                            <TextBlock DockPanel.Dock="Left" Text="{Binding Code}" FontWeight="Bold" MinWidth="60" Margin="0,0,12,0" VerticalAlignment="Center" />
                             <TextBlock Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center" />
                         </DockPanel>
                     </DataTemplate>

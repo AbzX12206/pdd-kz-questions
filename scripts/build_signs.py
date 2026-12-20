@@ -62,6 +62,9 @@ def main():
         mm = re.match(r"^\(([^)]*(?:\([^)]*\)[^)]*)?)\)\s*[-–]?\s*(.*)$", rest)
         if mm:
             name, rest = mm.group(1), mm.group(2)
+            # The official text has '("зебра" (ала) -' with one closing bracket missing: close the inner one.
+            if name.count("(") > name.count(")"):
+                name += ")"
         rest = rest.lstrip("-– ").strip()
         for code in codes:
             if ("marking", code) in seen:

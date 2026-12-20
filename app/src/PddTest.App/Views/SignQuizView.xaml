@@ -154,7 +154,7 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <Border Margin="0,8,0,0" Padding="16" CornerRadius="{StaticResource Radius.M}" BorderThickness="{DynamicResource Border.WidthStrong}" MaxWidth="720" HorizontalAlignment="Left"
+                    <Border x:Name="Feedback" IsVisibleChanged="OnFeedbackVisibleChanged" Margin="0,8,0,0" Padding="16" CornerRadius="{StaticResource Radius.M}" BorderThickness="{DynamicResource Border.WidthStrong}" MaxWidth="720" HorizontalAlignment="Left"
                             Visibility="{Binding Answered, Converter={StaticResource BoolToVis}}" AutomationProperties.LiveSetting="Assertive" AutomationProperties.Name="{Binding FeedbackText}">
                         <Border.Style>
                             <Style TargetType="Border">
