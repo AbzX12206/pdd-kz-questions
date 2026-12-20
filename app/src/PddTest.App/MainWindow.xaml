@@ -234,7 +234,7 @@
         <Border Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,96" Padding="16,10" MaxWidth="640"
                 Background="{DynamicResource Brush.Text}" CornerRadius="{StaticResource Radius.M}"
                 Visibility="{Binding ToastText, Converter={StaticResource HasValueToVis}}"
-                AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding ToastText}">
+                AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding ToastText, TargetNullValue=''}">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="{Binding ToastText}" Foreground="{DynamicResource Brush.Surface}" VerticalAlignment="Center" MaxWidth="460" />
                 <Button Margin="16,0,0,0" Style="{StaticResource Btn.Ghost}" Foreground="{DynamicResource Brush.Surface}" Content="{StaticResource S.Common.Undo}"
