@@ -977,6 +977,86 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "pereezdy-037",
+      "topic": "pereezdy",
+      "qtype": "norm",
+      "question": "Теміржол өтпесі – жолдың темір жолдармен бір деңгейде қиылысуы. Қай суретте теміржол өтпесі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте темір жол жолды бір деңгейде кесіп өтеді, бұл – теміржол өтпесі. 1-суретте темір жол жолдың бойымен қоршаудың ар жағында өтеді, жолды қиып өтпейді.",
+      "rule_ref": "п. 2 57)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "pereezdy-038",
+      "topic": "pereezdy",
+      "qtype": "norm",
+      "question": "Суреттердің қайсысында жол темір жолмен бір деңгейде қиылысады?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "3-суретте темір жол жолды көлденеңінен бір деңгейде кесіп өтеді – бұл теміржол өтпесі. 1-суретте темір жол жолға параллель, 2-суреттегі рельстер – жолдың бойындағы трамвай жолдары.",
+      "rule_ref": "п. 2 57); п. 2 24)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "pereezdy-039",
+      "topic": "pereezdy",
+      "qtype": "norm",
+      "question": "Бір суретте тосқауылы жабық темір жол, екіншісінде тосқауылсыз темір жол жолды кесіп өтеді. Қай суретте теміржол өтпесі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "Теміржол өтпесі – жол мен темір жолдың бір деңгейде қиылысуы; тосқауыл оның анықтамасына кірмейді. Екі суретте де темір жол жолды бір деңгейде кесіп өтеді, сондықтан өтпе екеуінде де бар.",
+      "rule_ref": "п. 2 57)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     }
   ]
 }

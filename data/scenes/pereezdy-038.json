@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "question": "pereezdy-038",
+  "scene_check": "Ответ 3: пересечение с железной дорогой в одном уровне только на 3.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Дорога 1+1 с обочинами; справа ограждение и ж/д путь вдоль дороги. Пересечения нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "fence"
+          },
+          {
+            "kind": "railway"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Две проезжие части по одной полосе, между ними трамвайные пути на обособленном полотне (вдоль дороги), на путях трамвай. Пересечения рельсов с дорогой нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S"
+            ]
+          },
+          {
+            "kind": "tram",
+            "bed": "separate"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "tram",
+            "strip": 2,
+            "lane": 1,
+            "at": 2,
+            "heading": "S"
+          }
+        ]
+      }
+    },
+    {
+      "label": "3",
+      "scene_check": "Дорога 1+1 с обочинами; ж/д путь пересекает дорогу поперёк, шлагбаумов нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "railway_crossing": {
+          "at": -2
+        }
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "239a349d3c2bdc4abe5513a36063b2f025f16b74985c734a125f498cf3aab630",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 57); п. 2 24) сверено с рисунком, верный ответ однозначен."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "question": "peshekhody_passazhiry-062",
+  "scene_check": "Ответ 1: газон между проезжей частью и тротуаром только на 1.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1; с каждой стороны сначала газон 2 м, за ним тротуар. Тротуар отделён от проезжей части газоном.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "grass"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "grass"
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1; с каждой стороны сразу бордюр и тротуар, газон снаружи тротуара (дальше от дороги).",
+      "section": {
+        "strips": [
+          {
+            "kind": "grass"
+          },
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "grass"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "867d63e4de71c067ee41f25e3551d977559473826e9dd46d219ec770946722a7",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 59); п. 2 16) сверено с рисунком, верный ответ однозначен."
+}

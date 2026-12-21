@@ -31,6 +31,8 @@ namespace PddTest.Core.Editing
         RuleRefRemoved,
         RuleRefNotFound,
         SimilarQuestion,
+        BadFigure,
+        FiguresShuffled,
     }
 
     public sealed class ValidationIssue
@@ -120,6 +122,16 @@ namespace PddTest.Core.Editing
                     break;
                 }
             }
+
+            // Numbered pictures: up to 4, each with label 1..4 (no repeats), a known kind and a reference.
+            var labels = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < draft.Figures.Count; i++)
+            {
+                var f = draft.Figures[i];
+                if (!f.IsValid || !labels.Add(f.Label) || i >= QuestionFigure.MaxCount) Err(IssueCode.BadFigure, -1, (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+            // Options that name the pictures («1-сурет», «екеуінде де») must not be shuffled.
+            if (draft.Figures.Count > 0 && draft.ShuffleOptions) Warn(IssueCode.FiguresShuffled);
 
             var refs = PddText.SplitRefs(draft.RuleRef);
             if (refs.Count == 0)

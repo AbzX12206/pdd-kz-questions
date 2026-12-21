@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "question": "raspolozhenie-064",
+  "scene_check": "Ответ «1 және 2-сурет»: ограждение на полосе и бордюрная полоса — конструктивные элементы; 3 — только разметка.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Две проезжие части (по две полосы), между ними узкая приподнятая полоса с металлическим ограждением на стойках — разделительная полоса. По краям обочины.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "median",
+            "style": "barrier"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Две проезжие части (по две полосы), между ними приподнятая бордюрная полоса шириной 1 м — разделительная полоса. По краям тротуары.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "median",
+            "style": "kerb"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "3",
+      "scene_check": "Одна проезжая часть 2+2 полосы, направления разделены только двойной сплошной 1.3; конструктивного элемента нет. По краям обочины.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S",
+              "N",
+              "N"
+            ],
+            "arrows": true,
+            "center_line": "double"
+          },
+          {
+            "kind": "shoulder"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "b467936916338d472e74cb72433eac8795e87fc484a7dd45e20e9e3a89eaf0fd",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 11) сверено с рисунком, верный ответ однозначен."
+}

@@ -84,9 +84,18 @@ class WordingEdits(unittest.TestCase):
         self.assertEqual(changed, [])
         self.assertTrue(any("new topic" in w and "pervaya_pomosch (1 questions)" in w for w in warnings))
 
-    def test_appended_question_of_an_old_topic_is_an_error(self):
-        old = doc(q("obshchie-001"))
-        new = doc(q("obshchie-001"), q("obshchie-002", question="Басқа сұрақ: жол жиегі деген не?"))
+    def test_new_question_of_an_old_topic_is_a_warning(self):
+        old = doc(q("obshchie-001"), q("perekrestki-001", question="Жол қиылысы деген не?"))
+        new = doc(q("obshchie-001"), q("obshchie-002", question="Басқа сұрақ: жол жиегі деген не?"),
+                  q("perekrestki-001", question="Жол қиылысы деген не?"))
+        errors, warnings, changed = run(old, new)
+        self.assertEqual(errors, [])
+        self.assertEqual(changed, [])
+        self.assertTrue(any("existing topics" in w and "obshchie (1 questions)" in w for w in warnings))
+
+    def test_added_question_does_not_hide_a_removed_one(self):
+        old = doc(q("obshchie-001"), q("obshchie-002", question="Басқа сұрақ: жол жиегі деген не?"))
+        new = doc(q("obshchie-001"), q("obshchie-003", question="Үшінші сұрақ: тротуар деген не?"))
         errors, _, _ = run(old, new)
         self.assertTrue(any("order changed" in e for e in errors))
 

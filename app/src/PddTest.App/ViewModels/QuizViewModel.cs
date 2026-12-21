@@ -53,8 +53,13 @@ namespace PddTest.App.ViewModels
         /// <summary>A verified scene of the road situation (only when the user has no media of their own).</summary>
         public bool ShowScene => ScenePicture != null;
 
+        /// <summary>Numbered pictures («1-сурет», «2-сурет») of the current question.</summary>
+        public ObservableCollection<FigureViewModel> Figures { get; } = new ObservableCollection<FigureViewModel>();
+
+        [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowMediaPanel))] private bool _showFigures;
+
         /// <summary>Media of the user's own, or (when there is none) the verified scene and the verified pictures of the question's signs.</summary>
-        public bool ShowMediaPanel => HasMedia || ShowSignPictures || ShowScene;
+        public bool ShowMediaPanel => HasMedia || ShowSignPictures || ShowScene || ShowFigures;
 
         public ObservableCollection<SignPictureViewModel> SignPictures { get; } = new ObservableCollection<SignPictureViewModel>();
         [ObservableProperty] private bool _showNoImageBanner;
@@ -281,6 +286,8 @@ namespace PddTest.App.ViewModels
             SignPictures.Clear();
             ShowSignPictures = false;
             ScenePicture = null;
+            Figures.Clear();
+            ShowFigures = false;
             SelectedMedia = null;
             var q = _session?.Current?.Question;
             if (q == null) return;
@@ -322,9 +329,27 @@ namespace PddTest.App.ViewModels
                     {
                         _state.Log.Error("Could not load the scene for question", ex);
                     }
+                    try
+                    {
+                        var figures = new System.Collections.Generic.List<FigureViewModel>();
+                        foreach (var (f, scene, sign) in _state.FiguresFor(q))
+                        {
+                            var img = scene != null ? _state.SignImages.GetSvg(scene.Svg) : _state.SignImages.Get(sign);
+                            if (img == null) break;
+                            figures.Add(new FigureViewModel(f.Label, img, sign != null));
+                        }
+                        // All or nothing: the options name the pictures by number.
+                        if (figures.Count == q.Figures.Count)
+                            foreach (var fv in figures) Figures.Add(fv);
+                    }
+                    catch (Exception ex)
+                    {
+                        _state.Log.Error("Could not load the figures for question", ex);
+                    }
+                    ShowFigures = Figures.Count > 0;
                 }
             }
-            ShowNoImageBanner = q.NeedsImage && !HasMedia && !ShowSignPictures && !ShowScene;
+            ShowNoImageBanner = q.NeedsImage && !HasMedia && !ShowSignPictures && !ShowScene && !ShowFigures;
         }
 
         // ---------- answering and navigation ----------

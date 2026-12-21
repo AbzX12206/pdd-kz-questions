@@ -1700,6 +1700,193 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "raspolozhenie-064",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Қай суреттерде қарама-қарсы бағыттағы жүру бөліктері жүруге арналмаған конструкциялық элементпен – бөлу жолағымен бөлінген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "1 және 2-сурет",
+        "Үшеуінде де"
+      ],
+      "correct": 3,
+      "explanation": "Бөлу жолағы – жолдың жүру бөліктерін бөлетін конструкциялық бөлінген элемент: 1-суреттегі тосқауылы бар жолақ та, 2-суреттегі бордюрмен шектелген жолақ та осындай элемент. 3-суретте ағындар тек 1.3 таңбасымен бөлінген, ол бөлу жолағы емес.",
+      "rule_ref": "п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-065",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Жол бір немесе бірнеше жүру бөлігін қамтиды. Қай суретте жолдың екі жүру бөлігі көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте екі жүру бөлігі бөлу жолағымен (газонмен) бөлінген. 1-суретте бір ғана жүру бөлігі бар: 1.3 қос тұтас сызығы қарама-қарсы ағындарды бөледі, бірақ жүру бөлігін екіге бөлмейді.",
+      "rule_ref": "п. 2 24); п. 2 11)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-066",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Жүру жолағы – автомобильдің бір қатарда жүруіне жетерлік ені бар ұзына бойғы жолақ. Жүру бөлігінде төрт жүру жолағы бар сурет қайсы?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте ұзына бойғы таңбалар жүру бөлігін төрт жолаққа бөледі: әр бағытта екеуден. 2-суретте үш жолақ бар: оңтүстікке екеу, солтүстікке біреу.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-067",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Қай суретте бір бағытта жүру үшін үш жүру жолағы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте барлық үш жолақ бір бағытқа арналған. 1-суретте әр жүру бөлігінде бір бағытқа екі жолақтан, 3-суретте бір бағытқа екі, қарсы бағытқа бір жолақ бар.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-068",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Суреттердің қайсысында жүру бөлігі екі жүру жолағынан тұрады?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінде екі жолақ бар: әр бағытқа біреуден. 2-суретте үш жолақ, 3-суретте төрт жолақ бар.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-069",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Қай суретте жүру бөлігінде үш жүру жолағы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "1-суретте жүру бөлігі үш жолаққа бөлінген: бір жолақ оңтүстікке, екеуі солтүстікке. 2-суретте бір бағыттағы жүру бөлігінде де үш жолақ бар, сондықтан жауап – екеуінде де.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-070",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Жолдың жүру бөлігінің шеті таңбалау сызығымен айқындалуы мүмкін. Қай суретте жүру бөлігінің шеті таңба сызығымен көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінің екі шетінде тұтас сызық жүргізілген, шеті осы сызықпен айқындалады. 2-суретте шет сызығы жоқ, жүру бөлігінің шеті жол жабынының бордюрмен шектелген жиегі бойынша айқындалады.",
+      "rule_ref": "п. 2 37); 2-қосымша, 1.1",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     }
   ]
 }

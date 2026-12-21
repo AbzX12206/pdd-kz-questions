@@ -10,12 +10,23 @@ namespace PddTest.Core.Scenes
     /// <summary>One drawn road situation (data/scenes/index.json, written by scripts/scenes/build_scenes.py).</summary>
     public sealed class SceneEntry
     {
-        public SceneEntry(string questionId, string svg, bool verified)
+        public SceneEntry(string questionId, string svg, bool verified, string? id = null, string figure = "")
         {
             QuestionId = questionId;
             Svg = svg;
             Verified = verified;
+            Id = string.IsNullOrEmpty(id) ? questionId : id!;
+            Figure = figure ?? "";
         }
+
+        /// <summary>Scene id = file name in data/scenes. Equals the question id, except for figure scenes.</summary>
+        public string Id { get; }
+
+        /// <summary>
+        /// "1".."4" for a scene drawn as one numbered picture of its question ("figures" in questions.json);
+        /// empty for the scene of the whole question.
+        /// </summary>
+        public string Figure { get; }
 
         public string QuestionId { get; }
 
@@ -35,14 +46,23 @@ namespace PddTest.Core.Scenes
         public static readonly SceneCatalog Empty = new SceneCatalog(Array.Empty<SceneEntry>());
 
         private readonly Dictionary<string, SceneEntry> _verified;
+        private readonly Dictionary<string, SceneEntry> _verifiedById;
 
         public SceneCatalog(IEnumerable<SceneEntry> entries)
         {
             All = entries.ToList();
             _verified = new Dictionary<string, SceneEntry>(StringComparer.Ordinal);
+            _verifiedById = new Dictionary<string, SceneEntry>(StringComparer.Ordinal);
             foreach (var e in All)
-                if (e.Verified) _verified[e.QuestionId] = e;
+            {
+                if (!e.Verified) continue;
+                _verifiedById[e.Id] = e;
+                if (e.Figure.Length == 0) _verified[e.QuestionId] = e;
+            }
         }
+
+        /// <summary>A verified scene by its id (a figure of a question), or null.</summary>
+        public SceneEntry? ById(string sceneId) => _verifiedById.TryGetValue(sceneId, out var e) ? e : null;
 
         public IReadOnlyList<SceneEntry> All { get; }
 
@@ -63,9 +83,13 @@ namespace PddTest.Core.Scenes
                 string id = e.TryGetProperty("question", out var q) && q.ValueKind == JsonValueKind.String ? q.GetString()! : "";
                 string svg = e.TryGetProperty("svg", out var s) && s.ValueKind == JsonValueKind.String ? s.GetString()! : "";
                 bool verified = e.TryGetProperty("verified", out var v) && v.ValueKind == JsonValueKind.True;
-                // The picture must be scenes/svg/<the same id>.svg: no other folder, no "..".
-                if (id.Length == 0 || svg != "scenes/svg/" + id + ".svg" || id.IndexOfAny(new[] { '/', '\\', '.' }) >= 0) continue;
-                list.Add(new SceneEntry(id, svg, verified));
+                string sceneId = e.TryGetProperty("id", out var i) && i.ValueKind == JsonValueKind.String ? i.GetString()! : id;
+                string figure = e.TryGetProperty("figure", out var f) && f.ValueKind == JsonValueKind.String ? f.GetString()! : "";
+                // The picture must be scenes/svg/<scene id>.svg: no other folder, no "..".
+                if (id.Length == 0 || sceneId.Length == 0 || svg != "scenes/svg/" + sceneId + ".svg") continue;
+                if (id.IndexOfAny(new[] { '/', '\\', '.' }) >= 0 || sceneId.IndexOfAny(new[] { '/', '\\', '.' }) >= 0) continue;
+                if (figure.Length > 0 && !PddTest.Core.Questions.QuestionFigure.IsLabel(figure)) continue;
+                list.Add(new SceneEntry(id, svg, verified, sceneId, figure));
             }
             return new SceneCatalog(list);
         }

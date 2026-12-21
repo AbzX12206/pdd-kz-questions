@@ -2249,6 +2249,33 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "razmetka-079",
+      "topic": "razmetka",
+      "qtype": "norm",
+      "question": "1.23 таңбасы маршруттық көлік құралдарына арналған арнайы жолақты көрсетеді. Мұндай жолақ қай суретте бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте оң жақ жолақта 1.23 таңбасы («А» әрпі) салынған және ол тұтас сызықпен бөлінген. 1-суретте оң жақ жолақта тек аялдаманың 1.17 таңбасы бар, арнайы жолақ белгіленбеген.",
+      "rule_ref": "2-қосымша, 1.23",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     }
   ]
 }

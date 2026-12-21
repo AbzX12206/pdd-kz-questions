@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "question": "raspolozhenie-067",
+  "scene_check": "Ответ 2: три полосы одного направления только на 2 (одностороннее, машины едут в одну сторону).",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Две проезжие части по две полосы, между ними газон (разделительная полоса). В каждом направлении 2 полосы.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "median",
+            "style": "grass"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Одна проезжая часть одностороннего движения: 3 полосы на север, между ними прерывистые 1.5, у каждого автомобиля направление на север.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "car",
+            "strip": 1,
+            "lane": 1,
+            "at": 3
+          },
+          {
+            "kind": "car",
+            "strip": 1,
+            "lane": 3,
+            "at": -5
+          }
+        ]
+      }
+    },
+    {
+      "label": "3",
+      "scene_check": "Одна проезжая часть: 2 полосы на юг, 1 на север, ось 1.1.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "6731a152ec99ff2c1b08836bdb13e0b6ee98b035daaba620c7570637784b2432",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 38) сверено с рисунком, верный ответ однозначен."
+}

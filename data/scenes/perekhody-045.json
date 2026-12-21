@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "question": "perekhody-045",
+  "scene_check": "Ответ 1: «зебра» только на 1; на 2 нет ни разметки, ни знаков (вопрос именно про переход, обозначенный 1.14.1).",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1, тротуары; поперёк проезжей части «зебра» 1.14.1.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "crosswalk": {
+          "at": 0
+        },
+        "pedestrians": [
+          {
+            "strip": 0,
+            "at": 0,
+            "pos": 0.7,
+            "heading": "E"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1, тротуары; разметки перехода нет, знаков нет; пешеход переходит проезжую часть.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "pedestrians": [
+          {
+            "strip": 1,
+            "at": 0,
+            "pos": 0.3,
+            "heading": "E"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "c45d1d99ae1be5ac1e34a93bc0a4cec4520abd4dfb30ad639a9d6b934daee728",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 20); 2-қосымша, 1.14.1 сверено с рисунком, верный ответ однозначен."
+}

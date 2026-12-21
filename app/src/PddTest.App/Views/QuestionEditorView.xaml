@@ -226,6 +226,12 @@
                     <TextBlock Style="{StaticResource FieldHint}" Text="{StaticResource S.Editor.Field.SignsHint}" />
 
                     <CheckBox Margin="0,12,0,0" IsChecked="{Binding NeedsImage}" Content="{StaticResource S.Editor.Field.NeedsImage}" />
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{StaticResource S.Editor.Field.Figures}" />
+                    <TextBox Text="{Binding Figures, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" IsUndoEnabled="False" AcceptsReturn="True" MinLines="2"
+                             TextWrapping="NoWrap" AutomationProperties.Name="{StaticResource S.Editor.Field.Figures}" AutomationProperties.AutomationId="Editor.Figures" />
+                    <TextBlock Style="{StaticResource FieldHint}" Text="{StaticResource S.Editor.Field.FiguresHint}" />
+                    <CheckBox Margin="0,12,0,0" IsChecked="{Binding FixedOrder}" Content="{StaticResource S.Editor.Field.FixedOrder}" AutomationProperties.AutomationId="Editor.FixedOrder" />
                 </StackPanel>
             </ScrollViewer>
 

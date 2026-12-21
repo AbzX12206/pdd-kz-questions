@@ -322,6 +322,11 @@ def vehicle_pose(L: Layout, v: dict):
 
 def draw_vehicle(svg: Svg, L: Layout, v: dict, color: str):
     centre, heading, _ = vehicle_pose(L, v)
+    draw_vehicle_at(svg, centre, heading, v, color)
+
+
+def draw_vehicle_at(svg: Svg, centre, heading: str, v: dict, color: str):
+    """A vehicle seen from above, its centre at `centre` (metres), front towards `heading` (N, E, S, W)."""
     length, width = SIZE[v["kind"]]
     X, Y = svg.p(centre)
     lp, wp = length * PX, width * PX
@@ -704,6 +709,9 @@ def draw_railway(svg: Svg, L: Layout, rw: dict):
 # ---------------------------------------------------------------- scene
 
 def render(scene: dict) -> str:
+    if "section" in scene or "panels" in scene:
+        from section import render_section   # road sections and panels: scripts/scenes/section.py
+        return render_section(scene)
     view = scene.get("view") or {}
     svg = Svg(float(view.get("width", 44)), tuple(view.get("center", [0, 0])))
     L = Layout(scene["road"])

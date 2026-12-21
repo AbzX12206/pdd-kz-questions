@@ -209,6 +209,36 @@
                                    AutomationProperties.Name="{StaticResource S.Quiz.Scene}" ToolTip="{StaticResource S.Quiz.SceneTip}"
                                    AutomationProperties.AutomationId="Quiz.Scene" />
                         </Border>
+                        <!-- Numbered pictures («1-сурет», «2-сурет»): side by side, wrapped into a column on a narrow window; each one scales down whole -->
+                        <ItemsControl ItemsSource="{Binding Figures}" Focusable="False" AutomationProperties.AutomationId="Quiz.Figures"
+                                      Visibility="{Binding ShowFigures, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="{StaticResource Radius.M}" Margin="0,0,12,12" Padding="6" MaxWidth="440"
+                                            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="{DynamicResource Border.Width}"
+                                            AutomationProperties.Name="{Binding AutomationName}" AutomationProperties.AutomationId="Quiz.Figure">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource Brush.SurfaceAlt}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSign}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource Brush.SignBack}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Bottom" Text="{Binding Label}" FontSize="{DynamicResource Font.Question}" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" Margin="0,6,0,0" Foreground="{DynamicResource Brush.Text}" />
+                                            <Image Source="{Binding Image}" MaxHeight="270" Stretch="Uniform" />
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                         <!-- Verified sign pictures, shown automatically when the question has no media of the user's own -->
                         <ItemsControl ItemsSource="{Binding SignPictures}" Focusable="False" AutomationProperties.AutomationId="Quiz.SignPictures"
                                       Visibility="{Binding ShowSignPictures, Converter={StaticResource BoolToVis}}">

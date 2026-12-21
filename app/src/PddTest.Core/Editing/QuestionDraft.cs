@@ -38,6 +38,12 @@ namespace PddTest.Core.Editing
         /// <summary>"source_doc" (first aid questions); kept as it is, not edited in the form.</summary>
         public string SourceDoc { get; set; } = "";
 
+        /// <summary>"figures": numbered pictures of the question (see <see cref="QuestionFigure"/>).</summary>
+        public List<QuestionFigure> Figures { get; set; } = new List<QuestionFigure>();
+
+        /// <summary>"shuffle_options": false keeps the options in data order («1-сурет», «2-сурет», «екеуінде де»).</summary>
+        public bool ShuffleOptions { get; set; } = true;
+
         public static QuestionDraft From(Question q) => new QuestionDraft
         {
             Id = q.Id,
@@ -56,6 +62,8 @@ namespace PddTest.Core.Editing
             NativeReviewed = q.NativeReviewed,
             PddEdition = q.PddEdition,
             SourceDoc = q.SourceDoc,
+            Figures = q.Figures.ToList(),
+            ShuffleOptions = q.ShuffleOptions,
         };
 
         public QuestionDraft Clone()
@@ -64,6 +72,7 @@ namespace PddTest.Core.Editing
             c.Options = Options.ToList();
             c.SignCodes = SignCodes.ToList();
             c.AppliesTo = AppliesTo.ToList();
+            c.Figures = Figures.ToList();
             return c;
         }
 
@@ -71,7 +80,8 @@ namespace PddTest.Core.Editing
         public Question ToQuestion() => new Question(
             Id, Topic.Trim(), QType, Text.Trim(), Options.Select(o => o.Trim()).ToList(), Correct, Explanation.Trim(), RuleRef.Trim(),
             Math.Max(1, Math.Min(3, Difficulty)), SignCodes.Select(s => s.Trim()).Where(s => s.Length > 0).ToList(), NeedsImage,
-            AppliesTo.Count == 0 ? new[] { "all" } : (IReadOnlyList<string>)AppliesTo.ToList(), Status, NativeReviewed, PddEdition, SourceDoc.Trim());
+            AppliesTo.Count == 0 ? new[] { "all" } : (IReadOnlyList<string>)AppliesTo.ToList(), Status, NativeReviewed, PddEdition, SourceDoc.Trim(),
+            Figures.ToList(), ShuffleOptions);
 
         /// <summary>
         /// Fingerprint of the content a user can edit. A base question whose fingerprint differs from the one stored
@@ -90,6 +100,13 @@ namespace PddTest.Core.Editing
             foreach (var s in SignCodes) Add(s);
             sb.Append('\u001e');
             Add(NeedsImage ? "1" : "0");
+            // Added in 0.5.0-pre3; left out when default, so fingerprints stored by earlier versions still match.
+            if (Figures.Count > 0 || !ShuffleOptions)
+            {
+                sb.Append('\u001e');
+                foreach (var f in Figures) Add(f.ToString());
+                Add(ShuffleOptions ? "shuffle" : "fixed");
+            }
             using var sha = SHA256.Create();
             var hash = sha.ComputeHash(Encoding.UTF8.GetBytes(sb.ToString()));
             return string.Concat(hash.Take(12).Select(b => b.ToString("x2", System.Globalization.CultureInfo.InvariantCulture)));
@@ -126,6 +143,20 @@ namespace PddTest.Core.Editing
             foreach (var s in SignCodes.Select(x => x.Trim()).Where(x => x.Length > 0)) w.WriteStringValue(s);
             w.WriteEndArray();
             w.WriteBoolean("needs_image", NeedsImage);
+            if (Figures.Count > 0)
+            {
+                w.WriteStartArray("figures");
+                foreach (var f in Figures)
+                {
+                    w.WriteStartObject();
+                    w.WriteString("label", f.Label);
+                    w.WriteString("kind", f.Kind);
+                    w.WriteString("ref", f.Ref.Trim());
+                    w.WriteEndObject();
+                }
+                w.WriteEndArray();
+            }
+            if (!ShuffleOptions) w.WriteBoolean("shuffle_options", false);
             w.WriteStartArray("applies_to");
             foreach (var a in AppliesTo.Count == 0 ? new List<string> { "all" } : AppliesTo) w.WriteStringValue(a);
             w.WriteEndArray();
@@ -174,6 +205,14 @@ namespace PddTest.Core.Editing
                         if (x.ValueKind == JsonValueKind.String) list.Add(x.GetString() ?? "");
                 return list;
             }
+            var figures = new List<QuestionFigure>();
+            if (e.TryGetProperty("figures", out var fp) && fp.ValueKind == JsonValueKind.Array)
+                foreach (var x in fp.EnumerateArray())
+                {
+                    if (x.ValueKind != JsonValueKind.Object) continue;
+                    string F(string n) => x.TryGetProperty(n, out var p) && p.ValueKind == JsonValueKind.String ? (p.GetString() ?? "").Trim() : "";
+                    figures.Add(new QuestionFigure(F("label"), F("kind"), F("ref")));
+                }
             return new QuestionDraft
             {
                 Id = S("id").Trim(),
@@ -192,6 +231,8 @@ namespace PddTest.Core.Editing
                 NativeReviewed = B("native_reviewed"),
                 PddEdition = S("pdd_edition"),
                 SourceDoc = S("source_doc"),
+                Figures = figures,
+                ShuffleOptions = !(e.TryGetProperty("shuffle_options", out var sp) && sp.ValueKind == JsonValueKind.False),
             };
         }
     }

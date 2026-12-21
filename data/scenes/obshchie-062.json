@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "question": "obshchie-062",
+  "scene_check": "Ответ 1: трамвайные пути в составе дороги только на 1 (трамвай на путях); на 2 рельсов нет, между проезжими частями газон.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Две проезжие части по одной полосе, между ними трамвайные пути на обособленном полотне, на путях трамвай. Тротуары по краям.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S"
+            ]
+          },
+          {
+            "kind": "tram",
+            "bed": "separate"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "tram",
+            "strip": 2,
+            "lane": 2,
+            "at": -3,
+            "heading": "N"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Две проезжие части по две полосы, между ними газонная разделительная полоса; тротуары. Рельсов нигде нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ]
+          },
+          {
+            "kind": "median",
+            "style": "grass"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "bus",
+            "strip": 3,
+            "lane": 1,
+            "at": -2
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "551059be4377d73a0c07bfa4a546f051e88e33ca5611d3cc17613c0400d59187",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 24) сверено с рисунком, верный ответ однозначен."
+}

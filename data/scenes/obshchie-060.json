@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "question": "obshchie-060",
+  "scene_check": "Ответ «2 және 3-сурет»: обочина есть на 2 (с двух сторон) и на 3 (справа); на 1 только тротуары.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1, по обеим сторонам бордюр и тротуар. Обочин нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1 с краевыми линиями, обочины с обеих сторон.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ]
+      }
+    },
+    {
+      "label": "3",
+      "scene_check": "Проезжая часть 1+1: слева бордюр и тротуар, справа к проезжей части примыкает гравийная обочина.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "truck",
+            "strip": 1,
+            "lane": 2,
+            "at": -4
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "221dd42be362891648cd5120956feeaac202f7a37ff237f8b0234998b4bf55b3",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 26) сверено с рисунком, верный ответ однозначен."
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "question": "ostanovka-077",
+  "scene_check": "Ответ «екеуінде де»: 1.17 и павильон на обеих.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1, тротуары; у правого края полосы на север зигзаг 1.17 и павильон на тротуаре.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "stop": {
+          "strip": 1,
+          "side": "right",
+          "at": -4
+        }
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть одностороннего движения: 2 полосы на юг; у её правого края (для едущих на юг — западная сторона, слева на рисунке) зигзаг 1.17 и павильон на тротуаре, автобус стоит у остановки.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "stop": {
+          "strip": 1,
+          "side": "left",
+          "at": -5,
+          "length": 18
+        },
+        "vehicles": [
+          {
+            "kind": "bus",
+            "strip": 1,
+            "lane": 1,
+            "at": -8.5
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "9f462b5c052f25c98d58c1688ad1a108d5e3acd78ba25c083061c107ea837952",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по 2-қосымша, 1.17; п. 2 47) сверено с рисунком, верный ответ однозначен."
+}

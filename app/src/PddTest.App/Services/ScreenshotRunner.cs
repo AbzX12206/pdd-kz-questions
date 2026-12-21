@@ -15,6 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 using PddTest.App.ViewModels;
 using PddTest.Core.Editing;
 using PddTest.Core.Common;
+using PddTest.Core.Options;
 using PddTest.Core.Questions;
 using PddTest.Core.Signs;
 using PddTest.Core.Sessions;
@@ -127,6 +128,7 @@ namespace PddTest.App.Services
                     await ShotPddText(t);
                     await ShotFirstAid(t);
                     await ShotScene(t);
+                    await ShotFigures(t);
                 }
 
                 // Large text (150 %), light theme.
@@ -141,6 +143,7 @@ namespace PddTest.App.Services
                 {
                     SetTheme(theme, 150);
                     await ShotScene(theme == ThemeMode.Light ? "scale150" : "scale150-" + theme.ToString().ToLowerInvariant());
+                    await ShotFigures(theme == ThemeMode.Light ? "scale150" : "scale150-" + theme.ToString().ToLowerInvariant());
                 }
                 SetTheme(ThemeMode.Light, 150);
 
@@ -148,6 +151,7 @@ namespace PddTest.App.Services
                 SetTheme(ThemeMode.Light, 100);
                 SetSize(960, 600);
                 await ShotPractice("narrow");
+                await ShotFigures("narrow");
                 await Shot("narrow", "01-home", () => _main.NavigateSection(Section.Home));
                 if (!_main.NavCollapsed) _main.ToggleNavCommand.Execute(null);
                 await Shot("narrow", "01-home-nav-collapsed", () => _main.NavigateSection(Section.Home));
@@ -432,6 +436,56 @@ namespace PddTest.App.Services
                 await Settle();
                 if (!lquiz.ShowScene) _problems.Add("Scenes: the scene of " + lq.Id + " is not shown");
             });
+        }
+
+        /// <summary>«Қай суретте…» questions (0.5.0-pre3): one picture with numbered panels, and separate numbered
+        /// figures beside each other; the options keep their order (shuffle_options false).</summary>
+        private async Task ShotFigures(string t)
+        {
+            var pq = _state.Bank.OkQuestions.FirstOrDefault(x => x.Id == "obshchie-058" && _state.SceneFor(x) != null && !_state.QuestionsWithMedia.Contains(x.Id))
+                ?? _state.Bank.OkQuestions.FirstOrDefault(x => !x.ShuffleOptions && x.Figures.Count == 0 && _state.SceneFor(x) != null && !_state.QuestionsWithMedia.Contains(x.Id));
+            var fq = _state.Bank.OkQuestions.FirstOrDefault(x => x.Figures.Count > 0 && _state.FiguresFor(x).Count == x.Figures.Count && !_state.QuestionsWithMedia.Contains(x.Id));
+            if (pq == null) _problems.Add("Figures: no verified question with panels");
+            if (fq == null) _problems.Add("Figures: no verified question with figures");
+            if (pq != null)
+            {
+                var session = _state.Study.CreateFromQuestions(QuizMode.Search, new[] { pq }, 0);
+                await Shot(t, "37-question-panels", async () =>
+                {
+                    var quiz = await _main.StartQuiz(session);
+                    await Settle();
+                    if (!quiz.ShowScene) _problems.Add("Figures: the panels of " + pq.Id + " are not shown");
+                    CheckFixedOrder(session.Current!.Order, pq);
+                });
+            }
+            if (fq != null)
+            {
+                QuizViewModel? quiz = null;
+                var session = _state.Study.CreateFromQuestions(QuizMode.Search, new[] { fq }, 0);
+                await Shot(t, "38-question-figures", async () =>
+                {
+                    quiz = await _main.StartQuiz(session);
+                    await Settle();
+                    if (!quiz.ShowFigures || quiz.Figures.Count != fq.Figures.Count) _problems.Add("Figures: the figures of " + fq.Id + " are not shown");
+                    CheckFixedOrder(session.Current!.Order, fq);
+                });
+                if (quiz != null)
+                    await Shot(t, "39-question-figures-answered", async () =>
+                    {
+                        quiz.SelectIndex(session.Current!.Order.CorrectDisplay);
+                        await Settle();
+                    });
+            }
+        }
+
+        private void CheckFixedOrder(OptionOrder order, Question q)
+        {
+            for (int i = 0; i < order.Order.Count; i++)
+                if (order.Order[i] != i)
+                {
+                    _problems.Add("Figures: the options of " + q.Id + " were shuffled");
+                    return;
+                }
         }
 
         // ---------- capture ----------

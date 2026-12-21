@@ -1544,6 +1544,195 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "obshchie-058",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Бөлу жолағы – жүру бөліктерін бөлетін конструкциялық бөлінген элемент. Суреттердің қайсысында бөлу жолағы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөліктерінің арасында бордюрмен шектелген газон жолағы бар, ол – бөлу жолағы. 2-суретте қарама-қарсы ағындар тек 1.3 қос тұтас сызығымен бөлінген: таңба конструкциялық элемент емес.",
+      "rule_ref": "п. 2 11)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-059",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол жиегі жолдың жүру бөлігімен тікелей қосылады. Суреттердің қайсысында жол жиегі көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінің екі жағында оған тікелей жанасатын қиыршық тас жолақтары – жол жиектері бар. 2-суретте жүру бөлігінің жанында бордюр мен тротуар ғана бар.",
+      "rule_ref": "п. 2 26)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-060",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Қай суреттерде жолдың жүру бөлігіне тікелей қосылатын жол жиегі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "2 және 3-сурет",
+        "Үшеуінде де"
+      ],
+      "correct": 3,
+      "explanation": "Жол жиегі – жүру бөлігіне тікелей қосылатын жол элементі: 2-суретте ол екі жақта, 3-суретте бір жақта бар. 1-суретте жүру бөлігінің екі жағында да тротуар орналасқан.",
+      "rule_ref": "п. 2 26)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-061",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол жиегі жүру бөлігімен тікелей қосылатын жол элементі. Суреттердің қайсысында жол жиегі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 3,
+      "explanation": "Екі суретте де жүру бөліктерінің шетінде бордюр мен тротуар бар, ал оларға тікелей жанасатын жол жиегі жоқ. 2-суреттегі бордюр жолағы – жүру бөліктерінің арасындағы бөлу жолағы, жол жиегі емес.",
+      "rule_ref": "п. 2 26); п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-062",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол ұғымына жүру бөліктерімен қатар трамвай жолдары да кіреді. Қай суретте трамвай жолдары жолдың құрамында көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте трамвай жолдары екі жүру бөлігінің арасында, жолдың құрамында өтеді, онда трамвай тұр. 2-суретте жүру бөліктерінің арасында газон ғана бар, трамвай жолдары жоқ.",
+      "rule_ref": "п. 2 24)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-063",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол бірнеше жүру бөлігін қамтуы мүмкін. Суреттердің қайсысында жүру бөліктерінің саны екіден көп?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте үш жүру бөлігі бар: ортадағысы және оның екі жағындағы бөлу жолақтарымен бөлінген екі жүру бөлігі. 1-суретте газонмен бөлінген екі жүру бөлігі ғана бар.",
+      "rule_ref": "п. 2 24); п. 2 11)",
+      "difficulty": 3,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-064",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Бөлу жолағы бар сурет қайсы?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 3,
+      "explanation": "1-суретте қарама-қарсы ағындар тек 1.3 қос тұтас сызығымен бөлінген, 2-суретте бір бағытты жүру бөлігінің жолақтары 1.5 үзік сызықтарымен бөлінген. Бөлу жолағы – конструкциялық бөлінген элемент, таңба оны алмастырмайды, сондықтан ол суреттердің ешқайсысында жоқ.",
+      "rule_ref": "п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "question": "razmetka-079",
+  "scene_check": "Ответ 2: разметка 1.23 только на 2.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть: 1 на юг, 2 на север; у правого края зигзаг 1.17 и павильон. Буквы «А» (1.23) нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "stop": {
+          "strip": 1,
+          "side": "right",
+          "at": -3
+        }
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть: 1 на юг, 2 на север; правая полоса отделена сплошной и обозначена буквой «А» (1.23) — выделенная полоса для маршрутных ТС; по ней едет автобус.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N",
+              "N:bus"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "bus",
+            "strip": 1,
+            "lane": 3,
+            "at": -3.5
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "02c9fde8fadcd0e5145823a7216809c776c53bf25960132a8238fffa0ce9f525",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по 2-қосымша, 1.23 сверено с рисунком, верный ответ однозначен."
+}

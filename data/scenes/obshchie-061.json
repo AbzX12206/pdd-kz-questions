@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "question": "obshchie-061",
+  "scene_check": "Ответ «ешқайсысында да»: ни на одной панели нет обочины (только тротуары и разделительная полоса).",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1, с обеих сторон бордюр и тротуары. Обочин нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "car",
+            "strip": 1,
+            "lane": 2,
+            "at": 3
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Две проезжие части по 2 полосы, между ними бордюрная разделительная полоса; по краям бордюр и тротуары. Обочин нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ]
+          },
+          {
+            "kind": "median",
+            "style": "kerb"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "0034c674d02569ac771125bb9e7b171e172378b7437b98adfb1e630be9525afd",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 26); п. 2 11) сверено с рисунком, верный ответ однозначен."
+}

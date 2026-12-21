@@ -256,7 +256,7 @@ class CommittedScenesTests(unittest.TestCase):
             check_subset(self, p.read_text(encoding="utf-8"))
 
     def test_prototype_covers_perekrestki(self):
-        ids = [p.stem for p in SCENES.glob("perekrestki-*.json")]
+        ids = [p.stem for p in SCENES.glob("perekrestki-*.json") if p.stem in QUESTIONS]
         self.assertGreaterEqual(len(ids), 12)
         diffs = {QUESTIONS[i]["difficulty"] for i in ids}
         self.assertGreaterEqual(len(diffs), 3)

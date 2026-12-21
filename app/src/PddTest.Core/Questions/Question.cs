@@ -9,7 +9,8 @@ namespace PddTest.Core.Questions
         public Question(
             string id, string topic, string qtype, string text, IReadOnlyList<string> options, int correct,
             string explanation, string ruleRef, int difficulty, IReadOnlyList<string> signCodes, bool needsImage,
-            IReadOnlyList<string> appliesTo, string status, bool nativeReviewed, string pddEdition, string sourceDoc = "")
+            IReadOnlyList<string> appliesTo, string status, bool nativeReviewed, string pddEdition, string sourceDoc = "",
+            IReadOnlyList<QuestionFigure>? figures = null, bool shuffleOptions = true)
         {
             Id = id;
             Topic = topic;
@@ -27,6 +28,8 @@ namespace PddTest.Core.Questions
             NativeReviewed = nativeReviewed;
             PddEdition = pddEdition;
             SourceDoc = sourceDoc ?? "";
+            Figures = figures ?? Array.Empty<QuestionFigure>();
+            ShuffleOptions = shuffleOptions;
         }
 
         public string Id { get; }
@@ -53,6 +56,18 @@ namespace PddTest.Core.Questions
         /// "ҚР ДСМ-269/2020"). Empty for PDD questions.
         /// </summary>
         public string SourceDoc { get; }
+
+        /// <summary>
+        /// "figures": pictures the options refer to by number («1-сурет», «2-сурет»), shown side by side with captions.
+        /// Empty for ordinary questions.
+        /// </summary>
+        public IReadOnlyList<QuestionFigure> Figures { get; }
+
+        /// <summary>
+        /// "shuffle_options": false when the options name pictures in order («1-сурет», «2-сурет», «екеуінде де»).
+        /// Such options are always shown in data order, whatever the user's setting.
+        /// </summary>
+        public bool ShuffleOptions { get; }
 
         /// <summary>rule_ref points into another document than the PDD text, so «ПДД мәтіні» cannot open it.</summary>
         public bool HasExternalSource => SourceDoc.Length > 0 || RuleRefFormat.IsExternal(RuleRef);
