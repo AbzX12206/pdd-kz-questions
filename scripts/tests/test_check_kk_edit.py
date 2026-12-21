@@ -250,5 +250,73 @@ class Cli(unittest.TestCase):
             self.assertTrue(json.loads(Path(d, "r.json").read_text(encoding="utf-8"))["errors"])
 
 
+class ContentFixesAndBalancing(unittest.TestCase):
+    """0.3.3: reviewed content fixes, decision R2 («жол беріледі» → «рұқсат етіледі»), option-length balancing."""
+
+    def test_listed_content_fix_is_a_warning(self):
+        old = doc(q())
+        new = copy.deepcopy(old)
+        new["questions"][0]["correct"] = 0
+        new["questions"][0]["explanation"] = "Елді мекендерде 50 км/сағ-тан аспайтын жылдамдыққа рұқсат етіледі."
+        errors, _, _ = run(old, new)
+        self.assertTrue(errors)
+        errors, warnings, _ = ck.check(old, new, TERMS, PINS, 0.85, {"obshchie-001": {"correct", "explanation"}})
+        self.assertEqual(errors, [])
+        self.assertTrue(any("content fix" in w for w in warnings))
+
+    def test_content_fix_covers_only_listed_fields(self):
+        old = doc(q())
+        new = copy.deepcopy(old)
+        new["questions"][0]["correct"] = 0
+        errors, _, _ = ck.check(old, new, TERMS, PINS, 0.85, {"obshchie-001": {"explanation"}})
+        self.assertTrue(any("protected field 'correct'" in e for e in errors))
+
+    def test_fixes_table_is_read(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "fixes.md")
+            f.write_text("x\n<!-- FIXES:BEGIN -->\n| id | поля |\n|---|---|\n| znaki-001 | question, options[2] |\n"
+                         "<!-- FIXES:END -->\n", encoding="utf-8")
+            self.assertEqual(ck.load_fixes(f), {"znaki-001": {"question", "options[2]"}})
+            self.assertEqual(ck.load_fixes(Path(d, "missing.md")), {})
+
+    def test_repo_fixes_file_parses(self):
+        fixes = ck.load_fixes()
+        ids = {x["id"] for x in json.loads((SCRIPTS.parent / "data" / "questions.json").read_text(encoding="utf-8"))["questions"]}
+        self.assertTrue(set(fixes) <= ids)
+
+    def test_permitted_sense_swap_is_a_warning(self):
+        old = doc(q(question="Бұл жерде аялдауға жол беріле ме?", options=["Иә", "Жоқ", "Тек күндіз"], correct=0))
+        new = copy.deepcopy(old)
+        new["questions"][0]["question"] = "Бұл жерде аялдауға рұқсат етіле ме?"
+        errors, warnings, _ = run(old, new)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("рұқсат ет" in w for w in warnings))
+
+    def test_give_way_lost_without_swap_is_an_error(self):
+        old = doc(q(question="Жүргізуші жаяу жүргіншіге жол бере ме?", options=["Иә", "Жоқ", "Тек күндіз"], correct=0))
+        new = copy.deepcopy(old)
+        new["questions"][0]["question"] = "Жүргізуші жаяу жүргіншіні өткізе ме?"
+        errors, _, _ = run(old, new)
+        self.assertTrue(any("жол бер" in e for e in errors))
+
+    def test_balancing_wrong_option_is_quiet(self):
+        opts = ["Жоқ", "Иә, егер жол бос болса және жүргізуші барлық қауіпсіздік шараларын сақтаса", "Тек күндіз"]
+        old = doc(q(question="Жол жиегімен жүруге бола ма?", options=opts, correct=1))
+        new = copy.deepcopy(old)
+        new["questions"][0]["options"][2] = "Тек күндіз, егер жол жиегі жеткілікті кең болса"
+        errors, warnings, _ = run(old, new)
+        self.assertEqual(errors, [])
+        self.assertFalse(any("grew" in w for w in warnings))
+
+    def test_wrong_option_longer_than_correct_warns(self):
+        opts = ["Жоқ", "Иә, жол бос болса", "Тек күндіз"]
+        old = doc(q(question="Жол жиегімен жүруге бола ма?", options=opts, correct=1))
+        new = copy.deepcopy(old)
+        new["questions"][0]["options"][2] = "Тек күндіз, егер жол жиегі жеткілікті кең әрі таза болса"
+        _, warnings, _ = run(old, new)
+        self.assertTrue(any("longer than the correct one" in w for w in warnings))
+
+
 if __name__ == "__main__":
     unittest.main()

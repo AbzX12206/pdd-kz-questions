@@ -14,7 +14,12 @@ Compares an old and a new questions.json and fails (exit code 1) when the edit w
   warnings (manual check)
     - Russian-looking words appeared, or the share of the letters ә ғ қ ң ө ұ ү һ і dropped;
     - a semantic marker (тыйым, рұқсат, емес, тек …) disappeared from a field;
-    - option lengths shifted so that the correct option stands out.
+    - option lengths shifted so that the correct option stands out, or a wrong option grew past the correct one;
+    - «жол бер…» in the sense "is permitted" was replaced with «рұқсат ет…» (decision R2, docs/KK_STYLE_GUIDE.md).
+
+Content fixes listed in docs/KK_CONTENT_FIXES.md (between <!-- FIXES:BEGIN --> and <!-- FIXES:END -->,
+one row "| id | field, field |") are allowed: for those fields the errors above become warnings, so that
+a reviewed fix of a question, an option, the correct answer, rule_ref or status can pass the check.
 
 Usage:
   python scripts/check_kk_edit.py --old OLD.json --new data/questions.json
@@ -38,6 +43,7 @@ from similarity import key_text  # noqa: E402
 
 TEXT_FIELDS = ("question", "options", "explanation")
 STYLE_GUIDE = ROOT / "docs" / "KK_STYLE_GUIDE.md"
+CONTENT_FIXES = ROOT / "docs" / "KK_CONTENT_FIXES.md"
 DATA_CONFIG_CS = ROOT / "app" / "src" / "PddTest.Core" / "Questions" / "DataConfig.cs"
 MAX_QUESTION_GROWTH = 0.25
 WORD = r"[\wәғқңөұүһіӘҒҚҢӨҰҮҺІ]"
@@ -148,6 +154,27 @@ def load_terms(path: Path = STYLE_GUIDE):
     return terms
 
 
+# A term stem that may give way to another wording: «жол беріледі» used for "is permitted" becomes
+# «рұқсат етіледі» (decision R2); the yielding sense «жол беру» stays. Reported as a warning to check by hand.
+TERM_SWAPS = {"жол бер": ["рұқсат ет"]}
+
+
+def load_fixes(path: Path = CONTENT_FIXES):
+    """{id: {field, …}} from the table between <!-- FIXES:BEGIN --> and <!-- FIXES:END -->."""
+    if not path.exists():
+        return {}
+    m = re.search(r"<!-- FIXES:BEGIN -->(.*?)<!-- FIXES:END -->", path.read_text(encoding="utf-8"), re.S)
+    if not m:
+        return {}
+    out = {}
+    for line in m.group(1).splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 2 or not re.fullmatch(r"[a-z_]+-\d+", cells[0]):
+            continue
+        out.setdefault(cells[0], set()).update(f.strip() for f in cells[1].split(",") if f.strip())
+    return out
+
+
 SEMANTIC_MARKERS = ["тыйым", "рұқсат", "міндет", "тек", "ғана", "емес", "жоқ", "кемінде", "асп", "дейін",
                     "кейін", "бұрын", "алдын", "басқа", "барлық", "ешқандай", "кез келген", "немесе", "және"]
 
@@ -241,8 +268,9 @@ def ratio(a: str, b: str) -> float:
     return SequenceMatcher(None, a.lower(), b.lower(), autojunk=False).ratio()
 
 
-def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85):
+def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85, fixes=None):
     errors, warnings = [], []
+    fixes = fixes or {}
     old_meta = {k: v for k, v in old_doc.items() if k != "questions"}
     new_meta = {k: v for k, v in new_doc.items() if k != "questions"}
     if old_meta != new_meta:
@@ -254,11 +282,19 @@ def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85):
     changed = []
     for old, new in zip(old_qs, new_qs):
         qid = old["id"]
+        fixed = fixes.get(qid, set())
+
+        def err(field, msg):
+            # a field listed in KK_CONTENT_FIXES.md: reviewed content fix, report but do not fail
+            if field in fixed or (field.startswith("options[") and "options" in fixed):
+                warnings.append(f"{msg} [content fix, KK_CONTENT_FIXES.md]")
+            else:
+                errors.append(msg)
         for k in sorted(set(old) | set(new)):
             if k in TEXT_FIELDS:
                 continue
             if old.get(k) != new.get(k):
-                errors.append(f"{qid}: protected field '{k}' changed ({old.get(k)!r} → {new.get(k)!r})")
+                err(k, f"{qid}: protected field '{k}' changed ({old.get(k)!r} → {new.get(k)!r})")
         oo, no = old.get("options", []), new.get("options", [])
         if len(oo) != len(no):
             errors.append(f"{qid}: number of options changed ({len(oo)} → {len(no)})")
@@ -281,16 +317,22 @@ def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85):
                 continue
             nb, na = numbers(before), numbers(after)
             if nb != na:
-                errors.append(f"{qid}: {name}: numbers/units changed {sorted((nb - na).elements())} → {sorted((na - nb).elements())}")
+                err(name, f"{qid}: {name}: numbers/units changed {sorted((nb - na).elements())} → {sorted((na - nb).elements())}")
             wb, wa = number_words(before), number_words(after)
             if wb != wa:
-                errors.append(f"{qid}: {name}: number words changed {sorted((wb - wa).elements())} → {sorted((wa - wb).elements())}")
+                err(name, f"{qid}: {name}: number words changed {sorted((wb - wa).elements())} → {sorted((wa - wb).elements())}")
             for t in terms:
                 if t["re"].search(before) and not t["re"].search(after):
-                    errors.append(f"{qid}: {name}: term «{t['term']}» (stem «{t['stem']}») is missing after the edit")
+                    swaps = [w for w in TERM_SWAPS.get(t["stem"], [])
+                             if len(word_regex(w).findall(after)) > len(word_regex(w).findall(before))]
+                    if swaps:
+                        warnings.append(f"{qid}: {name}: «{t['stem']}…» replaced with «{swaps[0]}…»; check that it meant "
+                                        f"'is permitted', not 'give way'")
+                    else:
+                        err(name, f"{qid}: {name}: term «{t['term']}» (stem «{t['stem']}») is missing after the edit")
                 for word, rx in t["avoid"]:
                     if rx.search(after) and not rx.search(before):
-                        errors.append(f"{qid}: {name}: «{word}» used instead of the term «{t['term']}»")
+                        err(name, f"{qid}: {name}: «{word}» used instead of the term «{t['term']}»")
             for marker in SEMANTIC_MARKERS:
                 rx = word_regex(marker)
                 if rx.search(before) and not rx.search(after):
@@ -310,7 +352,7 @@ def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85):
         # verbosity
         lq_old, lq_new = len(old.get("question", "")), len(new.get("question", ""))
         if lq_old and lq_new > lq_old * (1 + MAX_QUESTION_GROWTH):
-            errors.append(f"{qid}: question grew by {lq_new / lq_old - 1:.0%} ({lq_old} → {lq_new} characters), max {MAX_QUESTION_GROWTH:.0%}")
+            err("question", f"{qid}: question grew by {lq_new / lq_old - 1:.0%} ({lq_old} → {lq_new} characters), max {MAX_QUESTION_GROWTH:.0%}")
         # the correct option should not start to stand out by length
         c = old.get("correct", 0)
         if 0 <= c < len(no) and len(no) > 1:
@@ -321,8 +363,10 @@ def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85):
             if stands_out(no) and not stands_out(oo):
                 warnings.append(f"{qid}: the correct option is now much longer than the others")
             for i, (a, b) in enumerate(zip(oo, no)):
-                if i != c and len(a) >= 10 and len(b) > 1.5 * len(a):
-                    warnings.append(f"{qid}: wrong option options[{i}] grew by {len(b) / len(a) - 1:.0%}")
+                # lengthening a wrong option towards the correct one is fine (balancing); past it, check by hand
+                if i != c and len(a) >= 10 and len(b) > 1.5 * len(a) and len(b) > len(no[c]):
+                    warnings.append(f"{qid}: wrong option options[{i}] grew by {len(b) / len(a) - 1:.0%} "
+                                    f"and is now longer than the correct one")
     # near-duplicates that appeared through the edit
     if changed:
         old_key = {q["id"]: key_text(q) for q in old_qs}
@@ -366,6 +410,7 @@ def main(argv=None):
     src.add_argument("--base", help="git revision whose data/questions.json is the old file")
     ap.add_argument("--new", default=str(ROOT / "data" / "questions.json"))
     ap.add_argument("--style-guide", default=str(STYLE_GUIDE))
+    ap.add_argument("--fixes", default=str(CONTENT_FIXES), help="content fixes allowed (docs/KK_CONTENT_FIXES.md)")
     ap.add_argument("--json", help="write the report to this file")
     ap.add_argument("-q", "--quiet", action="store_true", help="do not list warnings")
     args = ap.parse_args(argv)
@@ -373,7 +418,7 @@ def main(argv=None):
     old_doc = load_doc(args.old, args.base)
     new_doc = load_doc(args.new, None)
     errors, warnings, changed = check(old_doc, new_doc, load_terms(Path(args.style_guide)), load_pins(cfg),
-                                      cfg.get("similarity_threshold", 0.85))
+                                      cfg.get("similarity_threshold", 0.85), load_fixes(Path(args.fixes)))
     if args.json:
         Path(args.json).write_text(json.dumps({"changed": changed, "errors": errors, "warnings": warnings},
                                               ensure_ascii=False, indent=2), encoding="utf-8")
