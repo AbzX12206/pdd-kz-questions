@@ -94,9 +94,12 @@ def check_schema(value, node, path, errors):
 
 
 def scene_hash(scene: dict, question: dict) -> str:
+    """sha256 of the scene (without the review keys), the question text, options, answer and the rendered SVG."""
     body = {k: v for k, v in scene.items() if k not in REVIEW_KEYS}
     q = {k: question.get(k) for k in ("id", "question", "options", "correct")}
-    data = json.dumps({"scene": body, "question": q}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    import render  # the picture itself is part of what was checked: a change in the generator needs a new check
+    svg = hashlib.sha256(render.render(scene).encode("utf-8")).hexdigest()
+    data = json.dumps({"scene": body, "question": q, "svg": svg}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
@@ -119,6 +122,40 @@ def _overlaps(scene: dict) -> list[str]:
             a, b = boxes[i], boxes[j]
             if a[0] < b[2] - 0.2 and b[0] < a[2] - 0.2 and a[1] < b[3] - 0.2 and b[1] < a[3] - 0.2:
                 out.append(f"vehicles[{i}] and vehicles[{j}] overlap")
+    return out
+
+
+def _picture_overlaps(scene: dict) -> list[str]:
+    """Signs and traffic lights must not cover each other; vehicles, signs and lights must be inside the picture."""
+    import render
+    L = render.Layout(scene["road"])
+    items = []
+    for i, s in enumerate(scene.get("signs") or []):
+        if s["arm"] in L.arms:
+            items.append((f"signs[{i}]", render.picture_box(render.sign_centre(L, s), render.sign_extent(s))))
+    for i, lt in enumerate(scene.get("lights") or []):
+        if lt["arm"] in L.arms:
+            items.append((f"lights[{i}]", render.picture_box(render.light_centre(L, lt), render.light_extent(lt))))
+    for i, v in enumerate(scene.get("vehicles") or []):
+        if v["arm"] in L.arms:
+            # a long vehicle may come in from the edge: its centre and its front must be in the picture
+            (cx, cy), heading, _ = render.vehicle_pose(L, v)
+            length, _ = render.SIZE[v["kind"]]
+            u = render.U[heading]
+            fx, fy = cx + u[0] * length / 2, cy + u[1] * length / 2
+            items.append((f"vehicles[{i}]", (min(cx, fx), min(cy, fy), max(cx, fx), max(cy, fy))))
+    view = scene.get("view") or {}
+    w = float(view.get("width", 44))
+    c = view.get("center", [0, 0])
+    frame = (c[0] - w / 2, c[1] - w * 0.3125, c[0] + w / 2, c[1] + w * 0.3125)
+    out = [f"{n} is not fully inside the picture (move it or set view.center / view.width)"
+           for n, b in items if b[0] < frame[0] or b[1] < frame[1] or b[2] > frame[2] or b[3] > frame[3]]
+    items = [it for it in items if not it[0].startswith("vehicles")]
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            (na, a), (nb, b) = items[i], items[j]
+            if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                out.append(f"{na} and {nb} overlap (move the sign with dist)")
     return out
 
 
@@ -207,6 +244,8 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
 
     if not errors and t != "roundabout":
         errors += _overlaps(scene)
+    if not errors and t != "roundabout":
+        errors += _picture_overlaps(scene)
 
     lights = scene.get("lights") or []
     if len({x["arm"] for x in lights}) != len(lights):
