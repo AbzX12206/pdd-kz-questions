@@ -151,6 +151,12 @@ def _picture_overlaps(scene: dict) -> list[str]:
     w = float(view.get("width", 44))
     c = view.get("center", [0, 0])
     frame = (c[0] - w / 2, c[1] - w * 0.3125, c[0] + w / 2, c[1] + w * 0.3125)
+    ctl = scene.get("controller") or {}
+    if ctl.get("panel"):
+        # the pose panel covers the left PANEL_W px; the controller on the road must stay visible too
+        import controller
+        frame = (frame[0] + controller.PANEL_W * w / 440, frame[1], frame[2], frame[3])
+        items.append(("controller", (-2.0, -2.0, 2.0, 2.0)))
     out = [f"{n} is not fully inside the picture (move it or set view.center / view.width)"
            for n, b in items if b[0] < frame[0] or b[1] < frame[1] or b[2] > frame[2] or b[3] > frame[3]]
     items = [it for it in items if not it[0].startswith("vehicles")]
@@ -295,6 +301,20 @@ def check_closeup(c: dict) -> list[str]:
     return errors
 
 
+def check_tram_turns(road: dict) -> list[str]:
+    errors = []
+    opp = {"N": "S", "S": "N", "E": "W", "W": "E"}
+    for a, b in road.get("tram_turns") or []:
+        for arm in (a, b):
+            if not (road["arms"].get(arm) or {}).get("tram"):
+                errors.append(f"tram_turns {a}->{b}: arm {arm} has no tram tracks")
+        if a == b or opp[a] == b:
+            errors.append(f"tram_turns {a}->{b}: a turn goes to a side arm")
+    if road.get("tram_turns") and road["type"] == "roundabout":
+        errors.append("tram_turns: not at a roundabout")
+    return errors
+
+
 def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     errors: list[str] = []
     check_schema(scene, SCHEMA, "scene", errors)
@@ -412,6 +432,7 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
         errors += _overlaps(scene)
     if not errors and t != "roundabout":
         errors += _picture_overlaps(scene)
+        errors += check_tram_turns(scene["road"])
 
     lights = scene.get("lights") or []
     if len({x["arm"] for x in lights}) != len(lights):
