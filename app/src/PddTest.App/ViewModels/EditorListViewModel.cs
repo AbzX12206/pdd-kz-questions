@@ -151,7 +151,7 @@ namespace PddTest.App.ViewModels
                 ? m.All.Questions
                 : _search!.Search(Query, null, int.MaxValue);
             var conflicts = new HashSet<string>(m.Conflicts.Select(c => c.Id), StringComparer.Ordinal);
-            var withMedia = _state.QuestionsWithMedia;
+            var withMedia = _state.QuestionsWithPicture;
             var rows = new List<EditorRow>();
             foreach (var q in source)
             {

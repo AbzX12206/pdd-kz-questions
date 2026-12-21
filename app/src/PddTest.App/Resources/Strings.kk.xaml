@@ -437,6 +437,8 @@
     <sys:String x:Key="S.Quiz.Prev" xml:space="preserve">Алдыңғы</sys:String>
     <sys:String x:Key="S.Quiz.PrevTip" xml:space="preserve">Алдыңғы сұрақ (←)</sys:String>
     <sys:String x:Key="S.Quiz.RuleRef" xml:space="preserve">Ереже: {0}</sys:String>
+    <sys:String x:Key="S.Quiz.Scene" xml:space="preserve">Жол жағдайының сызбасы</sys:String>
+    <sys:String x:Key="S.Quiz.SceneTip" xml:space="preserve">Жол жағдайының сызбасы (үстінен көрініс). Сұрақтың мәтіні бойынша салынған.</sys:String>
     <sys:String x:Key="S.Quiz.SourceRef" xml:space="preserve">Дереккөз: {0}</sys:String>
     <sys:String x:Key="S.Quiz.TimeLeft" xml:space="preserve">Қалған уақыт: {0}</sys:String>
     <sys:String x:Key="S.Quiz.Wrong" xml:space="preserve">Қате</sys:String>

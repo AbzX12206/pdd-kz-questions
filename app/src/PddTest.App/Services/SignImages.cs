@@ -43,6 +43,18 @@ namespace PddTest.App.Services
             }
         }
 
+        /// <summary>A drawn SVG of the data folder (a scene of a road situation), cached like sign pictures.</summary>
+        public ImageSource? GetSvg(string relative)
+        {
+            lock (_cache)
+            {
+                if (_cache.TryGetValue(relative, out var img)) return img;
+                img = Load(relative, "svg");
+                _cache[relative] = img;
+                return img;
+            }
+        }
+
         private ImageSource? Load(string relative, string? format)
         {
             try
