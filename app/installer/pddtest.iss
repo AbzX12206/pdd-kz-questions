@@ -19,6 +19,12 @@
   #define OutputName "PddTest-" + AppVersion + "-win-" + Arch + "-setup"
 #endif
 
+; VersionInfoVersion takes numbers only: 0.5.0-pre1 -> 0.5.0.
+#if Pos("-", AppVersion) > 0
+  #define FileVersion Copy(AppVersion, 1, Pos("-", AppVersion) - 1)
+#else
+  #define FileVersion AppVersion
+#endif
 #define AppName "ПДД тест"
 #define AppExe "PddTest.exe"
 ; Official offline installer of .NET Framework 4.8 (put it next to the setup file if the computer has no .NET 4.8).
@@ -30,7 +36,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppName}
-VersionInfoVersion={#AppVersion}
+VersionInfoVersion={#FileVersion}
 DefaultDirName={autopf}\PDDTest
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
