@@ -4,7 +4,7 @@
   "pdd_edition": "2026-11-03",
   "source_url": "https://adilet.zan.kz/kaz/docs/V2300033003",
   "license": "CC BY-SA 4.0",
-  "count": 1453,
+  "count": 1483,
   "questions": [
     {
       "id": "obshchie-001",
@@ -1549,6 +1549,195 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "obshchie-058",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Бөлу жолағы – жүру бөліктерін бөлетін конструкциялық бөлінген элемент. Суреттердің қайсысында бөлу жолағы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөліктерінің арасында бордюрмен шектелген газон жолағы бар, ол – бөлу жолағы. 2-суретте қарама-қарсы ағындар тек 1.3 қос тұтас сызығымен бөлінген: таңба конструкциялық элемент емес.",
+      "rule_ref": "п. 2 11)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-059",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол жиегі жолдың жүру бөлігімен тікелей қосылады. Суреттердің қайсысында жол жиегі көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінің екі жағында оған тікелей жанасатын қиыршық тас жолақтары – жол жиектері бар. 2-суретте жүру бөлігінің жанында бордюр мен тротуар ғана бар.",
+      "rule_ref": "п. 2 26)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-060",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Қай суреттерде жолдың жүру бөлігіне тікелей қосылатын жол жиегі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "2 және 3-сурет",
+        "Үшеуінде де"
+      ],
+      "correct": 3,
+      "explanation": "Жол жиегі – жүру бөлігіне тікелей қосылатын жол элементі: 2-суретте ол екі жақта, 3-суретте бір жақта бар. 1-суретте жүру бөлігінің екі жағында да тротуар орналасқан.",
+      "rule_ref": "п. 2 26)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-061",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол жиегі жүру бөлігімен тікелей қосылатын жол элементі. Суреттердің қайсысында жол жиегі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 3,
+      "explanation": "Екі суретте де жүру бөліктерінің шетінде бордюр мен тротуар бар, ал оларға тікелей жанасатын жол жиегі жоқ. 2-суреттегі бордюр жолағы – жүру бөліктерінің арасындағы бөлу жолағы, жол жиегі емес.",
+      "rule_ref": "п. 2 26); п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-062",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол ұғымына жүру бөліктерімен қатар трамвай жолдары да кіреді. Қай суретте трамвай жолдары жолдың құрамында көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте трамвай жолдары екі жүру бөлігінің арасында, жолдың құрамында өтеді, онда трамвай тұр. 2-суретте жүру бөліктерінің арасында газон ғана бар, трамвай жолдары жоқ.",
+      "rule_ref": "п. 2 24)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-063",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Жол бірнеше жүру бөлігін қамтуы мүмкін. Суреттердің қайсысында жүру бөліктерінің саны екіден көп?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте үш жүру бөлігі бар: ортадағысы және оның екі жағындағы бөлу жолақтарымен бөлінген екі жүру бөлігі. 1-суретте газонмен бөлінген екі жүру бөлігі ғана бар.",
+      "rule_ref": "п. 2 24); п. 2 11)",
+      "difficulty": 3,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "obshchie-064",
+      "topic": "obshchie",
+      "qtype": "norm",
+      "question": "Бөлу жолағы бар сурет қайсы?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 3,
+      "explanation": "1-суретте қарама-қарсы ағындар тек 1.3 қос тұтас сызығымен бөлінген, 2-суретте бір бағытты жүру бөлігінің жолақтары 1.5 үзік сызықтарымен бөлінген. Бөлу жолағы – конструкциялық бөлінген элемент, таңба оны алмастырмайды, сондықтан ол суреттердің ешқайсысында жоқ.",
+      "rule_ref": "п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     },
     {
       "id": "voditel-001",
@@ -5158,6 +5347,86 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "peshekhody_passazhiry-060",
+      "topic": "peshekhody_passazhiry",
+      "qtype": "norm",
+      "question": "Тротуар жүру бөлігіне қосылған немесе одан газонмен бөлінген болуы мүмкін. Қай суретте тротуар бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "1-суретте тротуарлар жүру бөлігіне бордюр арқылы қосылған, 2-суретте олар жүру бөлігінен газонмен бөлінген. Анықтама бойынша екеуі де – тротуар.",
+      "rule_ref": "п. 2 59)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "peshekhody_passazhiry-061",
+      "topic": "peshekhody_passazhiry",
+      "qtype": "norm",
+      "question": "Жаяу жүргіншінің жүруіне арналған жол бөлігі – тротуар – қай суретте көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте жүру бөлігінің екі жағында тақтайша төселген тротуарлар бар. 1-суретте жаяу жүргінші жол жиегімен жүр: жол жиегі тротуар емес.",
+      "rule_ref": "п. 2 59); п. 2 26)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "peshekhody_passazhiry-062",
+      "topic": "peshekhody_passazhiry",
+      "qtype": "norm",
+      "question": "Қай суретте тротуар жүру бөлігінен газонмен бөлінген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте тротуар мен жүру бөлігінің арасында газон жолағы бар. 2-суретте тротуар жүру бөлігіне тікелей қосылған, газон тротуардың сыртында орналасқан.",
+      "rule_ref": "п. 2 59); п. 2 16)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     },
     {
       "id": "svetofor-001",
@@ -12279,6 +12548,193 @@
       "native_reviewed": false
     },
     {
+      "id": "raspolozhenie-064",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Қай суреттерде қарама-қарсы бағыттағы жүру бөліктері жүруге арналмаған конструкциялық элементпен – бөлу жолағымен бөлінген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "1 және 2-сурет",
+        "Үшеуінде де"
+      ],
+      "correct": 3,
+      "explanation": "Бөлу жолағы – жолдың жүру бөліктерін бөлетін конструкциялық бөлінген элемент: 1-суреттегі тосқауылы бар жолақ та, 2-суреттегі бордюрмен шектелген жолақ та осындай элемент. 3-суретте ағындар тек 1.3 таңбасымен бөлінген, ол бөлу жолағы емес.",
+      "rule_ref": "п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-065",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Жол бір немесе бірнеше жүру бөлігін қамтиды. Қай суретте жолдың екі жүру бөлігі көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте екі жүру бөлігі бөлу жолағымен (газонмен) бөлінген. 1-суретте бір ғана жүру бөлігі бар: 1.3 қос тұтас сызығы қарама-қарсы ағындарды бөледі, бірақ жүру бөлігін екіге бөлмейді.",
+      "rule_ref": "п. 2 24); п. 2 11)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-066",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Жүру жолағы – автомобильдің бір қатарда жүруіне жетерлік ені бар ұзына бойғы жолақ. Жүру бөлігінде төрт жүру жолағы бар сурет қайсы?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте ұзына бойғы таңбалар жүру бөлігін төрт жолаққа бөледі: әр бағытта екеуден. 2-суретте үш жолақ бар: оңтүстікке екеу, солтүстікке біреу.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-067",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Қай суретте бір бағытта жүру үшін үш жүру жолағы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте барлық үш жолақ бір бағытқа арналған. 1-суретте әр жүру бөлігінде бір бағытқа екі жолақтан, 3-суретте бір бағытқа екі, қарсы бағытқа бір жолақ бар.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-068",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Суреттердің қайсысында жүру бөлігі екі жүру жолағынан тұрады?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінде екі жолақ бар: әр бағытқа біреуден. 2-суретте үш жолақ, 3-суретте төрт жолақ бар.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-069",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Қай суретте жүру бөлігінде үш жүру жолағы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "1-суретте жүру бөлігі үш жолаққа бөлінген: бір жолақ оңтүстікке, екеуі солтүстікке. 2-суретте бір бағыттағы жүру бөлігінде де үш жолақ бар, сондықтан жауап – екеуінде де.",
+      "rule_ref": "п. 2 38)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "raspolozhenie-070",
+      "topic": "raspolozhenie",
+      "qtype": "norm",
+      "question": "Жолдың жүру бөлігінің шеті таңбалау сызығымен айқындалуы мүмкін. Қай суретте жүру бөлігінің шеті таңба сызығымен көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінің екі шетінде тұтас сызық жүргізілген, шеті осы сызықпен айқындалады. 2-суретте шет сызығы жоқ, жүру бөлігінің шеті жол жабынының бордюрмен шектелген жиегі бойынша айқындалады.",
+      "rule_ref": "п. 2 37); 2-қосымша, 1.1",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
       "id": "skorost-001",
       "topic": "skorost",
       "qtype": "norm",
@@ -17495,6 +17951,85 @@
       "native_reviewed": false
     },
     {
+      "id": "ostanovka-075",
+      "topic": "ostanovka",
+      "qtype": "norm",
+      "question": "Маршруттық көлік құралдарының аялдамасы 1.17 таңбасымен белгіленеді. Қай суретте маршруттық көлік құралдарының аялдамасы бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте оң жақ жолақтың шетінде 1.17 сары ирек сызығы, тротуарда күту павильоны және аялдамада тұрған автобус бар. 2-суреттегі 1.23 таңбасы бар жолақ маршруттық көлікке арналған жүру жолағы, аялдама емес.",
+      "rule_ref": "2-қосымша, 1.17; п. 2 47)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "ostanovka-076",
+      "topic": "ostanovka",
+      "qtype": "norm",
+      "question": "Суреттердің қайсысында маршруттық көлік құралдарының аялдамасы 1.17 таңбасымен көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет"
+      ],
+      "correct": 2,
+      "explanation": "3-суретте жолақтың шетінде 1.17 ирек таңбасы мен аялдама павильоны бар. 1-суретте автобус бар, бірақ 1.17 таңбасы да, павильон да жоқ; 2-суретте жаяу жүргіншілер өткелі ғана бар.",
+      "rule_ref": "2-қосымша, 1.17; п. 2 47)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "ostanovka-077",
+      "topic": "ostanovka",
+      "qtype": "norm",
+      "question": "Маршруттық көлік құралы белгіленген аялдама пункттері бар маршрутпен жүреді. Аялдама таңбасы мен павильоны қай суретте бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 2,
+      "explanation": "Екі суретте де жүру бөлігінің оң жақ шетінде 1.17 таңбасы және тротуарда павильон бар: біріншісі екі бағытты жолда, екіншісі бір бағытты жолда. Демек, аялдама екеуінде де көрсетілген.",
+      "rule_ref": "2-қосымша, 1.17; п. 2 47)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
       "id": "perekrestki-001",
       "topic": "perekrestki",
       "qtype": "norm",
@@ -20523,6 +21058,83 @@
       "native_reviewed": false
     },
     {
+      "id": "perekrestki-121",
+      "topic": "perekrestki",
+      "qtype": "norm",
+      "question": "Жол қиылысы – жолдардың бір деңгейде қиылысу, қосылу немесе тармақталу орны. Қай суретте жол қиылысы көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте екі жол бір деңгейде қиылысады – бұл жол қиылысы. 2-суретте жол темір жолмен қиылысады, бұл – теміржол өтпесі, жол қиылысы емес.",
+      "rule_ref": "п. 2 33); п. 2 57)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "figures": [
+        {
+          "label": "1",
+          "kind": "scene",
+          "ref": "perekrestki-121-1"
+        },
+        {
+          "label": "2",
+          "kind": "scene",
+          "ref": "perekrestki-121-2"
+        }
+      ],
+      "shuffle_options": false
+    },
+    {
+      "id": "perekrestki-122",
+      "topic": "perekrestki",
+      "qtype": "norm",
+      "question": "Жолдардың бір деңгейде қосылу немесе қиылысу орны қай суретте?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "1-суретте бір жол екіншісіне бір деңгейде қосылады (Т-тәрізді қиылыс), 2-суретте төрт жол айналма қозғалысты алаңда қиылысады. Екеуі де – жол қиылысы.",
+      "rule_ref": "п. 2 33)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "figures": [
+        {
+          "label": "1",
+          "kind": "scene",
+          "ref": "perekrestki-122-1"
+        },
+        {
+          "label": "2",
+          "kind": "scene",
+          "ref": "perekrestki-122-2"
+        }
+      ],
+      "shuffle_options": false
+    },
+    {
       "id": "perekhody-001",
       "topic": "perekhody",
       "qtype": "situation",
@@ -21735,6 +22347,86 @@
       "native_reviewed": false
     },
     {
+      "id": "perekhody-045",
+      "topic": "perekhody",
+      "qtype": "norm",
+      "question": "Жаяу жүргіншілер өткелі 1.14.1 таңбасымен белгіленген сурет қайсы?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте жүру бөлігінің учаскесі 1.14.1 «зебра» таңбасымен белгіленген, бұл – жаяу жүргіншілер өткелі. 2-суретте таңба да, белгі де жоқ: жаяу жүргінші жолды өткелден тыс кесіп өтіп жатыр.",
+      "rule_ref": "п. 2 20); 2-қосымша, 1.14.1",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "perekhody-046",
+      "topic": "perekhody",
+      "qtype": "norm",
+      "question": "Жаяу жүргіншілер өткелі 5.16.1–5.16.3 белгілерімен және (немесе) 1.14.1–1.14.3 таңбаларымен белгіленеді. Қай суретте 1.14.1 таңбасымен белгіленген өткел бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "Екі суретте де жүру бөліктері 1.14.1 таңбасымен белгіленген: 1-суретте өткел бөлу жолағы арқылы, 2-суретте қарама-қарсы ағындардың арасындағы қауіпсіздік аралы арқылы өтеді. Сондықтан өткел екеуінде де бар.",
+      "rule_ref": "п. 2 20); 2-қосымша, 1.14.1",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "perekhody-047",
+      "topic": "perekhody",
+      "qtype": "norm",
+      "question": "Суреттердің қайсысында жаяу жүргіншілер өткелі таңбамен белгіленген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "3-суретте жүру бөлігі 1.14.1 «зебра» таңбасымен белгіленген. 1-суретте – маршруттық көлік аялдамасының 1.17 таңбасы, 2-суретте – теміржол өтпесі; бұл таңбалар мен элементтер жаяу жүргіншілер өткелін белгілемейді.",
+      "rule_ref": "п. 2 20); 2-қосымша, 1.14.1",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
       "id": "pereezdy-001",
       "topic": "pereezdy",
       "qtype": "norm",
@@ -22712,6 +23404,86 @@
       "native_reviewed": false
     },
     {
+      "id": "pereezdy-037",
+      "topic": "pereezdy",
+      "qtype": "norm",
+      "question": "Теміржол өтпесі – жолдың темір жолдармен бір деңгейде қиылысуы. Қай суретте теміржол өтпесі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте темір жол жолды бір деңгейде кесіп өтеді, бұл – теміржол өтпесі. 1-суретте темір жол жолдың бойымен қоршаудың ар жағында өтеді, жолды қиып өтпейді.",
+      "rule_ref": "п. 2 57)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "pereezdy-038",
+      "topic": "pereezdy",
+      "qtype": "norm",
+      "question": "Суреттердің қайсысында жол темір жолмен бір деңгейде қиылысады?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "3-сурет",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "3-суретте темір жол жолды көлденеңінен бір деңгейде кесіп өтеді – бұл теміржол өтпесі. 1-суретте темір жол жолға параллель, 2-суреттегі рельстер – жолдың бойындағы трамвай жолдары.",
+      "rule_ref": "п. 2 57); п. 2 24)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "pereezdy-039",
+      "topic": "pereezdy",
+      "qtype": "norm",
+      "question": "Бір суретте тосқауылы жабық темір жол, екіншісінде тосқауылсыз темір жол жолды кесіп өтеді. Қай суретте теміржол өтпесі бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "Теміржол өтпесі – жол мен темір жолдың бір деңгейде қиылысуы; тосқауыл оның анықтамасына кірмейді. Екі суретте де темір жол жолды бір деңгейде кесіп өтеді, сондықтан өтпе екеуінде де бар.",
+      "rule_ref": "п. 2 57)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
       "id": "avtomagistrali-001",
       "topic": "avtomagistrali",
       "qtype": "sign",
@@ -23649,6 +24421,32 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "avtomagistrali-035",
+      "topic": "avtomagistrali",
+      "qtype": "norm",
+      "question": "Автомагистральда әртүрлі бағытта жүру үшін бөлу жолағымен бөлінген бөлек жүру бөліктері болады. Жолдың осы ерекшелігі қай суретте көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте әр бағыттың өз жүру бөлігі бар, олардың арасында тосқауылы бар бөлу жолағы орналасқан. 2-суретте екі бағыт бір жүру бөлігінде, тек 1.3 таңбасымен бөлінген.",
+      "rule_ref": "п. 2 1); п. 2 11)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     },
     {
       "id": "zhilye_zony-001",
@@ -35064,6 +35862,33 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "razmetka-079",
+      "topic": "razmetka",
+      "qtype": "norm",
+      "question": "1.23 таңбасы маршруттық көлік құралдарына арналған арнайы жолақты көрсетеді. Мұндай жолақ қай суретте бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте оң жақ жолақта 1.23 таңбасы («А» әрпі) салынған және ол тұтас сызықпен бөлінген. 1-суретте оң жақ жолақта тек аялдаманың 1.17 таңбасы бар, арнайы жолақ белгіленбеген.",
+      "rule_ref": "2-қосымша, 1.23",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     },
     {
       "id": "dtp_pomosch-001",

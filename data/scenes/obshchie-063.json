@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "question": "obshchie-063",
+  "scene_check": "Ответ 2: три проезжие части только на 2.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Две проезжие части по 2 полосы, между ними газон (разделительная полоса). Тротуары.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ]
+          },
+          {
+            "kind": "median",
+            "style": "grass"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Три проезжие части: слева одна полоса на юг, затем газонная разделительная полоса, в центре проезжая часть 1+1, газонная разделительная полоса, справа одна полоса на север. Тротуары по краям.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S"
+            ]
+          },
+          {
+            "kind": "median",
+            "style": "grass",
+            "width": 2.0
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "median",
+            "style": "grass",
+            "width": 2.0
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "25cacbdd03e81d195b56233a37a61f581320785234a6cff38c92d09a9ef7efdc",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 24); п. 2 11) сверено с рисунком, верный ответ однозначен."
+}

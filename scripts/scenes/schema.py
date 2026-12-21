@@ -5,7 +5,10 @@ minItems, maxItems, uniqueItems, minimum, maximum, minLength, pattern, $ref (#/d
 Unknown keywords in the schema file make the check fail, so the schema cannot silently promise more.
 
 Rules (semantic):
-- file name = question id; the question exists; schema_version 1;
+- file name = question id (a figure scene: <question id>-<figure>); the question exists; schema_version 1;
+- exactly one of road, section (a figure: the question lists it in figures), panels (labels 1..n in order;
+  the question has shuffle_options false and no figures); strips, stops, vehicles and pedestrians of a
+  section refer to existing strips of the right kind; vehicles inside their panel and not overlapping;
 - arms match the road type (cross 4, tee 3, straight 2 opposite, roundabout 3-4); main arms exist;
 - vehicles: their arm exists; lane within the lanes; the target of the move exists and has lanes out;
   trams only on arms with tram tracks and only straight; no moves on a roundabout; at most one "you";
@@ -159,17 +162,141 @@ def _picture_overlaps(scene: dict) -> list[str]:
     return out
 
 
+def check_sections(scene: dict, q: dict) -> list[str]:
+    """Rules for section and panels scenes (scripts/scenes/section.py)."""
+    import section as sec_mod
+    errors = []
+    if "panels" in scene:
+        labels = [p["label"] for p in scene["panels"]]
+        if labels != [str(k + 1) for k in range(len(labels))]:
+            errors.append(f"panel labels must be 1..{len(labels)} in order")
+        if q.get("shuffle_options", True) is not False:
+            errors.append("a question with panels needs shuffle_options false (its options name the panels)")
+        if q.get("figures"):
+            errors.append("a question has panels or figures, not both")
+        secs = [(f"panels[{i}].section", p["section"]) for i, p in enumerate(scene["panels"])]
+    else:
+        secs = [("section", scene["section"])]
+    for path, sec in secs:
+        strips = sec["strips"]
+        n = len(strips)
+
+        def strip(i, what):
+            if i >= n:
+                errors.append(f"{path}.{what}: strip {i} does not exist")
+                return None
+            return strips[i]
+
+        for i, s in enumerate(strips):
+            k = s["kind"]
+            p = f"{path}.strips[{i}]"
+            if k == "carriageway":
+                if "width" in s or "lanes" not in s:
+                    errors.append(f"{p}: a carriageway has lanes and no width")
+                if "island" in s and len({sec_mod.lane_spec(c)[0] for c in s.get("lanes", [])}) < 2:
+                    errors.append(f"{p}: an island needs both directions")
+                dirs = [sec_mod.lane_spec(c)[0] for c in s.get("lanes", [])]
+                if (len(dirs) >= 4 and len(set(dirs)) == 2 and "island" not in s
+                        and s.get("center_line", "solid") != "double"):
+                    errors.append(f"{p}: four or more lanes with both directions need center_line double (1.3)")
+                if any(a == "N" and b == "S" for a, b in zip(dirs, dirs[1:])):
+                    errors.append(f"{p}: lanes to the south come first (traffic keeps to the right)")
+                for key in ("style", "bed"):
+                    if key in s:
+                        errors.append(f"{p}: {key} is not for a carriageway")
+            else:
+                for key in ("lanes", "center_line", "lane_line", "edge_lines", "island", "arrows"):
+                    if key in s:
+                        errors.append(f"{p}: {key} is only for a carriageway")
+                if "style" in s and k != "median":
+                    errors.append(f"{p}: style is only for a median")
+                if "bed" in s and k != "tram":
+                    errors.append(f"{p}: bed is only for tram tracks")
+            if k == "sidewalk" and i > 0 and strips[i - 1]["kind"] == "sidewalk":
+                errors.append(f"{p}: two sidewalks side by side")
+        st = sec.get("stop")
+        if st:
+            s = strip(st["strip"], "stop")
+            if s is not None and s["kind"] != "carriageway":
+                errors.append(f"{path}.stop: strip {st['strip']} is not a carriageway")
+            elif s is not None and st.get("shelter", True):
+                j = st["strip"] + (1 if st.get("side", "right") == "right" else -1)
+                if not (0 <= j < n and strips[j]["kind"] == "sidewalk"):
+                    errors.append(f"{path}.stop: the shelter needs a sidewalk next to the stop lane")
+        if sec.get("crosswalk") and not any(s["kind"] == "carriageway" for s in strips):
+            errors.append(f"{path}.crosswalk: no carriageway")
+        rc = sec.get("railway_crossing")
+        if rc and rc.get("barrier", "none") != "none" and abs(float(rc.get("at", 0))) > 1.5:
+            errors.append(f"{path}.railway_crossing: with barriers keep at within 1.5 m of the middle")
+        for i, v in enumerate(sec.get("vehicles") or []):
+            p = f"{path}.vehicles[{i}]"
+            s = strip(v["strip"], f"vehicles[{i}]")
+            if s is None:
+                continue
+            k = s["kind"]
+            if k == "carriageway":
+                if "heading" in s or "heading" in v:
+                    errors.append(f"{p}: on a carriageway the lane gives the heading")
+                if int(v.get("lane", 1)) > len(s["lanes"]):
+                    errors.append(f"{p}: lane {v.get('lane', 1)} does not exist")
+                elif v["kind"] == "tram":
+                    errors.append(f"{p}: a tram goes on tram tracks")
+            elif k == "tram":
+                if v["kind"] != "tram":
+                    errors.append(f"{p}: only a tram on tram tracks")
+            elif k == "bike_path":
+                if v["kind"] != "bicycle":
+                    errors.append(f"{p}: only a bicycle on a cycle path")
+            else:
+                errors.append(f"{p}: vehicles stand on carriageways, tram tracks or cycle paths")
+        for i, pd in enumerate(sec.get("pedestrians") or []):
+            strip(pd["strip"], f"pedestrians[{i}]")
+    if not errors:
+        for pi, vi, b, frame in sec_mod.vehicle_boxes(scene):
+            if b[0] < frame[0] or b[1] < frame[1] + 0.5 or b[2] > frame[2] or b[3] > frame[3] - 0.5:
+                errors.append(f"section {pi}: vehicles[{vi}] is not fully inside its panel")
+        boxes = sec_mod.vehicle_boxes(scene)
+        for a in range(len(boxes)):
+            for c in range(a + 1, len(boxes)):
+                (pa, va, ba, _), (pc, vc, bc, _) = boxes[a], boxes[c]
+                if pa == pc and ba[0] < bc[2] - 0.2 and bc[0] < ba[2] - 0.2 and ba[1] < bc[3] - 0.2 and bc[1] < ba[3] - 0.2:
+                    errors.append(f"section {pa}: vehicles[{va}] and vehicles[{vc}] overlap")
+    return errors
+
+
 def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     errors: list[str] = []
     check_schema(scene, SCHEMA, "scene", errors)
     if errors:
         return errors
     qid = scene["question"]
-    if name != qid:
-        errors.append(f"file name {name} differs from question {qid}")
+    fig = scene.get("figure")
+    want = f"{qid}-{fig}" if fig else qid
+    if name != want:
+        errors.append(f"file name {name} differs from {want} (question id, and -N for figure N)")
     q = questions.get(qid)
     if q is None:
         return errors + [f"question {qid} not found"]
+    kinds = [k for k in ("road", "section", "panels") if k in scene]
+    if len(kinds) != 1:
+        return errors + ["a scene has exactly one of road, section, panels"]
+    if fig and kinds[0] == "panels":
+        errors.append("a figure scene is one picture: road or section, not panels")
+    if "section" in scene and not fig:
+        errors.append("a section scene is a figure of its question: set figure")
+    if fig:
+        refs = [x for x in q.get("figures") or [] if x.get("label") == fig]
+        if not refs or refs[0].get("kind") != "scene" or refs[0].get("ref") != name:
+            errors.append(f"question {qid} has no figure {fig} of kind scene with ref {name}")
+    if kinds[0] == "road" and fig and q.get("shuffle_options", True) is not False:
+        errors.append("the question of a figure scene needs shuffle_options false")
+    if kinds[0] != "road":
+        errors += check_sections(scene, q)
+        if not errors and scene.get("scene_verified"):
+            if scene.get("verified_sha256") != scene_hash(scene, q):
+                errors.append("scene_verified is true but the scene or the question changed after the check "
+                              "(verified_sha256 differs): check the scene again")
+        return errors
     road = scene["road"]
     arms = road["arms"]
     t = road["type"]

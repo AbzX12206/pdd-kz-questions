@@ -2,155 +2,874 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "pdd-kz-questions/scene/1",
   "title": "Road situation scene for one question (format 1)",
-  "description": "Top view. Metres, origin in the middle of the junction, x to the east, y to the north (north is up in the picture). Lane width 3.5 m. Arms: N, E, S, W. Lanes of an arm are counted from the kerb: lane 1 is the rightmost lane for a driver moving on it. Checked by scripts/scenes/schema.py (this subset of JSON Schema plus the rules listed there).",
+  "description": "Top view. Metres, origin in the middle of the junction, x to the east, y to the north (north is up in the picture). Lane width 3.5 m. Arms: N, E, S, W. Lanes of an arm are counted from the kerb: lane 1 is the rightmost lane for a driver moving on it. Checked by scripts/scenes/schema.py (this subset of JSON Schema plus the rules listed there). A scene has exactly one of: road (a junction or a straight road with traffic), section (one straight piece of road drawn as strips across it, for a question figure), panels (2-4 sections in one picture with captions 1-4). See docs/SCENE_FORMAT.md.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "question", "scene_check", "road", "scene_verified"],
+  "required": [
+    "schema_version",
+    "question",
+    "scene_check",
+    "scene_verified"
+  ],
   "properties": {
-    "schema_version": {"type": "integer", "enum": [1]},
-    "question": {"type": "string", "pattern": "^[a-z_]+-[0-9]{3}$"},
-    "scene_check": {"type": "string", "minLength": 20, "description": "What the scene must show, in words, for the reviewer: who is where, who moves where, which signs and signals; and why the correct answer follows from it."},
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "question": {
+      "type": "string",
+      "pattern": "^[a-z_]+-[0-9]{3}$"
+    },
+    "scene_check": {
+      "type": "string",
+      "minLength": 20,
+      "description": "What the scene must show, in words, for the reviewer: who is where, who moves where, which signs and signals; and why the correct answer follows from it."
+    },
     "view": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "center": {"$ref": "#/definitions/xy"},
-        "width": {"type": "number", "minimum": 24, "maximum": 120, "description": "Visible width in metres (default 44); the height is width × 0.625 (16:10)."}
+        "center": {
+          "$ref": "#/definitions/xy"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 24,
+          "maximum": 120,
+          "description": "Visible width in metres (default 44); the height is width × 0.625 (16:10)."
+        }
       }
     },
     "road": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "arms"],
+      "required": [
+        "type",
+        "arms"
+      ],
       "properties": {
-        "type": {"type": "string", "enum": ["cross", "tee", "straight", "roundabout"]},
+        "type": {
+          "type": "string",
+          "enum": [
+            "cross",
+            "tee",
+            "straight",
+            "roundabout"
+          ]
+        },
         "main": {
-          "type": "array", "items": {"$ref": "#/definitions/arm"}, "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/arm"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
           "description": "The two arms of the main road. Missing or empty: roads of equal importance (or a straight road)."
         },
-        "island_radius": {"type": "number", "minimum": 4, "maximum": 20, "description": "Roundabout only."},
+        "island_radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 20,
+          "description": "Roundabout only."
+        },
         "arms": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "N": {"$ref": "#/definitions/armSpec"},
-            "E": {"$ref": "#/definitions/armSpec"},
-            "S": {"$ref": "#/definitions/armSpec"},
-            "W": {"$ref": "#/definitions/armSpec"}
+            "N": {
+              "$ref": "#/definitions/armSpec"
+            },
+            "E": {
+              "$ref": "#/definitions/armSpec"
+            },
+            "S": {
+              "$ref": "#/definitions/armSpec"
+            },
+            "W": {
+              "$ref": "#/definitions/armSpec"
+            }
           }
         }
       }
     },
-    "vehicles": {"type": "array", "maxItems": 8, "items": {"$ref": "#/definitions/vehicle"}},
-    "signs": {"type": "array", "maxItems": 8, "items": {"$ref": "#/definitions/sign"}},
-    "lights": {"type": "array", "maxItems": 4, "items": {"$ref": "#/definitions/light"}},
-    "controller": {"$ref": "#/definitions/controller"},
-    "pedestrians": {"type": "array", "maxItems": 6, "items": {"$ref": "#/definitions/pedestrian"}},
-    "railway": {"$ref": "#/definitions/railway"},
-    "arrows": {"type": "array", "maxItems": 6, "items": {"$ref": "#/definitions/arrow"}},
-    "scene_verified": {"type": "boolean", "description": "true only after an independent check; the app shows only verified scenes."},
-    "verified_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Hash of the scene and of the question (text, options, correct) at the time of the check. If either changes, the scene must be checked again."},
-    "review_note": {"type": "string"}
+    "section": {
+      "$ref": "#/definitions/section",
+      "description": "One road section (no road). Used for a numbered figure of a question: then the file is <question>-<figure>.json and figure is set."
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/definitions/panel"
+      },
+      "description": "2-4 road sections in one picture, captions 1..n in order; the question options name them (1-сурет, 2-сурет, ...) and the question has shuffle_options false."
+    },
+    "figure": {
+      "type": "string",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "description": "This scene is figure N of its question (questions.json figures: label N, kind scene, ref = file name)."
+    },
+    "vehicles": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/definitions/vehicle"
+      }
+    },
+    "signs": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/definitions/sign"
+      }
+    },
+    "lights": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/definitions/light"
+      }
+    },
+    "controller": {
+      "$ref": "#/definitions/controller"
+    },
+    "pedestrians": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/definitions/pedestrian"
+      }
+    },
+    "railway": {
+      "$ref": "#/definitions/railway"
+    },
+    "arrows": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/definitions/arrow"
+      }
+    },
+    "scene_verified": {
+      "type": "boolean",
+      "description": "true only after an independent check; the app shows only verified scenes."
+    },
+    "verified_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hash of the scene and of the question (text, options, correct) at the time of the check. If either changes, the scene must be checked again."
+    },
+    "review_note": {
+      "type": "string"
+    }
   },
   "definitions": {
-    "xy": {"type": "array", "items": {"type": "number", "minimum": -200, "maximum": 200}, "minItems": 2, "maxItems": 2},
-    "arm": {"type": "string", "enum": ["N", "E", "S", "W"]},
-    "line": {"type": "string", "enum": ["none", "solid", "dashed", "double"], "description": "solid 1.1, dashed 1.5, double 1.3"},
+    "xy": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -200,
+        "maximum": 200
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "arm": {
+      "type": "string",
+      "enum": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ]
+    },
+    "line": {
+      "type": "string",
+      "enum": [
+        "none",
+        "solid",
+        "dashed",
+        "double"
+      ],
+      "description": "solid 1.1, dashed 1.5, double 1.3"
+    },
     "armSpec": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "lanes_in": {"type": "integer", "minimum": 1, "maximum": 3, "description": "Lanes towards the junction (default 1)."},
-        "lanes_out": {"type": "integer", "minimum": 0, "maximum": 3, "description": "Lanes away from the junction (default 1; 0 = one-way towards the junction)."},
-        "center_line": {"$ref": "#/definitions/line"},
-        "lane_line": {"type": "string", "enum": ["dashed", "solid"]},
-        "stop_line": {"type": "boolean", "description": "1.12 across the lanes towards the junction."},
-        "stop_line_dist": {"type": "number", "minimum": 1, "maximum": 10, "description": "Metres from the edge of the crossing carriageway to the stop or give-way line (default 1, or 6 behind a crosswalk)."},
-        "give_way_line": {"type": "boolean", "description": "1.13 across the lanes towards the junction."},
-        "crosswalk": {"type": "boolean", "description": "1.14.1 zebra across the arm next to the junction."},
-        "tram": {"type": "boolean", "description": "Tram tracks along the middle of the arm (one track per direction)."},
+        "lanes_in": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Lanes towards the junction (default 1)."
+        },
+        "lanes_out": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Lanes away from the junction (default 1; 0 = one-way towards the junction)."
+        },
+        "center_line": {
+          "$ref": "#/definitions/line"
+        },
+        "lane_line": {
+          "type": "string",
+          "enum": [
+            "dashed",
+            "solid"
+          ]
+        },
+        "stop_line": {
+          "type": "boolean",
+          "description": "1.12 across the lanes towards the junction."
+        },
+        "stop_line_dist": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Metres from the edge of the crossing carriageway to the stop or give-way line (default 1, or 6 behind a crosswalk)."
+        },
+        "give_way_line": {
+          "type": "boolean",
+          "description": "1.13 across the lanes towards the junction."
+        },
+        "crosswalk": {
+          "type": "boolean",
+          "description": "1.14.1 zebra across the arm next to the junction."
+        },
+        "tram": {
+          "type": "boolean",
+          "description": "Tram tracks along the middle of the arm (one track per direction)."
+        },
         "lane_arrows": {
-          "type": "array", "items": {"type": "string", "enum": ["", "s", "l", "r", "sl", "sr", "lr", "slr", "u", "ul"]},
-          "maxItems": 3, "description": "1.18 arrows per lane towards the junction, lane 1 first."
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "",
+              "s",
+              "l",
+              "r",
+              "sl",
+              "sr",
+              "lr",
+              "slr",
+              "u",
+              "ul"
+            ]
+          },
+          "maxItems": 3,
+          "description": "1.18 arrows per lane towards the junction, lane 1 first."
         }
       }
     },
     "vehicle": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "arm"],
+      "required": [
+        "kind",
+        "arm"
+      ],
       "properties": {
-        "kind": {"type": "string", "enum": ["car", "truck", "bus", "tram", "motorcycle", "bicycle", "ambulance", "police"]},
-        "label": {"type": "string", "pattern": "^([0-9]{1,2}|[А-ЯӘҒҚҢӨҰҮҺІA-Z])$", "description": "Digits, or one capital letter that the question text uses for this vehicle."},
-        "role": {"type": "string", "enum": ["you", "other"]},
-        "color": {"type": "string", "enum": ["red", "blue", "green", "yellow", "white", "gray", "orange", "black"]},
-        "arm": {"$ref": "#/definitions/arm"},
-        "lane": {"type": "integer", "minimum": 1, "maximum": 3},
-        "dist": {"type": "number", "minimum": -12, "maximum": 80, "description": "Metres from the edge of the junction to the front of the vehicle (default 3); negative: the vehicle already stands in the junction."},
-        "outgoing": {"type": "boolean", "description": "On the lanes going away from the junction (then dist is to the rear)."},
-        "move": {"type": "string", "enum": ["none", "straight", "left", "right", "u_turn"]},
-        "signal": {"type": "string", "enum": ["none", "left", "right", "hazard"]},
-        "beacon": {"type": "string", "enum": ["none", "blue", "blue_red", "orange"]}
+        "kind": {
+          "type": "string",
+          "enum": [
+            "car",
+            "truck",
+            "bus",
+            "tram",
+            "motorcycle",
+            "bicycle",
+            "ambulance",
+            "police"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "pattern": "^([0-9]{1,2}|[А-ЯӘҒҚҢӨҰҮҺІA-Z])$",
+          "description": "Digits, or one capital letter that the question text uses for this vehicle."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "you",
+            "other"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "white",
+            "gray",
+            "orange",
+            "black"
+          ]
+        },
+        "arm": {
+          "$ref": "#/definitions/arm"
+        },
+        "lane": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "dist": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 80,
+          "description": "Metres from the edge of the junction to the front of the vehicle (default 3); negative: the vehicle already stands in the junction."
+        },
+        "outgoing": {
+          "type": "boolean",
+          "description": "On the lanes going away from the junction (then dist is to the rear)."
+        },
+        "move": {
+          "type": "string",
+          "enum": [
+            "none",
+            "straight",
+            "left",
+            "right",
+            "u_turn"
+          ]
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "none",
+            "left",
+            "right",
+            "hazard"
+          ]
+        },
+        "beacon": {
+          "type": "string",
+          "enum": [
+            "none",
+            "blue",
+            "blue_red",
+            "orange"
+          ]
+        }
       }
     },
     "sign": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["code", "arm"],
+      "required": [
+        "code",
+        "arm"
+      ],
       "properties": {
-        "code": {"type": "string", "pattern": "^[1-7](\\.[0-9]+){1,2}$"},
-        "arm": {"$ref": "#/definitions/arm"},
-        "plates": {"type": "array", "items": {"type": "string", "enum": ["7.13"]}, "maxItems": 1, "description": "7.13 is drawn from road.main."},
-        "dist": {"type": "number", "minimum": 0, "maximum": 60}
+        "code": {
+          "type": "string",
+          "pattern": "^[1-7](\\.[0-9]+){1,2}$"
+        },
+        "arm": {
+          "$ref": "#/definitions/arm"
+        },
+        "plates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "7.13"
+            ]
+          },
+          "maxItems": 1,
+          "description": "7.13 is drawn from road.main."
+        },
+        "dist": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        }
       }
     },
     "light": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["arm", "signal"],
+      "required": [
+        "arm",
+        "signal"
+      ],
       "properties": {
-        "arm": {"$ref": "#/definitions/arm"},
-        "signal": {"type": "string", "enum": ["red", "yellow", "green", "red_yellow", "green_flashing", "yellow_flashing", "off"]},
-        "section": {"type": "string", "enum": ["none", "right_on", "right_off", "left_on", "left_off"], "description": "Additional section with a green arrow."}
+        "arm": {
+          "$ref": "#/definitions/arm"
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "red",
+            "yellow",
+            "green",
+            "red_yellow",
+            "green_flashing",
+            "yellow_flashing",
+            "off"
+          ]
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "none",
+            "right_on",
+            "right_off",
+            "left_on",
+            "left_off"
+          ],
+          "description": "Additional section with a green arrow."
+        }
       }
     },
     "controller": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["facing", "pose"],
+      "required": [
+        "facing",
+        "pose"
+      ],
       "properties": {
-        "facing": {"$ref": "#/definitions/arm", "description": "The arm the controller's chest is turned to."},
-        "pose": {"type": "string", "enum": ["arms_down", "arms_side", "arm_up", "right_arm_forward"]}
+        "facing": {
+          "$ref": "#/definitions/arm",
+          "description": "The arm the controller's chest is turned to."
+        },
+        "pose": {
+          "type": "string",
+          "enum": [
+            "arms_down",
+            "arms_side",
+            "arm_up",
+            "right_arm_forward"
+          ]
+        }
       }
     },
     "pedestrian": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["at", "heading"],
+      "required": [
+        "at",
+        "heading"
+      ],
       "properties": {
-        "at": {"$ref": "#/definitions/xy"},
-        "heading": {"$ref": "#/definitions/arm"},
-        "label": {"type": "string", "pattern": "^([0-9]{1,2}|[А-ЯӘҒҚҢӨҰҮҺІA-Z])$"}
+        "at": {
+          "$ref": "#/definitions/xy"
+        },
+        "heading": {
+          "$ref": "#/definitions/arm"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "^([0-9]{1,2}|[А-ЯӘҒҚҢӨҰҮҺІA-Z])$"
+        }
       }
     },
     "railway": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["arm", "dist"],
+      "required": [
+        "arm",
+        "dist"
+      ],
       "properties": {
-        "arm": {"$ref": "#/definitions/arm"},
-        "dist": {"type": "number", "minimum": 8, "maximum": 60},
-        "barrier": {"type": "string", "enum": ["none", "open", "closed"]},
-        "signal": {"type": "string", "enum": ["none", "off", "red_flashing", "white_flashing"]}
+        "arm": {
+          "$ref": "#/definitions/arm"
+        },
+        "dist": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 60
+        },
+        "barrier": {
+          "type": "string",
+          "enum": [
+            "none",
+            "open",
+            "closed"
+          ]
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "none",
+            "off",
+            "red_flashing",
+            "white_flashing"
+          ]
+        }
       }
     },
     "arrow": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["points"],
+      "required": [
+        "points"
+      ],
       "properties": {
-        "points": {"type": "array", "items": {"$ref": "#/definitions/xy"}, "minItems": 2, "maxItems": 6},
-        "color": {"type": "string", "enum": ["black", "white", "red", "blue"]}
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/xy"
+          },
+          "minItems": 2,
+          "maxItems": 6
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "black",
+            "white",
+            "red",
+            "blue"
+          ]
+        }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "scene_check",
+        "section"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "scene_check": {
+          "type": "string",
+          "minLength": 20,
+          "description": "What this panel shows and what it does not show, so that the answer is read the same way by everyone."
+        },
+        "section": {
+          "$ref": "#/definitions/section"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strips"
+      ],
+      "properties": {
+        "strips": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/definitions/strip"
+          },
+          "description": "Strips across the road from the left edge of the picture to the right; the road runs up and down."
+        },
+        "crosswalk": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12
+            },
+            "width": {
+              "type": "number",
+              "minimum": 3,
+              "maximum": 6
+            }
+          },
+          "description": "1.14.1 across every carriageway (п. 2 20))."
+        },
+        "stop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strip"
+          ],
+          "properties": {
+            "strip": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "at": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12
+            },
+            "length": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 20
+            },
+            "shelter": {
+              "type": "boolean"
+            }
+          },
+          "description": "A stop of route vehicles: 1.17 along the outer lane of a carriageway strip, a shelter on the sidewalk next to it."
+        },
+        "railway_crossing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "number",
+              "minimum": -12,
+              "maximum": 12
+            },
+            "barrier": {
+              "type": "string",
+              "enum": [
+                "none",
+                "open",
+                "closed"
+              ]
+            }
+          },
+          "description": "A railway across the road at one level (п. 2 57))."
+        },
+        "vehicles": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/definitions/secVehicle"
+          }
+        },
+        "pedestrians": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/definitions/secPedestrian"
+          }
+        }
+      }
+    },
+    "strip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "carriageway",
+            "median",
+            "shoulder",
+            "sidewalk",
+            "grass",
+            "tram",
+            "bike_path",
+            "fence",
+            "railway",
+            "ground"
+          ]
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 12,
+          "description": "Metres; not for a carriageway (its lanes give it)."
+        },
+        "lanes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "enum": [
+              "N",
+              "S",
+              "N:bus",
+              "S:bus",
+              "N:bike",
+              "S:bike"
+            ]
+          },
+          "description": "Carriageway: lanes from left to right, the direction of each; :bus a lane for route vehicles (1.23), :bike a cycle lane (п. 2 15))."
+        },
+        "center_line": {
+          "type": "string",
+          "enum": [
+            "none",
+            "solid",
+            "dashed",
+            "double"
+          ],
+          "description": "Carriageway: the line between the two directions (1.1, 1.5, 1.3)."
+        },
+        "lane_line": {
+          "type": "string",
+          "enum": [
+            "none",
+            "dashed",
+            "solid"
+          ],
+          "description": "Carriageway: lines between lanes of one direction."
+        },
+        "edge_lines": {
+          "type": "boolean",
+          "description": "Carriageway: a solid line along both edges (1.1 marks the edge of the carriageway on roads that are not motorways)."
+        },
+        "island": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "length": {
+              "type": "number",
+              "minimum": 4,
+              "maximum": 14
+            }
+          },
+          "description": "Carriageway with both directions: a refuge island between them (a 2 m gap along the whole section)."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "grass",
+            "kerb",
+            "barrier"
+          ],
+          "description": "Median: lawn between kerbs, a raised kerb strip, a steel barrier."
+        },
+        "bed": {
+          "type": "string",
+          "enum": [
+            "separate",
+            "level"
+          ],
+          "description": "Tram: own bed with kerbs, or tracks in the asphalt level with the carriageway."
+        },
+        "arrows": {
+          "type": "boolean",
+          "description": "Carriageway: a black arrow in each lane near the top of the panel shows the direction of traffic (an explanation, not road marking)."
+        }
+      }
+    },
+    "secVehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "strip"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "car",
+            "truck",
+            "bus",
+            "tram",
+            "motorcycle",
+            "bicycle",
+            "ambulance",
+            "police"
+          ]
+        },
+        "strip": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "lane": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "at": {
+          "type": "number",
+          "minimum": -14,
+          "maximum": 14,
+          "description": "Metres up (north) from the middle of the panel to the centre of the vehicle."
+        },
+        "heading": {
+          "type": "string",
+          "enum": [
+            "N",
+            "S"
+          ],
+          "description": "Not on a carriageway (its lane gives the direction)."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "white",
+            "gray",
+            "orange",
+            "black"
+          ]
+        }
+      }
+    },
+    "secPedestrian": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strip"
+      ],
+      "properties": {
+        "strip": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "at": {
+          "type": "number",
+          "minimum": -14,
+          "maximum": 14
+        },
+        "pos": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "heading": {
+          "type": "string",
+          "enum": [
+            "N",
+            "E",
+            "S",
+            "W"
+          ]
+        }
       }
     }
   }

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "question": "peshekhody_passazhiry-061",
+  "scene_check": "Ответ 2: тротуар только на 2; на 1 пешеход идёт по обочине.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1 с краевыми линиями, по сторонам гравийные обочины; по левой обочине идёт пешеход. Тротуара нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "pedestrians": [
+          {
+            "strip": 0,
+            "at": 0,
+            "heading": "S"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1, бордюры и тротуары из плитки с обеих сторон, пешеход на тротуаре.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "pedestrians": [
+          {
+            "strip": 2,
+            "at": 0,
+            "heading": "N"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "b6d807c7066e0b6ec5f2256a078d4b9a967a05e04a1821432f51c8a6e9e4fe48",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 59); п. 2 26) сверено с рисунком, верный ответ однозначен."
+}

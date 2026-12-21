@@ -65,7 +65,8 @@ namespace PddTest.Core.Options
 
         public OptionOrder Shuffle(Question q, Random rng, bool shuffle = true)
         {
-            if (!shuffle) return Identity(q);
+            // Options that name pictures in order («1-сурет», «2-сурет», «екеуінде де») keep their order.
+            if (!shuffle || !q.ShuffleOptions) return Identity(q);
             var free = new List<int>();
             var pinned = new List<int>();
             for (int i = 0; i < q.Options.Count; i++)
@@ -83,6 +84,7 @@ namespace PddTest.Core.Options
         /// <summary>Restores a stored order; falls back to identity if it no longer fits the question.</summary>
         public OptionOrder Restore(Question q, IReadOnlyList<int>? stored)
         {
+            if (!q.ShuffleOptions) return Identity(q);
             if (stored == null || stored.Count != q.Options.Count) return Identity(q);
             var set = new HashSet<int>(stored);
             if (set.Count != q.Options.Count || set.Any(i => i < 0 || i >= q.Options.Count)) return Identity(q);

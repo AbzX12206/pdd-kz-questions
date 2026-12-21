@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "question": "raspolozhenie-069",
+  "scene_check": "Ответ «екеуінде де»: на обеих по три полосы.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 3 полосы: 1 на юг, 2 на север, ось 1.1, между попутными 1.5.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть одностороннего движения: 3 полосы на юг.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S",
+              "S"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "car",
+            "strip": 1,
+            "lane": 2,
+            "at": 1
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "dcfd010f9ff547f7a72ed3d0ef529ad820c71b297f47711f609e29e1f8cae6aa",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 38) сверено с рисунком, верный ответ однозначен."
+}

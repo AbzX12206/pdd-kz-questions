@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "question": "perekhody-047",
+  "scene_check": "Ответ 3: переход с разметкой только на 3.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1, тротуары; у правого края зигзаг 1.17 и павильон остановки на тротуаре, автобус. Разметки перехода нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "stop": {
+          "strip": 1,
+          "side": "right",
+          "at": 2
+        },
+        "vehicles": [
+          {
+            "kind": "bus",
+            "strip": 1,
+            "lane": 2,
+            "at": 2
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1 с обочинами; поперёк дороги железнодорожный путь (переезд) без шлагбаума. Разметки перехода нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "railway_crossing": {
+          "at": 0
+        }
+      }
+    },
+    {
+      "label": "3",
+      "scene_check": "Проезжая часть 1+1, тротуары; поперёк «зебра» 1.14.1.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "crosswalk": {
+          "at": 3
+        }
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "d9c1b8479d78fdb6b5e44283d644aafc96b049b8d57057d83e6a8aed1a79df5f",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 20); 2-қосымша, 1.14.1 сверено с рисунком, верный ответ однозначен."
+}

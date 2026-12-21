@@ -30,7 +30,10 @@ REQUIRED = {
     "pdd_edition": str, "status": str, "native_reviewed": bool,
 }
 # First aid questions (rule_ref into data/sources/first_aid/*.md) name their document; see SOURCE.md there.
-OPTIONAL = {"source_doc": str}
+OPTIONAL = {"source_doc": str, "figures": list, "shuffle_options": bool}
+# Questions whose options name numbered pictures ("1-сурет", "екеуінде де", ...): their order must stay.
+FIGURE_OPTION_RE = re.compile(r"(?<!\w)[1-4]-сурет|(екеуінде|үшеуінде|ешқайсысында|барлығында) (да|де)(?!\w)", re.IGNORECASE)
+FIGURE_KINDS = ("scene", "sign", "marking")
 ID_RE = re.compile(r"^([a-z_]+)-(\d{3,4})$")
 SENT_RE = re.compile(r"[.!?…]+(?:\s|$)")
 
@@ -126,6 +129,7 @@ def check_item(q, cfg, refs, glossary_avoid, rep: Report, fa_refs=None):
             rep.err(f"{qid}: sign code '{code}' is not in Appendix 1 or 2")
     if q["sign_codes"] and not q["needs_image"]:
         rep.warn(f"{qid}: has sign_codes but needs_image is false")
+    check_figures(q, rep)
     # explanation length: 1..3 sentences
     sentences = [s for s in SENT_RE.split(q["explanation"].strip()) if s.strip()]
     if not 1 <= len(sentences) <= 3:
@@ -145,6 +149,76 @@ def check_item(q, cfg, refs, glossary_avoid, rep: Report, fa_refs=None):
     if total and kz / total < 0.01 and len(text) > 40:
         rep.err(f"{qid}: text does not look Kazakh (no Kazakh-specific letters)")
     return parts
+
+
+_SIGN_CODES = None
+
+
+def _sign_codes():
+    global _SIGN_CODES
+    if _SIGN_CODES is None:
+        path = DATA / "signs.json"
+        _SIGN_CODES = {(s.get("kind"), s.get("code")) for s in load_json(path)["signs"]} if path.exists() else set()
+    return _SIGN_CODES
+
+
+def check_figures(q, rep: Report):
+    """figures: [{label "1".."4", kind scene|sign|marking, ref}], at most 4, labels unique;
+    a scene ref is a file data/scenes/<ref>.json of this question (figure = label); sign and marking refs are codes
+    in data/signs.json. Options naming pictures need shuffle_options false; a scene with panels too."""
+    qid = q["id"]
+    figs = q.get("figures")
+    opts = q["options"]
+    fixed = q.get("shuffle_options", True) is False
+    if "shuffle_options" in q and q["shuffle_options"] is not False:
+        rep.err(f"{qid}: write shuffle_options only as false (true is the default)")
+    if figs is not None:
+        if not figs or len(figs) > 4:
+            rep.err(f"{qid}: figures must have 1-4 items")
+        labels = []
+        for i, fg in enumerate(figs):
+            p = f"{qid}: figures[{i}]"
+            if not isinstance(fg, dict) or set(fg) != {"label", "kind", "ref"}:
+                rep.err(f"{p} must be an object with label, kind, ref")
+                continue
+            label, kind, ref = fg["label"], fg["kind"], fg["ref"]
+            labels.append(label)
+            if label not in ("1", "2", "3", "4"):
+                rep.err(f"{p}: label must be 1-4")
+            if kind not in FIGURE_KINDS:
+                rep.err(f"{p}: kind must be one of {FIGURE_KINDS}")
+            elif kind == "scene":
+                if ref != f"{qid}-{label}":
+                    rep.err(f"{p}: a scene figure is data/scenes/{qid}-{label}.json (ref {qid}-{label})")
+                elif not (DATA / "scenes" / f"{ref}.json").exists():
+                    rep.err(f"{p}: data/scenes/{ref}.json does not exist")
+                elif q["status"] == "ok" and not load_json(DATA / "scenes" / f"{ref}.json").get("scene_verified"):
+                    rep.err(f"{p}: status ok needs a verified scene {ref}")
+            elif (kind, ref) not in _sign_codes():
+                rep.err(f"{p}: {kind} {ref} is not in data/signs.json")
+        if labels != [str(k + 1) for k in range(len(labels))]:
+            rep.err(f"{qid}: figure labels must be 1..{len(labels)} in order")
+        if not fixed:
+            rep.err(f"{qid}: a question with figures needs shuffle_options false")
+        if q["needs_image"] is not True:
+            rep.err(f"{qid}: a question with figures needs needs_image true")
+    if any(FIGURE_OPTION_RE.search(o) for o in opts if isinstance(o, str)):
+        if not fixed:
+            rep.err(f"{qid}: options name pictures; set shuffle_options false")
+        n = len(figs or [])
+        if not n:
+            scene = DATA / "scenes" / f"{qid}.json"
+            if scene.exists():
+                sc = load_json(scene)
+                n = len(sc.get("panels") or [])
+                if n and q["status"] == "ok" and not sc.get("scene_verified"):
+                    rep.err(f"{qid}: status ok needs a verified scene with panels")
+        if not n:
+            rep.err(f"{qid}: options name pictures, but the question has no figures and no scene with panels")
+        for o in opts:
+            m = re.search(r"(?<!\w)([1-4])-сурет", o)
+            if m and int(m.group(1)) > n:
+                rep.err(f"{qid}: option '{o}' names a picture that does not exist ({n} pictures)")
 
 
 def check_distributions(items, cfg, rep: Report, strict: bool):
@@ -177,6 +251,8 @@ def check_distributions(items, cfg, rep: Report, strict: bool):
     # correct position: per options count, each position within 1/k ± skew
     by_k = defaultdict(list)
     for q in items:
+        if q.get("shuffle_options", True) is False:
+            continue   # the order of picture options (1-сурет, 2-сурет, ...) follows the pictures
         by_k[len(q["options"])].append(q["correct"])
     for k, pos in sorted(by_k.items()):
         if len(pos) < 30:

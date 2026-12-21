@@ -3028,6 +3028,83 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "perekrestki-121",
+      "topic": "perekrestki",
+      "qtype": "norm",
+      "question": "Жол қиылысы – жолдардың бір деңгейде қиылысу, қосылу немесе тармақталу орны. Қай суретте жол қиылысы көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте екі жол бір деңгейде қиылысады – бұл жол қиылысы. 2-суретте жол темір жолмен қиылысады, бұл – теміржол өтпесі, жол қиылысы емес.",
+      "rule_ref": "п. 2 33); п. 2 57)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "figures": [
+        {
+          "label": "1",
+          "kind": "scene",
+          "ref": "perekrestki-121-1"
+        },
+        {
+          "label": "2",
+          "kind": "scene",
+          "ref": "perekrestki-121-2"
+        }
+      ],
+      "shuffle_options": false
+    },
+    {
+      "id": "perekrestki-122",
+      "topic": "perekrestki",
+      "qtype": "norm",
+      "question": "Жолдардың бір деңгейде қосылу немесе қиылысу орны қай суретте?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "1-суретте бір жол екіншісіне бір деңгейде қосылады (Т-тәрізді қиылыс), 2-суретте төрт жол айналма қозғалысты алаңда қиылысады. Екеуі де – жол қиылысы.",
+      "rule_ref": "п. 2 33)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "figures": [
+        {
+          "label": "1",
+          "kind": "scene",
+          "ref": "perekrestki-122-1"
+        },
+        {
+          "label": "2",
+          "kind": "scene",
+          "ref": "perekrestki-122-2"
+        }
+      ],
+      "shuffle_options": false
     }
   ]
 }

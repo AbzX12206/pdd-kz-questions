@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "question": "pereezdy-039",
+  "scene_check": "Ответ «екеуінде де»: на обеих пересечение в одном уровне; шлагбаум не входит в определение.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Дорога 1+1 с обочинами; ж/д путь пересекает дорогу поперёк; шлагбаумы закрыты.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "railway_crossing": {
+          "at": 0,
+          "barrier": "closed"
+        }
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Дорога 1+1, тротуары; ж/д путь пересекает дорогу поперёк, шлагбаумов нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "railway_crossing": {
+          "at": 0
+        }
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "5d5bdfe3ce19bc01a0e75d11d4b4c05ceea337d0735136aebf49904861c245ec",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 57) сверено с рисунком, верный ответ однозначен."
+}

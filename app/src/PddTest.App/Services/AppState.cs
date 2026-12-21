@@ -59,6 +59,32 @@ namespace PddTest.App.Services
         /// <summary>The verified scene of a question, or null.</summary>
         public SceneEntry? SceneFor(Question q) => Scenes.For(q.Id);
 
+        /// <summary>
+        /// The numbered pictures of a question ("figures"): a verified scene or a verified sign or marking picture for
+        /// each. Empty if the question has none or if any of them cannot be shown: the options refer to the pictures
+        /// by number, so a partial set would mislead.
+        /// </summary>
+        public IReadOnlyList<(QuestionFigure Figure, SceneEntry? Scene, SignRecord? Sign)> FiguresFor(Question q)
+        {
+            var list = new List<(QuestionFigure, SceneEntry?, SignRecord?)>();
+            foreach (var f in q.Figures)
+            {
+                if (f.Kind == "scene")
+                {
+                    var e = Scenes.ById(f.Ref);
+                    if (e == null) return Array.Empty<(QuestionFigure, SceneEntry?, SignRecord?)>();
+                    list.Add((f, e, null));
+                }
+                else
+                {
+                    var r = Signs.Find(f.Kind == "sign" ? SignKind.Sign : SignKind.Marking, f.Ref);
+                    if (r == null || !r.IsUsable) return Array.Empty<(QuestionFigure, SceneEntry?, SignRecord?)>();
+                    list.Add((f, null, r));
+                }
+            }
+            return list;
+        }
+
         public SignImages SignImages { get; }
         public SignStudyService SignStudy { get; }
 
@@ -200,6 +226,9 @@ namespace PddTest.App.Services
             _withMedia = Store.QuestionIdsWithMedia();
             var withPicture = new HashSet<string>(_withMedia, StringComparer.Ordinal);
             withPicture.UnionWith(Scenes.VerifiedQuestionIds);
+            // A question whose numbered pictures can all be shown has a picture too.
+            foreach (var q in Bank.Questions)
+                if (q.Figures.Count > 0 && FiguresFor(q).Count == q.Figures.Count) withPicture.Add(q.Id);
             _withPicture = withPicture;
             MediaChanged?.Invoke(this, EventArgs.Empty);
         }

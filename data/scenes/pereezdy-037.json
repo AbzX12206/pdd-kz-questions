@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "question": "pereezdy-037",
+  "scene_check": "Ответ 2: переезд (пересечение в одном уровне) только на 2.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1 с обочинами; справа за обочиной ограждение и железнодорожный путь, идущий вдоль дороги. Пересечения нет.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "fence"
+          },
+          {
+            "kind": "railway"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1 с обочинами; железнодорожный путь пересекает дорогу поперёк в одном уровне, шлагбаумы открыты.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ],
+            "edge_lines": true
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "railway_crossing": {
+          "at": 0,
+          "barrier": "open"
+        }
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "e66e6fe41a48efedd03311f7b4bfed62d9d569fdf35f65fc8f79cffb9179aaee",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 57) сверено с рисунком, верный ответ однозначен."
+}

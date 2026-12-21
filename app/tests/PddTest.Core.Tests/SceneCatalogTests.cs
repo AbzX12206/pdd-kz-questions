@@ -51,8 +51,15 @@ namespace PddTest.Core.Tests
             {
                 Assert.NotNull(TestData.RealBank.Find(e.QuestionId));
                 var doc = SvgLite.Parse(File.ReadAllText(Path.Combine(data, e.Svg.Replace('/', Path.DirectorySeparatorChar))));
-                Assert.Equal(1.6, doc.ViewWidth / doc.ViewHeight, 2);
-                Assert.True(doc.Shapes.Count > 20);
+                // A road scene is 16:10; a section or panels scene (pictures of road elements) has a fixed height and
+                // the width of its strips, so only its ratio range is checked.
+                var json = Path.Combine(data, "scenes", Path.GetFileNameWithoutExtension(e.Svg) + ".json");
+                if (File.ReadAllText(json).Contains("\"road\""))
+                    Assert.Equal(1.6, doc.ViewWidth / doc.ViewHeight, 2);
+                else
+                    Assert.InRange(doc.ViewWidth / doc.ViewHeight, 0.9, 2.8);
+                // A figure of a "which picture" question may be deliberately plain (a straight road without a junction).
+                Assert.True(doc.Shapes.Count > (e.Figure.Length > 0 ? 10 : 20), e.Svg);
             }
         }
     }

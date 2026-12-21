@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "question": "raspolozhenie-066",
+  "scene_check": "Ответ 1: четыре полосы, обозначенные разметкой, только на 1; на 2 их три.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Одна проезжая часть, 4 полосы: 2 на юг, 2 на север (между направлениями двойная сплошная 1.3, внутри направления прерывистые 1.5). Тротуары.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S",
+              "N",
+              "N"
+            ],
+            "arrows": true,
+            "center_line": "double"
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Одна проезжая часть, 3 полосы: 2 на юг, 1 на север, разметка 1.1 и 1.5. Тротуары.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S",
+              "N"
+            ],
+            "arrows": true
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "bus",
+            "strip": 1,
+            "lane": 1,
+            "at": -4
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "ff25f8cc2b343e9fdb3dfb664087bbc97c887a725804fe994b2c40c744a2ce36",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 38) сверено с рисунком, верный ответ однозначен."
+}

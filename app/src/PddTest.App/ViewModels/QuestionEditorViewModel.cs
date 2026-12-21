@@ -124,6 +124,12 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private DifficultyChoice? _difficulty;
         [ObservableProperty] private string _signs = "";
         [ObservableProperty] private bool _needsImage;
+
+        /// <summary>"figures", one per line: "1 scene obshchie-101-1", "2 sign 2.4".</summary>
+        [ObservableProperty] private string _figures = "";
+
+        /// <summary>Inverse of "shuffle_options": options name the pictures, keep their order.</summary>
+        [ObservableProperty] private bool _fixedOrder;
         [ObservableProperty] private bool _shufflePreview = true;
 
         [ObservableProperty] private string _title = "";
@@ -232,6 +238,8 @@ namespace PddTest.App.ViewModels
             d.Difficulty = Difficulty?.Value ?? 2;
             d.SignCodes = (Signs ?? "").Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
             d.NeedsImage = NeedsImage;
+            d.Figures = QuestionFigure.ParseLines(Figures);
+            d.ShuffleOptions = !FixedOrder;
             return d;
         }
 
@@ -255,6 +263,8 @@ namespace PddTest.App.ViewModels
                 Difficulty = Difficulties.FirstOrDefault(x => x.Value == d.Difficulty) ?? Difficulties[1];
                 Signs = string.Join(", ", d.SignCodes);
                 NeedsImage = d.NeedsImage;
+                Figures = QuestionFigure.FormatLines(d.Figures);
+                FixedOrder = !d.ShuffleOptions;
             }
             finally
             {
@@ -270,6 +280,8 @@ namespace PddTest.App.ViewModels
         partial void OnDifficultyChanged(DifficultyChoice? value) => OnFormChanged();
         partial void OnSignsChanged(string value) => OnFormChanged();
         partial void OnNeedsImageChanged(bool value) => OnFormChanged();
+        partial void OnFiguresChanged(string value) => OnFormChanged();
+        partial void OnFixedOrderChanged(bool value) => OnFormChanged();
         partial void OnShufflePreviewChanged(bool value) => UpdatePreview(ToDraft());
         partial void OnHasErrorsChanged(bool value) => OnPropertyChanged(nameof(CanSave));
         partial void OnIsDirtyChanged(bool value) => OnPropertyChanged(nameof(CanSave));

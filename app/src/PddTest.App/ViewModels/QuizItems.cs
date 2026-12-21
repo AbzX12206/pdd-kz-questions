@@ -83,4 +83,23 @@ namespace PddTest.App.ViewModels
         /// <summary>Screen readers read the sign's code and name.</summary>
         public string AutomationName => Loc.Format(Record.Kind == PddTest.Core.Signs.SignKind.Sign ? "S.Signs.PictureName" : "S.Signs.MarkingPictureName", Record.Code, Record.Name);
     }
+
+    /// <summary>One numbered picture of a question that compares pictures («1-сурет», «2-сурет»).</summary>
+    public sealed class FigureViewModel
+    {
+        public FigureViewModel(string label, System.Windows.Media.ImageSource image, bool isSign)
+        {
+            Label = label;
+            Image = image;
+            IsSign = isSign;
+        }
+
+        public string Label { get; }
+        public System.Windows.Media.ImageSource Image { get; }
+
+        /// <summary>Sign and marking pictures get the light sign background (dark theme); scenes have their own.</summary>
+        public bool IsSign { get; }
+
+        public string AutomationName => Loc.Format("S.Quiz.FigureName", Label);
+    }
 }

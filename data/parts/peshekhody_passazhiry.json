@@ -1590,6 +1590,86 @@
       "pdd_edition": "2026-11-03",
       "status": "ok",
       "native_reviewed": false
+    },
+    {
+      "id": "peshekhody_passazhiry-060",
+      "topic": "peshekhody_passazhiry",
+      "qtype": "norm",
+      "question": "Тротуар жүру бөлігіне қосылған немесе одан газонмен бөлінген болуы мүмкін. Қай суретте тротуар бар?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 2,
+      "explanation": "1-суретте тротуарлар жүру бөлігіне бордюр арқылы қосылған, 2-суретте олар жүру бөлігінен газонмен бөлінген. Анықтама бойынша екеуі де – тротуар.",
+      "rule_ref": "п. 2 59)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "peshekhody_passazhiry-061",
+      "topic": "peshekhody_passazhiry",
+      "qtype": "norm",
+      "question": "Жаяу жүргіншінің жүруіне арналған жол бөлігі – тротуар – қай суретте көрсетілген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де"
+      ],
+      "correct": 1,
+      "explanation": "2-суретте жүру бөлігінің екі жағында тақтайша төселген тротуарлар бар. 1-суретте жаяу жүргінші жол жиегімен жүр: жол жиегі тротуар емес.",
+      "rule_ref": "п. 2 59); п. 2 26)",
+      "difficulty": 1,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
+    },
+    {
+      "id": "peshekhody_passazhiry-062",
+      "topic": "peshekhody_passazhiry",
+      "qtype": "norm",
+      "question": "Қай суретте тротуар жүру бөлігінен газонмен бөлінген?",
+      "options": [
+        "1-сурет",
+        "2-сурет",
+        "Екеуінде де",
+        "Ешқайсысында да"
+      ],
+      "correct": 0,
+      "explanation": "1-суретте тротуар мен жүру бөлігінің арасында газон жолағы бар. 2-суретте тротуар жүру бөлігіне тікелей қосылған, газон тротуардың сыртында орналасқан.",
+      "rule_ref": "п. 2 59); п. 2 16)",
+      "difficulty": 2,
+      "sign_codes": [],
+      "needs_image": true,
+      "applies_to": [
+        "all"
+      ],
+      "lang": "kk",
+      "origin": "original",
+      "pdd_edition": "2026-11-03",
+      "status": "ok",
+      "native_reviewed": false,
+      "shuffle_options": false
     }
   ]
 }

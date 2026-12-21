@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "question": "avtomagistrali-035",
+  "scene_check": "Ответ 1: раздельные проезжие части, разделённые разделительной полосой, только на 1.",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Две проезжие части по две полосы, между ними разделительная полоса с металлическим ограждением, по краям обочины. Знаков нет (вопрос только о раздельных проезжих частях, не о статусе автомагистрали).",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S"
+            ]
+          },
+          {
+            "kind": "median",
+            "style": "barrier"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "N",
+              "N"
+            ]
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "truck",
+            "strip": 1,
+            "lane": 1,
+            "at": 5
+          },
+          {
+            "kind": "car",
+            "strip": 3,
+            "lane": 2,
+            "at": -4
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Одна проезжая часть 2+2, направления разделены двойной сплошной 1.3, по краям обочины.",
+      "section": {
+        "strips": [
+          {
+            "kind": "shoulder"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "S",
+              "N",
+              "N"
+            ],
+            "center_line": "double"
+          },
+          {
+            "kind": "shoulder"
+          }
+        ],
+        "vehicles": [
+          {
+            "kind": "car",
+            "strip": 1,
+            "lane": 4,
+            "at": -2
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "9be5fc300aac0e3beabe46c9c4a0eced7890e3826abdde443bea9d540b5888b2",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 1); п. 2 11) сверено с рисунком, верный ответ однозначен."
+}

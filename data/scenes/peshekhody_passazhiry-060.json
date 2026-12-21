@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "question": "peshekhody_passazhiry-060",
+  "scene_check": "Ответ «екеуінде де»: тротуар примыкает к проезжей части (1) или отделён газоном (2).",
+  "panels": [
+    {
+      "label": "1",
+      "scene_check": "Проезжая часть 1+1, сразу за бордюром с обеих сторон тротуары (плитка), на одном пешеход.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "pedestrians": [
+          {
+            "strip": 2,
+            "at": 2,
+            "heading": "S"
+          }
+        ]
+      }
+    },
+    {
+      "label": "2",
+      "scene_check": "Проезжая часть 1+1, с обеих сторон газон шириной 2 м, за ним тротуары (плитка), на одном пешеход.",
+      "section": {
+        "strips": [
+          {
+            "kind": "sidewalk"
+          },
+          {
+            "kind": "grass"
+          },
+          {
+            "kind": "carriageway",
+            "lanes": [
+              "S",
+              "N"
+            ]
+          },
+          {
+            "kind": "grass"
+          },
+          {
+            "kind": "sidewalk"
+          }
+        ],
+        "pedestrians": [
+          {
+            "strip": 0,
+            "at": -2,
+            "heading": "N"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "1d1808c4f2adeb60585d121e9b076480cfb691661bbb01428f99ffdecdd026fa",
+  "review_note": "Независимая проверка (субагент, не автор), 21.12.2026, 0.5.0-pre3, круг 2: определение по п. 2 59) сверено с рисунком, верный ответ однозначен."
+}

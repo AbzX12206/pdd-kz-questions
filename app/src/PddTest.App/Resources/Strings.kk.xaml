@@ -82,6 +82,9 @@
     <sys:String x:Key="S.Editor.ExportError" xml:space="preserve">Файл сақталмады.</sys:String>
     <sys:String x:Key="S.Editor.Field.Difficulty" xml:space="preserve">Қиындығы</sys:String>
     <sys:String x:Key="S.Editor.Field.Explanation" xml:space="preserve">Түсініктеме</sys:String>
+    <sys:String x:Key="S.Editor.Field.Figures" xml:space="preserve">Нөмірленген суреттер</sys:String>
+    <sys:String x:Key="S.Editor.Field.FiguresHint" xml:space="preserve">Әр жолда бір сурет: нөмірі (1–4), түрі (scene — сызба, sign — белгі, marking — таңба) және сілтемесі. Мысалы: 2 sign 2.4</sys:String>
+    <sys:String x:Key="S.Editor.Field.FixedOrder" xml:space="preserve">Нұсқаларды араластырмау (нұсқалар суреттерге сілтейді: «1-сурет», «екеуінде де»)</sys:String>
     <sys:String x:Key="S.Editor.Field.NeedsImage" xml:space="preserve">Сурет қажет</sys:String>
     <sys:String x:Key="S.Editor.Field.Options" xml:space="preserve">Жауап нұсқалары (3–6)</sys:String>
     <sys:String x:Key="S.Editor.Field.OptionsHint" xml:space="preserve">Дұрыс жауапты нұсқаның сол жағындағы дөңгелекпен белгілеңіз. Ретін жебелермен немесе тышқанмен сүйреп өзгертуге болады.</sys:String>
@@ -136,10 +139,12 @@
     <sys:String x:Key="S.Editor.ImportSummary" xml:space="preserve">Жаңа өз сұрақтары: {0} · жаңартылатын өз сұрақтары: {1} · өзгертілетін сұрақтар: {2} · өзгеріссіз: {3} · қабылданбады: {4}</sys:String>
     <sys:String x:Key="S.Editor.ImportTitle" xml:space="preserve">Өзгерістерді импорттау</sys:String>
     <sys:String x:Key="S.Editor.Issue.BadDifficulty" xml:space="preserve">Қиындық 1, 2 немесе 3 болуы керек.</sys:String>
+    <sys:String x:Key="S.Editor.Issue.BadFigure" xml:space="preserve">{1}-сурет дұрыс жазылмаған: нөмірі 1–4, түрі scene, sign немесе marking, сілтемесі бос емес, нөмірлер қайталанбайды.</sys:String>
     <sys:String x:Key="S.Editor.Issue.DuplicateOption" xml:space="preserve">{0}-нұсқа басқа нұсқаны қайталайды.</sys:String>
     <sys:String x:Key="S.Editor.Issue.EmptyOption" xml:space="preserve">{0}-нұсқа бос.</sys:String>
     <sys:String x:Key="S.Editor.Issue.EmptyText" xml:space="preserve">Сұрақ мәтіні бос.</sys:String>
     <sys:String x:Key="S.Editor.Issue.EmptyTopic" xml:space="preserve">Тақырып таңдалмаған.</sys:String>
+    <sys:String x:Key="S.Editor.Issue.FiguresShuffled" xml:space="preserve">Сұрақта нөмірленген суреттер бар: нұсқаларды араластырмау белгісін қойған жөн.</sys:String>
     <sys:String x:Key="S.Editor.Issue.NoCorrect" xml:space="preserve">Бір дұрыс жауапты белгілеңіз.</sys:String>
     <sys:String x:Key="S.Editor.Issue.PinnedNotLast" xml:space="preserve">{0}-нұсқа («барлығы дұрыс» сияқты) соңында тұруы керек. Тестте ол бәрібір соңында көрсетіледі.</sys:String>
     <sys:String x:Key="S.Editor.Issue.RuleRefMissing" xml:space="preserve">ПДД тармағы көрсетілмеген. Оны көрсеткен жөн.</sys:String>
@@ -415,6 +420,7 @@
     <sys:String x:Key="S.Quiz.EmptyTitle" xml:space="preserve">Сұрақтар жоқ</sys:String>
     <sys:String x:Key="S.Quiz.Favorite" xml:space="preserve">Таңдаулы</sys:String>
     <sys:String x:Key="S.Quiz.FavoriteTip" xml:space="preserve">Таңдаулыларға қосу (S)</sys:String>
+    <sys:String x:Key="S.Quiz.FigureName" xml:space="preserve">{0}-сурет</sys:String>
     <sys:String x:Key="S.Quiz.FinishExam" xml:space="preserve">Емтиханды аяқтау</sys:String>
     <sys:String x:Key="S.Quiz.FinishSession" xml:space="preserve">Аяқтау</sys:String>
     <sys:String x:Key="S.Quiz.Flag" xml:space="preserve">Белгілеу</sys:String>

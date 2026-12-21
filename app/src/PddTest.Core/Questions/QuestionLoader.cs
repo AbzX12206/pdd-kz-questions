@@ -229,6 +229,13 @@ namespace PddTest.Core.Questions
                 return null;
             }
 
+            if (!TryGetFigures(el, out var figures))
+            {
+                reject = new RejectedQuestion(index, id, RejectReason.BadFieldType, "figures");
+                return null;
+            }
+            bool shuffleOptions = !(el.TryGetProperty("shuffle_options", out var shEl) && shEl.ValueKind == JsonValueKind.False);
+
             var topic = GetString(el, "topic")?.Trim();
             if (string.IsNullOrEmpty(topic)) topic = "other";
 
@@ -248,7 +255,27 @@ namespace PddTest.Core.Questions
                 (GetString(el, "status") ?? "ok").Trim(),
                 GetBool(el, "native_reviewed"),
                 GetString(el, "pdd_edition") ?? "",
-                (GetString(el, "source_doc") ?? "").Trim());
+                (GetString(el, "source_doc") ?? "").Trim(),
+                figures,
+                shuffleOptions);
+        }
+
+        /// <summary>"figures": up to 4 objects {label, kind, ref} with distinct labels. Missing or null = none.</summary>
+        internal static bool TryGetFigures(JsonElement el, out List<QuestionFigure> list)
+        {
+            list = new List<QuestionFigure>();
+            if (!el.TryGetProperty("figures", out var p) || p.ValueKind == JsonValueKind.Null) return true;
+            if (p.ValueKind != JsonValueKind.Array) return false;
+            var labels = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var item in p.EnumerateArray())
+            {
+                if (item.ValueKind != JsonValueKind.Object) return false;
+                var f = new QuestionFigure(
+                    (GetString(item, "label") ?? "").Trim(), (GetString(item, "kind") ?? "").Trim(), (GetString(item, "ref") ?? "").Trim());
+                if (!f.IsValid || !labels.Add(f.Label)) return false;
+                list.Add(f);
+            }
+            return list.Count <= QuestionFigure.MaxCount;
         }
 
         private static string? GetString(JsonElement el, string name)
