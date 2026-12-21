@@ -190,6 +190,10 @@ jobs:
             & $iscc /Q "/DAppVersion=$version" "/DArch=$arch" "/DSourceDir=$src" "/DOutputDir=$out" app/installer/pddtest.iss
             if ($LASTEXITCODE -ne 0) { "::error title=Installer::ISCC failed for $arch"; exit 1 }
           }
+          # A pre-release version (0.5.0-pre1) must compile too: VersionInfoVersion takes numbers only.
+          $pre = Join-Path $env:RUNNER_TEMP "installer-pre"
+          & $iscc /Q "/DAppVersion=$version-pre1" "/DArch=x64" "/DSourceDir=$((Resolve-Path 'app/src/PddTest.App/bin/Release/net48/win-x64').Path)" "/DOutputDir=$pre" app/installer/pddtest.iss
+          if ($LASTEXITCODE -ne 0) { "::error title=Installer::ISCC failed for a pre-release version"; exit 1 }
           Get-ChildItem $out | ForEach-Object {
             $mb = [math]::Round($_.Length / 1MB, 1)
             "- $($_.Name): $mb MB" >> $env:GITHUB_STEP_SUMMARY
