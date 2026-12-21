@@ -241,6 +241,54 @@ class RenderTests(unittest.TestCase):
         self.assertIn(">Б</text>", svg)
 
 
+CLOSEUP = {
+    "schema_version": 1, "question": "svetofor-003", "scene_check": "Все виды светофоров крупным планом.",
+    "closeup": {"lights": [
+        {"kind": "vehicle", "lamps": {"red": "on", "yellow": "flash"}, "plus": "on",
+         "symbols": {"red": "contour:left", "yellow": "arrow:up", "green": "round"},
+         "sections": [{"side": "left", "arrow": "left", "state": "off"}, {"side": "right", "arrow": "right", "state": "on"}]},
+        {"kind": "vehicle", "orient": "horizontal", "lamps": {"green": "on"}},
+        {"kind": "pedestrian", "lamps": {"red": "on"}},
+        {"kind": "reversible", "yellow": "down_left", "lamps": {"yellow": "on"}}]},
+    "scene_verified": False,
+}
+
+
+class CloseupTests(unittest.TestCase):
+    def test_closeup_is_valid_and_in_the_subset(self):
+        self.assertEqual(errors_of(CLOSEUP), [])
+        check_subset(self, render.render(CLOSEUP))
+        for kind in ("bicycle", "bicycle_small", "tram"):
+            sc = copy.deepcopy(CLOSEUP)
+            sc["closeup"]["lights"] = [{"kind": kind, "lamps": {}}]
+            self.assertEqual(errors_of(sc), [], kind)
+            check_subset(self, render.render(sc))
+
+    def test_closeup_errors(self):
+        def bad(light):
+            sc = copy.deepcopy(CLOSEUP)
+            sc["closeup"]["lights"] = [light]
+            return errors_of(sc)
+        self.assertTrue(bad({"kind": "tram", "lamps": {"red": "on"}}), "a tram light has no red lamp")
+        self.assertTrue(bad({"kind": "vehicle", "lamps": {}, "yellow": "down_left"}), "yellow arrow only on a reversible")
+        self.assertTrue(bad({"kind": "pedestrian", "lamps": {}, "plus": "on"}), "plus only on a vehicle light")
+        self.assertTrue(bad({"kind": "vehicle", "orient": "horizontal", "lamps": {}, "plus": "on"}))
+        self.assertTrue(bad({"kind": "vehicle", "lamps": {}, "sections": [
+            {"side": "right", "arrow": "right", "state": "on"}, {"side": "right", "arrow": "up", "state": "off"}]}))
+        sc = copy.deepcopy(CLOSEUP)
+        sc["road"] = BASE["road"]
+        self.assertTrue(errors_of(sc), "a closeup is not also a road")
+
+    def test_lit_off_and_flash_differ(self):
+        def one(state):
+            sc = copy.deepcopy(CLOSEUP)
+            sc["closeup"]["lights"] = [{"kind": "vehicle", "lamps": {"yellow": state}}]
+            return render.render(sc)
+        on, off, flash = one("on"), one("off"), one("flash")
+        self.assertNotEqual(on, off)
+        self.assertGreater(flash.count("stroke-linecap"), on.count("stroke-linecap"), "flashing rays drawn")
+
+
 class CommittedScenesTests(unittest.TestCase):
     def test_build_check_passes(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "scenes" / "build_scenes.py"), "--check"],

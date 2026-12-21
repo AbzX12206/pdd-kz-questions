@@ -49,7 +49,7 @@ def category(q) -> str:
         return "crossing"
     if "2-қосымша" in rr:
         return "marking"
-    if q["topic"] == "svetofor" or "бағдаршам" in text:
+    if q["topic"] == "svetofor":
         return "light"
     if q["topic"] in ("obgon", "raspolozhenie", "ostanovka") or any(c.startswith("5.8.") for c in codes):
         return "lanes"

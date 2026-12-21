@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "pdd-kz-questions/scene/1",
   "title": "Road situation scene for one question (format 1)",
-  "description": "Top view. Metres, origin in the middle of the junction, x to the east, y to the north (north is up in the picture). Lane width 3.5 m. Arms: N, E, S, W. Lanes of an arm are counted from the kerb: lane 1 is the rightmost lane for a driver moving on it. Checked by scripts/scenes/schema.py (this subset of JSON Schema plus the rules listed there). A scene has exactly one of: road (a junction or a straight road with traffic), section (one straight piece of road drawn as strips across it, for a question figure), panels (2-4 sections in one picture with captions 1-4). See docs/SCENE_FORMAT.md.",
+  "description": "Top view. Metres, origin in the middle of the junction, x to the east, y to the north (north is up in the picture). Lane width 3.5 m. Arms: N, E, S, W. Lanes of an arm are counted from the kerb: lane 1 is the rightmost lane for a driver moving on it. Checked by scripts/scenes/schema.py (this subset of JSON Schema plus the rules listed there). A scene has exactly one of: road (a junction or a straight road with traffic), section (one straight piece of road drawn as strips across it, for a question figure), panels (2-4 sections in one picture with captions 1-4), closeup (traffic lights seen from the front, for questions about the signals themselves). See docs/SCENE_FORMAT.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -107,6 +107,10 @@
         "$ref": "#/definitions/panel"
       },
       "description": "2-4 road sections in one picture, captions 1..n in order; the question options name them (1-сурет, 2-сурет, ...) and the question has shuffle_options false."
+    },
+    "closeup": {
+      "$ref": "#/definitions/closeup",
+      "description": "Traffic lights seen from the front, large, side by side (scripts/scenes/closeup.py): for questions about the signals of a light (п. 23-32). Every lamp is drawn; a lit lamp is bright with a white ring, a lamp that is off is a dark tint of its colour, a flashing lamp has rays."
     },
     "figure": {
       "type": "string",
@@ -869,6 +873,203 @@
             "S",
             "W"
           ]
+        }
+      }
+    },
+    "closeup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lights"
+      ],
+      "properties": {
+        "lights": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/definitions/closeupLight"
+          }
+        }
+      }
+    },
+    "closeupLight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "vehicle",
+            "pedestrian",
+            "bicycle",
+            "bicycle_small",
+            "reversible",
+            "tram"
+          ],
+          "description": "vehicle: red, yellow, green (п. 23-26); pedestrian: red standing and green walking figure (п. 27); bicycle: red, yellow, green with a bicycle (п. 27); bicycle_small: small round signals with a white 300x200 plate with a black bicycle (п. 27); reversible: red X and green arrow down, optionally a yellow arrow down to the left or right (п. 29); tram: four moon-white signals in the form of T (п. 30)."
+        },
+        "orient": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "vehicle only; default vertical (red at the top), horizontal: red on the left (п. 23)."
+        },
+        "lamps": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "red": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "yellow": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "green": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "x": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "arrow_down": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "left": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "middle": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "right": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            },
+            "bottom": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "flash"
+              ]
+            }
+          },
+          "description": "State of each lamp (default off). Keys: vehicle, bicycle, bicycle_small: red, yellow, green; pedestrian: red, green; reversible: x, yellow, arrow_down; tram: left, middle, right, bottom."
+        },
+        "symbols": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "red": {
+              "type": "string",
+              "pattern": "^(round|arrow:(up|left|right)|contour:(up|left|right))$"
+            },
+            "yellow": {
+              "type": "string",
+              "pattern": "^(round|arrow:(up|left|right)|contour:(up|left|right))$"
+            },
+            "green": {
+              "type": "string",
+              "pattern": "^(round|arrow:(up|left|right)|contour:(up|left|right))$"
+            }
+          },
+          "description": "vehicle only: the lamp is an arrow (п. 25) or a round signal with a black contour arrow (п. 25 Сілтеме, п. 26)."
+        },
+        "sections": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "side"
+            ],
+            "properties": {
+              "side": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "arrow": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right",
+                  "up"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "on",
+                  "off",
+                  "flash"
+                ]
+              }
+            }
+          },
+          "description": "vehicle only: one or two additional sections with a green arrow at the level of the green signal (п. 23)."
+        },
+        "plus": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "description": "vehicle only: a green \"+\" signal (п. 32) in a section of its own next to the light."
+        },
+        "yellow": {
+          "type": "string",
+          "enum": [
+            "down_left",
+            "down_right"
+          ],
+          "description": "reversible only: the yellow arrow (п. 29)."
         }
       }
     }

@@ -59,7 +59,10 @@ namespace PddTest.Core.Tests
                 else
                     Assert.InRange(doc.ViewWidth / doc.ViewHeight, 0.9, 2.8);
                 // A figure of a "which picture" question may be deliberately plain (a straight road without a junction).
-                Assert.True(doc.Shapes.Count > (e.Figure.Length > 0 ? 10 : 20), e.Svg);
+                // A close-up of one traffic light is a pole, a housing and its lamps: at least three lamps make it
+                // more than 5 shapes.
+                var min = File.ReadAllText(json).Contains("\"closeup\"") ? 5 : e.Figure.Length > 0 ? 10 : 20;
+                Assert.True(doc.Shapes.Count > min, e.Svg);
             }
         }
     }

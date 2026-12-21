@@ -478,6 +478,30 @@
    "needs_image": true
   },
   {
+   "question": "svetofor-003",
+   "svg": "scenes/svg/svetofor-003.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-004",
+   "svg": "scenes/svg/svetofor-004.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-006",
+   "svg": "scenes/svg/svetofor-006.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-007",
+   "svg": "scenes/svg/svetofor-007.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "svetofor-009",
    "svg": "scenes/svg/svetofor-009.svg",
    "verified": true,
@@ -496,6 +520,12 @@
    "needs_image": true
   },
   {
+   "question": "svetofor-016",
+   "svg": "scenes/svg/svetofor-016.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "svetofor-017",
    "svg": "scenes/svg/svetofor-017.svg",
    "verified": true,
@@ -508,6 +538,12 @@
    "needs_image": true
   },
   {
+   "question": "svetofor-019",
+   "svg": "scenes/svg/svetofor-019.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "svetofor-020",
    "svg": "scenes/svg/svetofor-020.svg",
    "verified": true,
@@ -516,6 +552,90 @@
   {
    "question": "svetofor-021",
    "svg": "scenes/svg/svetofor-021.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-022",
+   "svg": "scenes/svg/svetofor-022.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-023",
+   "svg": "scenes/svg/svetofor-023.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-024",
+   "svg": "scenes/svg/svetofor-024.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-026",
+   "svg": "scenes/svg/svetofor-026.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-028",
+   "svg": "scenes/svg/svetofor-028.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-029",
+   "svg": "scenes/svg/svetofor-029.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-030",
+   "svg": "scenes/svg/svetofor-030.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-031",
+   "svg": "scenes/svg/svetofor-031.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-033",
+   "svg": "scenes/svg/svetofor-033.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-035",
+   "svg": "scenes/svg/svetofor-035.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-036",
+   "svg": "scenes/svg/svetofor-036.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-037",
+   "svg": "scenes/svg/svetofor-037.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-040",
+   "svg": "scenes/svg/svetofor-040.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-041",
+   "svg": "scenes/svg/svetofor-041.svg",
    "verified": true,
    "needs_image": true
   },
