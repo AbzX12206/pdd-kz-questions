@@ -386,6 +386,18 @@ class MarkingTests(unittest.TestCase):
         self.assertEqual(errors_of(self.scene("razmetka-009", code="1.9", lights="off", you_lane=3)), [])
         self.assertTrue(errors_of(self.scene("razmetka-021", code="1.18", arrows=["left"], you_lane=2)))
 
+    def test_variant_of_the_code_only(self):
+        self.assertEqual(errors_of(self.scene("perekhody-005", code="1.14.3", variant="finishing")), [])
+        self.assertTrue(errors_of(self.scene("perekhody-005", code="1.14.3", variant="taxi")))
+        self.assertTrue(errors_of(self.scene("razmetka-070", code="1.10", variant="jam")))
+
+    def test_vertical_markings_are_front_views(self):
+        import marking
+        for code in ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"):
+            self.assertIn(code, marking.VIEW)
+            svg = render.render({"marking": {"code": code}})
+            self.assertIn(marking.BLACK, svg, code + ": black and white pattern")
+
     def test_deadend_arrow_differs_from_the_turn(self):
         a = render.render({"marking": {"code": "1.18", "arrows": ["left", "straight", "right"]}})
         b = render.render({"marking": {"code": "1.18", "arrows": ["left", "straight", "right_deadend"]}})

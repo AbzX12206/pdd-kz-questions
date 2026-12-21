@@ -325,8 +325,9 @@ def check_tram_turns(road: dict) -> list[str]:
     return errors
 
 
-MARKING_OPTIONS = {"1.9": {"lights", "you_lane"}, "1.10": {"variant"}, "1.18": {"arrows", "you_lane"},
-                   "1.22": {"number"}}
+MARKING_OPTIONS = {"1.9": {"lights", "you_lane"}, "1.10": {"variant"}, "1.14.3": {"variant"},
+                   "1.18": {"arrows", "you_lane"}, "1.22": {"number"}}
+MARKING_VARIANTS = {"1.10": {"plain", "taxi"}, "1.14.3": {"plain", "finishing", "jam"}}
 
 
 def check_marking(m: dict, q: dict) -> list[str]:
@@ -340,6 +341,8 @@ def check_marking(m: dict, q: dict) -> list[str]:
                                                if r.startswith("2-қосымша")}
     if m["code"] not in codes:
         errors.append(f"marking {m['code']} is not the marking of the question ({sorted(codes)})")
+    if "variant" in m and m["variant"] not in MARKING_VARIANTS.get(m["code"], set()):
+        errors.append(f"marking {m['code']}: variant {m['variant']} does not apply")
     if m["code"] == "1.9" and m.get("you_lane") and not 1 <= m["you_lane"] <= 5:
         errors.append("marking 1.9: you_lane is 1..5 (south to north)")
     if m["code"] == "1.18" and m.get("you_lane") and not 1 <= m["you_lane"] <= len(m.get("arrows") or [1, 2, 3]):
