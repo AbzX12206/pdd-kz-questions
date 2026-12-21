@@ -77,7 +77,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
-                <ScrollViewer VerticalScrollBarVisibility="Hidden" Focusable="False">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel>
                         <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Tag="{StaticResource Icon.Home}" AutomationProperties.Name="{StaticResource S.Nav.Home}" ToolTip="{StaticResource S.Nav.Home}"
                                      IsChecked="{Binding CurrentSection, Mode=OneWay, Converter={StaticResource Equals}, ConverterParameter=Home}"

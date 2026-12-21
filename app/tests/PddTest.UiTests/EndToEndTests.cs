@@ -178,6 +178,9 @@ namespace PddTest.UiTests
         private void Click(string id)
         {
             var e = Need(id);
+            // The navigation list scrolls on small screens: keyboard focus brings the item into view first.
+            e.Focus();
+            Wait1();
             e.Click(moveMouse: true);
             Wait1();
             _out.WriteLine("Clicked " + id);
