@@ -148,6 +148,12 @@ class WordingEdits(unittest.TestCase):
         self.assertTrue(rx.search("жолақта"))
         self.assertFalse(rx.search("жолаушылар"))
 
+    def test_stem_with_excluded_next_letter(self):
+        rx = [t for t in TERMS if t["stem"] == "өтпе!к"][0]["re"]
+        self.assertTrue(rx.search("Теміржол өтпесінде"))
+        self.assertTrue(rx.search("өтпеде тұрып қалды"))
+        self.assertFalse(rx.search("Ол жолды кесіп өтпек"))
+
     def test_regulated_vs_unregulated(self):
         old = doc(q(question="Реттелетін жол қиылысында кім бірінші өтеді?"))
         new = copy.deepcopy(old)

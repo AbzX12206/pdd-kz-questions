@@ -116,7 +116,11 @@ def stem_regex(stem: str) -> re.Pattern:
     words = stem.lower().split()
     parts = []
     for w in words:
+        # "өтпе!к": the stem «өтпе» not followed by «к» (so the verb «өтпек» is not the term «өтпе»)
+        w, _, notnext = w.partition("!")
         body = re.escape(w[:-1]) + ALTERNATION[w[-1]] if w[-1] in ALTERNATION else re.escape(w)
+        if notnext:
+            body += f"(?![{re.escape(notnext)}])"
         parts.append(body + rf"{WORD}*")
     return re.compile(rf"(?<!{WORD})" + r"[\s\-–]+".join(parts), re.IGNORECASE)
 
