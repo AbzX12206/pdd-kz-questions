@@ -363,6 +363,35 @@ class CrossingPanelTests(unittest.TestCase):
         self.assertTrue(errors_of(sc))
 
 
+class MarkingTests(unittest.TestCase):
+    def scene(self, qid, **m):
+        return {"schema_version": 1, "question": qid, "scene_check": "Разметка крупно, вид сверху: проверка формата.",
+                "marking": m, "scene_verified": False}
+
+    def test_every_code_is_drawn_in_the_subset(self):
+        import marking
+        seen = set()
+        for code in marking.DRAW:
+            svg = render.render({"marking": {"code": code}})
+            check_subset(self, svg)
+            seen.add(svg)
+        self.assertEqual(len(seen), len(marking.DRAW), "every marking is drawn differently")
+
+    def test_marking_must_be_the_question_marking(self):
+        self.assertEqual(errors_of(self.scene("razmetka-009", code="1.9")), [])
+        self.assertTrue(errors_of(self.scene("razmetka-009", code="1.10")), "1.10 is not the marking of the question")
+
+    def test_options_of_the_code_only(self):
+        self.assertTrue(errors_of(self.scene("razmetka-009", code="1.9", variant="taxi")))
+        self.assertEqual(errors_of(self.scene("razmetka-009", code="1.9", lights="off", you_lane=3)), [])
+        self.assertTrue(errors_of(self.scene("razmetka-021", code="1.18", arrows=["left"], you_lane=2)))
+
+    def test_deadend_arrow_differs_from_the_turn(self):
+        a = render.render({"marking": {"code": "1.18", "arrows": ["left", "straight", "right"]}})
+        b = render.render({"marking": {"code": "1.18", "arrows": ["left", "straight", "right_deadend"]}})
+        self.assertNotEqual(a, b)
+
+
 class CommittedScenesTests(unittest.TestCase):
     def test_build_check_passes(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "scenes" / "build_scenes.py"), "--check"],
