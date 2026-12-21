@@ -266,6 +266,35 @@ def check_sections(scene: dict, q: dict) -> list[str]:
     return errors
 
 
+CLOSEUP_LAMPS = {"vehicle": {"red", "yellow", "green"}, "bicycle": {"red", "yellow", "green"},
+                 "bicycle_small": {"red", "yellow", "green"}, "pedestrian": {"red", "green"},
+                 "reversible": {"x", "yellow", "arrow_down"}, "tram": {"left", "middle", "right", "bottom"}}
+
+
+def check_closeup(c: dict) -> list[str]:
+    """Rules of a closeup beyond the JSON schema: lamps of the kind, options of the kind only, the sides of the
+    additional sections."""
+    errors = []
+    for i, lt in enumerate(c["lights"]):
+        p = f"closeup.lights[{i}]"
+        k = lt["kind"]
+        lamps = CLOSEUP_LAMPS[k] - ({"yellow"} if k == "reversible" and not lt.get("yellow") else set())
+        for key in lt.get("lamps") or {}:
+            if key not in lamps:
+                errors.append(f"{p}: a {k} light has no lamp {key}")
+        for key in ("orient", "symbols", "sections", "plus"):
+            if key in lt and k != "vehicle":
+                errors.append(f"{p}: {key} only for a vehicle light")
+        if "yellow" in lt and k != "reversible":
+            errors.append(f"{p}: yellow only for a reversible light")
+        sides = [s["side"] for s in lt.get("sections") or []]
+        if len(sides) != len(set(sides)):
+            errors.append(f"{p}: two additional sections on one side")
+        if lt.get("plus") and lt.get("orient") == "horizontal":
+            errors.append(f"{p}: the green + signal is drawn next to a vertical light")
+    return errors
+
+
 def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     errors: list[str] = []
     check_schema(scene, SCHEMA, "scene", errors)
@@ -279,9 +308,17 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     q = questions.get(qid)
     if q is None:
         return errors + [f"question {qid} not found"]
-    kinds = [k for k in ("road", "section", "panels") if k in scene]
+    kinds = [k for k in ("road", "section", "panels", "closeup") if k in scene]
     if len(kinds) != 1:
-        return errors + ["a scene has exactly one of road, section, panels"]
+        return errors + ["a scene has exactly one of road, section, panels, closeup"]
+    if kinds[0] == "closeup":
+        if fig:
+            errors.append("a closeup scene is the picture of its question, not a numbered figure")
+        errors += check_closeup(scene["closeup"])
+        if not errors and scene.get("scene_verified") and scene.get("verified_sha256") != scene_hash(scene, q):
+            errors.append("scene_verified is true but the scene or the question changed after the check "
+                          "(verified_sha256 differs): check the scene again")
+        return errors
     if fig and kinds[0] == "panels":
         errors.append("a figure scene is one picture: road or section, not panels")
     if "section" in scene and not fig:
