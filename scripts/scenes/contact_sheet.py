@@ -12,6 +12,12 @@ their numbers, the question, the options in their fixed order with the correct o
 the text of the definition from data/sources/pdd_text_kk.md, and what each picture shows and does not show.
 Writes OUT/figures-<N>.png, 6 questions per sheet.
 
+    python scripts/scenes/contact_sheet.py --out docs/scenes_review --stage stage-a ID [ID ...]
+
+--stage NAME: every given question of a picture stage (any kind of picture), not a sample, in the same layout as
+--figures, with the official text of every rule_ref and the review status of each picture
+(scene_verified, or "needs_review"). Writes OUT/NAME-<N>.png, 6 questions per sheet.
+
 Writes OUT/<topic>.png (through a temporary OUT/<topic>.html; needs Node with Playwright and Chromium) and
 OUT/sample.json with the seed and the chosen ids. Not run in CI.
 """
@@ -48,24 +54,15 @@ def card(q: dict, scene: dict, svg: str) -> str:
 
 
 def definition(ref: str, lines: list[str]) -> str:
-    """The text of one rule_ref of the forms "п. 2 N)" and "2-қосымша, X.Y" from the official text."""
-    import re
-    m = re.match(r"п\. 2 (\d+)\)$", ref)
-    if m:
-        start = next(i for i, l in enumerate(lines) if l.startswith("2. Осы Қағидаларда"))
-        for l in lines[start:start + 200]:
-            if l.startswith(m.group(1) + ") "):
-                return l
-    m = re.match(r"2-қосымша, ([\d.]+)$", ref)
-    if m:
-        start = next(i for i, l in enumerate(lines) if l.startswith("1.1 - қарама-қарсы"))
-        for l in lines[start - 5:start + 200]:
-            if re.match(re.escape(m.group(1)) + r"(\s|-|\(|,)", l):
-                return l
-    return ""
+    """The official text of one rule_ref (common.rule_text): a definition, a point, a sign or a marking."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from common import rule_text
+    text = rule_text(ref)
+    return text if len(text) <= 1500 else text[:1500].rsplit(" ", 1)[0] + " …"
 
 
-def figures_card(q: dict, pictures: list[tuple[str, str]], checks: list[tuple[str, str]], lines: list[str]) -> str:
+def figures_card(q: dict, pictures: list[tuple[str, str]], checks: list[tuple[str, str]], lines: list[str],
+                 status: str = "") -> str:
     """pictures: (number or "", svg); checks: (number, what the picture shows and does not show)."""
     imgs = "".join(
         f"<figure><img src='data:image/svg+xml;base64,{base64.b64encode(svg.encode('utf-8')).decode()}'>"
@@ -76,10 +73,11 @@ def figures_card(q: dict, pictures: list[tuple[str, str]], checks: list[tuple[st
     import re
     refs = "".join(f"<div class='def'><b>{html.escape(r)}</b> {html.escape(re.sub(r'^[0-9.]+\)? ?(- )?', '', definition(r, lines)))}</div>"
                    for r in (x.strip() for x in q["rule_ref"].split(";")))
+    stat = f"<div class='st'>{html.escape(status)}</div>" if status else ""
     chk = "".join(f"<div><b>{n}:</b> {html.escape(t)}</div>" for n, t in checks)
     return (f"<div class='fcard'><div class='pics'>{imgs}</div><div class='txt'>"
             f"<div class='id'>{q['id']} · {q['topic']}</div><div class='q'>{html.escape(q['question'])}</div>"
-            f"<ol>{opts}</ol><div class='ans'>Верный ответ: {html.escape(q['options'][q['correct']])}</div>{refs}"
+            f"<ol>{opts}</ol><div class='ans'>Верный ответ: {html.escape(q['options'][q['correct']])}</div>{stat}{refs}"
             f"<div class='chk'>{chk}</div></div></div>")
 
 
@@ -95,6 +93,7 @@ def figures_page(title: str, cards: list[str]) -> str:
            ".id{font-weight:700;color:#555}.q{margin:4px 0 6px;font-weight:700;font-size:15px}"
            "ol{margin:0 0 6px;padding-left:22px}li.ok{color:#1B5E20;font-weight:700}"
            ".ans{font-weight:700;color:#1B5E20;margin-bottom:6px}"
+           ".st{font-weight:700;margin-bottom:6px}.st.bad{color:#B71C1C}"
            ".def{background:#F3F6FA;border-left:3px solid #1E63D6;padding:4px 8px;margin:4px 0;font-size:13px}"
            ".chk{color:#333;font-size:12.5px;border-top:1px solid #DDD;padding-top:4px;margin-top:6px}")
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css}</style></head><body>"
@@ -127,6 +126,39 @@ def figures_sheets(ids: list[str], questions: dict, out: Path) -> list[str]:
         name = f"figures-{k // 6 + 1}"
         (out / f"{name}.html").write_text(figures_page(f"«Қай суретте…» сұрақтары, {k + 1}–{min(k + 6, len(cards))} из {len(cards)}", cards[k:k + 6]), encoding="utf-8")
         names.append(name)
+    return names
+
+
+def stage_sheets(name: str, ids: list[str], questions: dict, out: Path) -> list[str]:
+    """Every given question of a picture stage, any kind of picture, with its review status."""
+    cards = []
+    for i in ids:
+        q = questions[i]
+        refs = [fg["ref"] for fg in q.get("figures", []) if fg["kind"] == "scene"] or [i]
+        scenes = {n: json.loads((ROOT / "data" / "scenes" / f"{n}.json").read_text(encoding="utf-8")) for n in refs}
+        if q.get("figures"):
+            pictures, checks = [], []
+            for fg in q["figures"]:
+                if fg["kind"] == "scene":
+                    pictures.append((fg["label"], (ROOT / "data" / "scenes" / "svg" / f"{fg['ref']}.svg").read_text(encoding="utf-8")))
+                    checks.append((f"{fg['label']}-сурет", scenes[fg["ref"]]["scene_check"]))
+                else:
+                    sign = ROOT / "data" / "signs" / "svg" / f"{'m' if fg['kind'] == 'marking' else ''}{fg['ref']}.svg"
+                    pictures.append((fg["label"], sign.read_text(encoding="utf-8")))
+                    checks.append((f"{fg['label']}-сурет", f"{fg['kind']} {fg['ref']}"))
+        else:
+            sc = scenes[i]
+            pictures = [("", (ROOT / "data" / "scenes" / "svg" / f"{i}.svg").read_text(encoding="utf-8"))]
+            checks = [(f"{p['label']}-сурет", p["scene_check"]) for p in sc.get("panels", [])] or [("Сцена", sc["scene_check"])]
+        ok = q["status"] == "ok" and all(sc.get("scene_verified") for sc in scenes.values())
+        status = ("Статус: ok, рисунок проверен" if ok else
+                  f"Статус: {q['status']}, рисунок {'проверен' if all(sc.get('scene_verified') for sc in scenes.values()) else 'НЕ проверен (scene_verified: false)'}")
+        cards.append(figures_card(q, pictures, checks, [], status).replace("<div class='st'>Статус: needs", "<div class='st bad'>Статус: needs"))
+    names = []
+    for k in range(0, len(cards), 6):
+        sheet = f"{name}-{k // 6 + 1}"
+        (out / f"{sheet}.html").write_text(figures_page(f"{name}: {k + 1}–{min(k + 6, len(cards))} из {len(cards)}", cards[k:k + 6]), encoding="utf-8")
+        names.append(sheet)
     return names
 
 
@@ -163,12 +195,15 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int)
     ap.add_argument("--figures", action="store_true", help="all given «Қай суретте…» questions, with definitions")
+    ap.add_argument("--stage", help="every given question of a picture stage, sheets OUT/STAGE-<N>.png")
     ap.add_argument("ids", nargs="+")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     questions = {q["id"]: q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8"))["questions"]}
-    if a.figures:
+    if a.stage:
+        chosen, sheets = {}, stage_sheets(a.stage, a.ids, questions, out)
+    elif a.figures:
         chosen, sheets = {}, figures_sheets(a.ids, questions, out)
     elif a.seed is None:
         ap.error("--seed is needed for a sample")
@@ -188,7 +223,7 @@ def main() -> int:
                 cards.append(card(questions[i], scene, svg))
             (out / f"{name}.html").write_text(page(f"{name}: {len(part)} сцен(ы) для ручной проверки", cards), encoding="utf-8")
             sheets.append(name)
-    if not a.figures:
+    if not a.figures and not a.stage:
         (out / "sample.json").write_text(json.dumps({"seed": a.seed, "total": len(a.ids), "chosen": chosen}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
           "for(const f of process.argv.slice(1)){const p=await b.newPage({viewport:{width:1912,height:400}});"

@@ -754,7 +754,7 @@
               "maximum": 14
             }
           },
-          "description": "Carriageway with both directions: a refuge island between them (a 2 m gap along the whole section)."
+          "description": "Carriageway with both directions: a refuge island between them (a 2 m gap; the centre line, solid or double, goes round the island with a 5 m taper at both ends)."
         },
         "style": {
           "type": "string",

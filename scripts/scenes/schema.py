@@ -196,9 +196,11 @@ def check_sections(scene: dict, q: dict) -> list[str]:
                 if "island" in s and len({sec_mod.lane_spec(c)[0] for c in s.get("lanes", [])}) < 2:
                     errors.append(f"{p}: an island needs both directions")
                 dirs = [sec_mod.lane_spec(c)[0] for c in s.get("lanes", [])]
-                if (len(dirs) >= 4 and len(set(dirs)) == 2 and "island" not in s
+                if (len(dirs) >= 4 and len(set(dirs)) == 2
                         and s.get("center_line", "solid") != "double"):
                     errors.append(f"{p}: four or more lanes with both directions need center_line double (1.3)")
+                if "island" in s and s.get("center_line", "solid") == "dashed":
+                    errors.append(f"{p}: the centre line goes round an island: solid or double, not dashed")
                 if any(a == "N" and b == "S" for a, b in zip(dirs, dirs[1:])):
                     errors.append(f"{p}: lanes to the south come first (traffic keeps to the right)")
                 for key in ("style", "bed"):
