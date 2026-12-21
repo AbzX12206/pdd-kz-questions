@@ -154,7 +154,8 @@ namespace PddTest.Core.Tests
         [Fact]
         public void Report_on_rule_refs_of_the_base_is_up_to_date()
         {
-            var questions = TestData.RealBank.Questions;
+            // First aid questions point into data/sources/first_aid (FirstAidTests), not into the PDD text.
+            var questions = TestData.RealBank.Questions.Where(q => !q.HasExternalSource).ToList();
             var parts = questions.SelectMany(q => PddText.SplitRefs(q.RuleRef).Select(p => (q.Id, Part: p))).ToList();
             var distinct = parts.Select(x => x.Part).Distinct(StringComparer.Ordinal).ToList();
             int exact = distinct.Count(p => Real.Anchors.ContainsKey(p));

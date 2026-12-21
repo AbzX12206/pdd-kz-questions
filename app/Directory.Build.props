@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <Version>0.3.3</Version>
+    <Version>0.4.0</Version>
     <Company>PDD KZ</Company>
     <Product>ПДД тест</Product>
     <Copyright>MIT</Copyright>

@@ -18,6 +18,7 @@ namespace PddTest.App.ViewModels
         Editor,
         Signs,
         PddText,
+        FirstAid,
     }
 
     /// <summary>Base for screens shown in the main window.</summary>

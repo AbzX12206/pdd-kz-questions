@@ -247,7 +247,8 @@ namespace PddTest.Core.Questions
                 appliesTo.Count == 0 ? new[] { "all" } : (IReadOnlyList<string>)appliesTo,
                 (GetString(el, "status") ?? "ok").Trim(),
                 GetBool(el, "native_reviewed"),
-                GetString(el, "pdd_edition") ?? "");
+                GetString(el, "pdd_edition") ?? "",
+                (GetString(el, "source_doc") ?? "").Trim());
         }
 
         private static string? GetString(JsonElement el, string name)

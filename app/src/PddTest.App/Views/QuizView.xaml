@@ -329,6 +329,8 @@
                                         <TextBlock Text="{Binding RuleRefText}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Button>
+                                <TextBlock Text="{Binding SourceRefText}" Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                           Visibility="{Binding SourceRefText, Converter={StaticResource HasValueToVis}}" AutomationProperties.AutomationId="Quiz.SourceRef" />
                             </StackPanel>
                         </Border>
 

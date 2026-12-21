@@ -145,3 +145,56 @@ def letters_stats(text: str):
     cyr = [c for c in letters if "\u0400" <= c <= "\u04ff"]
     kz = [c for c in letters if c in KAZAKH_SPECIFIC]
     return len(letters), len(cyr), len(kz)
+
+
+# ---------------------------------------------------------------- first aid sources (topic pervaya_pomosch)
+
+FIRST_AID_DIR = DATA / "sources" / "first_aid"
+FIRST_AID_DOCS = {  # rule_ref prefix (first word) → source_doc value
+    "ДСМ-269": "ҚР ДСМ-269/2020",
+    "ДСМ-138": "ҚР ДСМ-138/2020",
+    "ДСМ-118": "ҚР ДСМ-118/2020",
+}
+FA_REF_RE = re.compile(r"^<!-- ref: (.+?) -->$")
+FA_POINT_RE = re.compile(r"^(\d+)\. ")
+FA_SUB_RE = re.compile(r"^(\d+)\) ")
+
+
+def build_first_aid_index(folder: Path = FIRST_AID_DIR):
+    """rule_ref keys of the first aid sources → text of the line.
+
+    In each data/sources/first_aid/*.md, a comment "<!-- ref: PREFIX -->" starts a section; a line "N. …" is
+    "PREFIX, N" and a line "M) …" under it is "PREFIX, N M)". Other lines ("- …", headings) belong to the last point
+    and are added to its text (and to the text of the last subpoint, when they follow one).
+    """
+    index = {}
+    for path in sorted(folder.glob("*.md")):
+        prefix = point = sub = None
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = FA_REF_RE.match(line)
+            if m:
+                prefix, point, sub = m.group(1), None, None
+                continue
+            if not prefix or not line.strip() or line.startswith("#"):
+                continue
+            m = FA_POINT_RE.match(line)
+            if m:
+                point, sub = f"{prefix}, {m.group(1)}", None
+                index[point] = line
+                continue
+            m = FA_SUB_RE.match(line)
+            if m and point:
+                sub = f"{point} {m.group(1)})"
+                index[sub] = line
+                index[point] += "\n" + line
+                continue
+            if point:
+                index[point] += "\n" + line
+                if sub:
+                    index[sub] += "\n" + line
+    return index
+
+
+def first_aid_doc(ref: str):
+    """"ДСМ-269 Стандарт, 7 3)" → "ҚР ДСМ-269/2020" (None for other references)."""
+    return FIRST_AID_DOCS.get(ref.split(" ", 1)[0])

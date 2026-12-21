@@ -588,6 +588,11 @@ namespace PddTest.App.ViewModels
                 _dialogs.Info(Loc.Get("S.Editor.OpenPoint"), Loc.Get("S.Editor.PointEmpty"));
                 return;
             }
+            if (PddTest.Core.Questions.RuleRefFormat.IsExternal(r))
+            {
+                _dialogs.Info(Loc.Get("S.Editor.OpenPoint"), Loc.Format("S.Editor.PointExternal", PddTest.Core.Questions.RuleRefFormat.Display(r)));
+                return;
+            }
             var reader = new PddTextViewModel(_state, _main) { Embedded = true, ShowToc = false };
             reader.OpenRef(r);
             await reader.OnNavigatedTo();

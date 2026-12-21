@@ -63,7 +63,9 @@ namespace PddTest.Core.Editing
             => (ruleRef ?? "").Split(';').Select(r => r.Trim()).Where(r => r.Length > 0).ToList();
 
         /// <summary>rule_ref parts that are not in the text (empty list = all found).</summary>
-        public IReadOnlyList<string> Unknown(string? ruleRef) => SplitRefs(ruleRef).Where(r => !Contains(r)).ToList();
+        /// <remarks>References into the first aid sources ("ДСМ-269 Стандарт, 7 3)") are not PDD points and are not reported.</remarks>
+        public IReadOnlyList<string> Unknown(string? ruleRef)
+            => SplitRefs(ruleRef).Where(r => !Contains(r) && !Questions.RuleRefFormat.IsExternal(r)).ToList();
 
         /// <summary>Text of every part of rule_ref that is found, parts separated by an empty line; "" when none.</summary>
         public string Fragment(string? ruleRef)

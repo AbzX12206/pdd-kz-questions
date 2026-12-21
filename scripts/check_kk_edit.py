@@ -4,7 +4,8 @@
 Compares an old and a new questions.json and fails (exit code 1) when the edit went beyond wording:
 
   errors
-    - a protected field changed (everything except question, option texts and explanation), ids or order changed;
+    - a protected field changed (everything except question, option texts and explanation), ids or order changed
+      (questions of a topic that is new to the file may be appended at the end: a warning, not checked as an edit);
     - the number of options changed, or options look reordered;
     - the set of numbers (with units) or of number words changed in the question, an option or the explanation;
     - a term of the term table in docs/KK_STYLE_GUIDE.md disappeared from a field, or a forbidden synonym appeared;
@@ -271,11 +272,24 @@ def ratio(a: str, b: str) -> float:
 def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85, fixes=None):
     errors, warnings = [], []
     fixes = fixes or {}
+    old_qs, new_qs = old_doc["questions"], new_doc["questions"]
+    # A new topic may be added at the end of the file (new questions, not an edit): its questions are listed
+    # as a warning and not compared; "count" in the header then follows the number of questions.
+    old_topics = {q.get("topic") for q in old_qs}
+    added = new_qs[len(old_qs):]
+    if (len(new_qs) > len(old_qs) and [q.get("id") for q in old_qs] == [q.get("id") for q in new_qs[:len(old_qs)]]
+            and all(q.get("topic") not in old_topics for q in added)):
+        by_topic = Counter(q.get("topic") for q in added)
+        warnings.append("new topic(s) added, not checked as an edit: "
+                        + ", ".join(f"{k} ({v} questions)" for k, v in sorted(by_topic.items())))
+        new_qs = new_qs[:len(old_qs)]
     old_meta = {k: v for k, v in old_doc.items() if k != "questions"}
     new_meta = {k: v for k, v in new_doc.items() if k != "questions"}
+    if new_meta.get("count") == len(new_doc["questions"]) and old_meta.get("count") == len(old_qs):
+        old_meta.pop("count", None)
+        new_meta.pop("count", None)
     if old_meta != new_meta:
         errors.append(f"file header changed: {sorted(k for k in set(old_meta) | set(new_meta) if old_meta.get(k) != new_meta.get(k))}")
-    old_qs, new_qs = old_doc["questions"], new_doc["questions"]
     if [q.get("id") for q in old_qs] != [q.get("id") for q in new_qs]:
         errors.append("the list of ids or their order changed")
         return errors, warnings, []
