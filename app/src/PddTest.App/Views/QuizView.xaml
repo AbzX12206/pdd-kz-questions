@@ -201,6 +201,14 @@
                     <!-- Media (moved beside the question on wide windows) -->
                     <Border x:Name="MediaPanel" Grid.Row="1" Grid.Column="0" Margin="{StaticResource Gap.Bottom.M}" Visibility="{Binding ShowMediaPanel, Converter={StaticResource BoolToVis}}">
                         <Grid>
+                        <StackPanel>
+                        <!-- Verified scene of the road situation (scripts/scenes), shown when the question has no media of the user's own -->
+                        <Border Visibility="{Binding ShowScene, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Left" Margin="0,0,0,12"
+                                CornerRadius="{StaticResource Radius.M}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="{DynamicResource Border.Width}" Padding="2">
+                            <Image Source="{Binding ScenePicture}" MaxHeight="400" MaxWidth="640" Stretch="Uniform"
+                                   AutomationProperties.Name="{StaticResource S.Quiz.Scene}" ToolTip="{StaticResource S.Quiz.SceneTip}"
+                                   AutomationProperties.AutomationId="Quiz.Scene" />
+                        </Border>
                         <!-- Verified sign pictures, shown automatically when the question has no media of the user's own -->
                         <ItemsControl ItemsSource="{Binding SignPictures}" Focusable="False" AutomationProperties.AutomationId="Quiz.SignPictures"
                                       Visibility="{Binding ShowSignPictures, Converter={StaticResource BoolToVis}}">
@@ -221,6 +229,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        </StackPanel>
                         <StackPanel Visibility="{Binding HasMedia, Converter={StaticResource BoolToVis}}">
                             <Border Background="{DynamicResource Brush.SurfaceAlt}" CornerRadius="{StaticResource Radius.M}" Padding="4"
                                     Visibility="{Binding SelectedMedia.IsImage, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">

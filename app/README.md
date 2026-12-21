@@ -126,6 +126,15 @@ UI-тест локально: `dotnet test tests/PddTest.UiTests` на Windows �
 - **Проверка.** `docs/RULE_REFS_REPORT.md` — какая доля rule_ref базы находит свой пункт (тест обновляет файл при
   `PDD_WRITE_REPORTS=1`).
 
+## Схемы ситуаций (версия 0.5.0-pre1)
+
+- Сцены описываются в `data/scenes/<id вопроса>.json` (формат — `scripts/scenes/scene.schema.json`, описание —
+  `docs/IMAGES_AUDIT.md`), SVG строит `python scripts/scenes/build_scenes.py`. В сборку копируются
+  `data/scenes/index.json` и `data/scenes/svg/*.svg` (`Data\scenes\`).
+- Показываются только сцены с `scene_verified: true` (независимая проверка, `docs/SCENES_REVIEW.md`). Новая сцена:
+  написать JSON с `scene_check`, `build_scenes.py`, проверить, поставить `scene_verified` и
+  `verified_sha256` (`build_scenes.py --hash <id>`).
+
 ## Первая помощь («Алғашқы көмек», версия 0.4.0)
 
 - **Раздел навигации** «Алғашқы көмек»: пометка «Бұл — оқу материалы, дәрігерлік көмекті алмастырмайды.», номера

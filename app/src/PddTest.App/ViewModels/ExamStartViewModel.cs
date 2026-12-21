@@ -32,7 +32,7 @@ namespace PddTest.App.ViewModels
         public override async Task OnNavigatedTo()
         {
             var s = _state.Settings;
-            var pool = await Task.Run(() => _state.Study.ExamPool(_state.QuestionsWithMedia).Count);
+            var pool = await Task.Run(() => _state.Study.ExamPool(_state.QuestionsWithPicture).Count);
             HasActiveExam = await Task.Run(() => _state.Study.HasActiveExam());
             int count = System.Math.Min(s.ExamQuestionCount, pool);
             QuestionsValue = count.ToString();
@@ -41,7 +41,7 @@ namespace PddTest.App.ViewModels
             PoolText = Loc.Format("S.ExamStart.Pool", pool);
             int excluded = 0;
             foreach (var q in _state.Bank.OkQuestions)
-                if (q.NeedsImage && !_state.QuestionsWithMedia.Contains(q.Id)) excluded++;
+                if (q.NeedsImage && !_state.QuestionsWithPicture.Contains(q.Id)) excluded++;
             ExcludedText = s.ExamIncludeWithoutImage || excluded == 0 ? "" : Loc.Format("S.ExamStart.Excluded", excluded);
             CanStart = pool > 0;
         }
@@ -55,7 +55,7 @@ namespace PddTest.App.ViewModels
                 var old = _state.Study.RestoreActiveExam();
                 if (old != null) _state.Study.AbandonExam(old);
             }
-            var session = await Task.Run(() => _state.Study.CreateExam(_state.QuestionsWithMedia));
+            var session = await Task.Run(() => _state.Study.CreateExam(_state.QuestionsWithPicture));
             await _main.StartQuiz(session);
         }
 

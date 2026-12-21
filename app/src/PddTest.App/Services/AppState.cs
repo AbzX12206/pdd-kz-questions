@@ -11,6 +11,7 @@ using PddTest.Core.Options;
 using PddTest.Core.Questions;
 using PddTest.Core.Rules;
 using PddTest.Core.Sessions;
+using PddTest.Core.Scenes;
 using PddTest.Core.Signs;
 using PddTest.Core.Storage;
 
@@ -21,6 +22,7 @@ namespace PddTest.App.Services
     {
         private QuestionSearch? _search;
         private HashSet<string> _withMedia = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _withPicture = new HashSet<string>(StringComparer.Ordinal);
 
         public AppState(AppPaths paths, ILog log, ProgressStore store, string bundledDataDir, IImageProcessor images)
         {
@@ -48,6 +50,14 @@ namespace PddTest.App.Services
 
         /// <summary>Screenshot runs only: replaces the catalog with demo data (see ScreenshotRunner).</summary>
         internal void UseSignsForScreenshots(SignCatalog catalog) => _signs = catalog;
+
+        private SceneCatalog? _scenes;
+
+        /// <summary>Drawn road situations (Data\scenes\index.json); only verified ones are shown.</summary>
+        public SceneCatalog Scenes => _scenes ??= SceneCatalog.LoadFile(Path.Combine(DataDir, "scenes", "index.json"), Log);
+
+        /// <summary>The verified scene of a question, or null.</summary>
+        public SceneEntry? SceneFor(Question q) => Scenes.For(q.Id);
 
         public SignImages SignImages { get; }
         public SignStudyService SignStudy { get; }
@@ -102,12 +112,18 @@ namespace PddTest.App.Services
 
         public ISet<string> QuestionsWithMedia => _withMedia;
 
+        /// <summary>
+        /// Questions with a picture of their situation: media of the user's own or a verified scene.
+        /// These do not count as "without a picture" (exam pool, editor filter, media library list).
+        /// </summary>
+        public ISet<string> QuestionsWithPicture => _withPicture;
+
         public static string AppVersion
         {
             get
             {
                 var v = Assembly.GetExecutingAssembly().GetName().Version;
-                return v == null ? "0.4.0" : v.Major + "." + v.Minor + "." + v.Build;
+                return v == null ? "0.5.0" : v.Major + "." + v.Minor + "." + v.Build;
             }
         }
 
@@ -182,6 +198,9 @@ namespace PddTest.App.Services
         public void RefreshMediaSet()
         {
             _withMedia = Store.QuestionIdsWithMedia();
+            var withPicture = new HashSet<string>(_withMedia, StringComparer.Ordinal);
+            withPicture.UnionWith(Scenes.VerifiedQuestionIds);
+            _withPicture = withPicture;
             MediaChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -199,6 +218,6 @@ namespace PddTest.App.Services
         };
 
         public IEnumerable<Question> QuestionsWithoutImage()
-            => Bank.Questions.Where(q => Signs.IsWithoutImage(q, _withMedia.Contains(q.Id)));
+            => Bank.Questions.Where(q => Signs.IsWithoutImage(q, _withPicture.Contains(q.Id)));
     }
 }

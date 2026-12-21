@@ -1,0 +1,217 @@
+"""Tests of the scene generator (scripts/scenes): format checks, SVG subset, committed files up to date."""
+from __future__ import annotations
+
+import copy
+import json
+import re
+import subprocess
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "scenes"))
+
+import render  # noqa: E402
+import schema  # noqa: E402
+
+QUESTIONS = {q["id"]: q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8"))["questions"]}
+SCENES = ROOT / "data" / "scenes"
+
+# The subset SvgLite.cs reads (app/src/PddTest.Core/Signs/SvgLite.cs).
+ELEMENTS = {"svg", "g", "rect", "circle", "polygon", "path", "text"}
+ATTRS = {"xmlns", "viewBox", "width", "height", "x", "y", "rx", "cx", "cy", "r", "points", "d", "fill", "stroke",
+         "stroke-width", "stroke-linecap", "stroke-linejoin", "transform", "font-size", "font-weight", "font-family",
+         "text-anchor"}
+PATH_RE = re.compile(r"^[MLHVQCZmlhvqcz0-9\s.,\-]+$")
+TRANSFORM_RE = re.compile(r"^((rotate|translate|scale)\([^)]*\)\s*)+$")
+COLOR_RE = re.compile(r"^(#[0-9A-Fa-f]{6}|none)$")
+
+BASE = {
+    "schema_version": 1, "question": "perekrestki-040",
+    "scene_check": "Две машины на перекрёстке равнозначных дорог, Б справа от А.",
+    "road": {"type": "cross", "arms": {"N": {}, "E": {}, "S": {}, "W": {}}},
+    "vehicles": [{"kind": "car", "label": "А", "arm": "S", "move": "straight"},
+                 {"kind": "car", "label": "Б", "arm": "E", "move": "straight"}],
+    "scene_verified": False,
+}
+
+FULL = {
+    "schema_version": 1, "question": "perekrestki-040", "scene_check": "Проверка всех элементов формата сцены.",
+    "view": {"center": [0, -2], "width": 60},
+    "road": {"type": "cross", "main": ["S", "W"], "arms": {
+        "N": {"give_way_line": True, "tram": True}, "E": {"lanes_in": 2, "lanes_out": 2, "center_line": "solid", "stop_line": True, "lane_arrows": ["r", "sl"]},
+        "S": {"crosswalk": True, "tram": True, "center_line": "double"}, "W": {"lanes_in": 2, "lane_line": "solid"}}},
+    "vehicles": [{"kind": "car", "role": "you", "arm": "S", "move": "left", "signal": "left", "label": "1"},
+                 {"kind": "truck", "arm": "N", "move": "right", "signal": "right", "label": "2"},
+                 {"kind": "bus", "arm": "E", "lane": 2, "move": "u_turn", "signal": "hazard"},
+                 {"kind": "motorcycle", "arm": "W", "move": "straight"},
+                 {"kind": "tram", "arm": "N", "move": "straight", "dist": 12},
+                 {"kind": "ambulance", "arm": "E", "outgoing": True, "beacon": "blue_red"},
+                 {"kind": "police", "arm": "E", "lane": 2, "outgoing": True, "dist": 10, "beacon": "blue"},
+                 {"kind": "bicycle", "arm": "S", "dist": 12}],
+    "signs": [{"code": "2.1", "arm": "S", "plates": ["7.13"]}, {"code": "2.4", "arm": "N", "plates": ["7.13"]},
+              {"code": "2.5", "arm": "E", "dist": 10}],
+    "lights": [{"arm": "E", "signal": "red", "section": "right_on"}, {"arm": "N", "signal": "yellow_flashing"}],
+    "controller": {"facing": "S", "pose": "arms_side"},
+    "pedestrians": [{"at": [-6, -10], "heading": "E", "label": "4"}],
+    "railway": {"arm": "N", "dist": 20, "barrier": "closed", "signal": "red_flashing"},
+    "arrows": [{"points": [[0, -20], [5, -15], [5, -8]], "color": "white"}],
+    "scene_verified": False,
+}
+
+
+def errors_of(scene):
+    return schema.check_scene(scene, scene["question"], QUESTIONS)
+
+
+def check_subset(testcase, svg_text):
+    root = ET.fromstring(svg_text)
+    for e in root.iter():
+        tag = e.tag.split("}")[-1]
+        testcase.assertIn(tag, ELEMENTS, tag)
+        for k, v in e.attrib.items():
+            testcase.assertIn(k, ATTRS, k)
+            if k == "d":
+                testcase.assertRegex(v, PATH_RE)
+            if k == "transform":
+                testcase.assertRegex(v, TRANSFORM_RE)
+            if k in ("fill", "stroke"):
+                testcase.assertRegex(v, COLOR_RE)
+        if tag == "text":
+            testcase.assertRegex((e.text or "").strip(), r"^([0-9]{1,2}|[А-ЯӘҒҚҢӨҰҮҺІA-Z]|STOP)$", "only labels and sign text")
+
+
+class FormatTests(unittest.TestCase):
+    def test_base_and_full_scenes_are_valid(self):
+        self.assertEqual(errors_of(BASE), [])
+        self.assertEqual(errors_of(FULL), [])
+
+    def test_unknown_key_and_bad_enum(self):
+        s = copy.deepcopy(BASE)
+        s["vehicles"][0]["speed"] = 60
+        s["road"]["type"] = "star"
+        e = " ".join(errors_of(s))
+        self.assertIn("unknown key speed", e)
+        self.assertIn("star", e)
+
+    def test_letter_label_must_be_in_question(self):
+        s = copy.deepcopy(BASE)
+        s["vehicles"][1]["label"] = "Ж"
+        self.assertTrue(any("not used as a word" in e for e in errors_of(s)))
+
+    def test_priority_signs_agree_with_main_road(self):
+        s = copy.deepcopy(BASE)
+        s["signs"] = [{"code": "2.4", "arm": "S"}]
+        self.assertTrue(any("secondary road" in e for e in errors_of(s)))
+        s["road"]["main"] = ["S", "N"]
+        self.assertTrue(any("secondary road" in e for e in errors_of(s)))
+        s["signs"] = [{"code": "2.1", "arm": "E"}]
+        self.assertTrue(any("main road" in e for e in errors_of(s)))
+
+    def test_sign_without_drawn_picture(self):
+        s = copy.deepcopy(BASE)
+        s["signs"] = [{"code": "1.6", "arm": "S"}]
+        self.assertTrue(any("no drawn picture" in e for e in errors_of(s)))
+
+    def test_lanes_moves_and_trams(self):
+        s = copy.deepcopy(BASE)
+        s["vehicles"][0]["lane"] = 2
+        s["vehicles"].append({"kind": "tram", "arm": "N", "move": "left"})
+        e = " ".join(errors_of(s))
+        self.assertIn("lane 2 > lanes_in", e)
+        self.assertIn("tram on an arm without tracks", e)
+        self.assertIn("trams only go straight", e)
+        o = copy.deepcopy(BASE)
+        o["road"]["arms"]["W"] = {"lanes_out": 0}
+        o["vehicles"][1]["move"] = "straight"   # from E straight = into W, which is one-way towards the junction
+        self.assertTrue(any("one-way arm W" in x for x in errors_of(o)))
+        t = copy.deepcopy(BASE)
+        t["road"] = {"type": "tee", "arms": {"E": {}, "S": {}, "W": {}}}
+        t["vehicles"][1]["move"] = "left"   # from E turning left = to S: fine; straight from S: no N arm
+        self.assertTrue(any("missing arm N" in x for x in errors_of(t)))
+
+    def test_vehicles_must_not_overlap(self):
+        s = copy.deepcopy(BASE)
+        s["vehicles"].append({"kind": "truck", "arm": "S", "dist": 5})
+        self.assertTrue(any("overlap" in e for e in errors_of(s)))
+
+    def test_road_type_and_arms(self):
+        s = copy.deepcopy(BASE)
+        s["road"] = {"type": "straight", "arms": {"N": {}, "E": {}}}
+        s["vehicles"] = []
+        self.assertTrue(any("two opposite arms" in e for e in errors_of(s)))
+
+    def test_verified_needs_current_hash(self):
+        s = copy.deepcopy(BASE)
+        s["scene_verified"] = True
+        self.assertTrue(any("verified_sha256" in e for e in errors_of(s)))
+        s["verified_sha256"] = schema.scene_hash(s, QUESTIONS["perekrestki-040"])
+        self.assertEqual(errors_of(s), [])
+        s["vehicles"][0]["move"] = "left"
+        self.assertTrue(any("changed after the check" in e for e in errors_of(s)))
+
+    def test_hash_covers_the_question(self):
+        q = copy.deepcopy(QUESTIONS["perekrestki-040"])
+        h1 = schema.scene_hash(BASE, q)
+        q["correct"] = (q["correct"] + 1) % len(q["options"])
+        self.assertNotEqual(h1, schema.scene_hash(BASE, q))
+        review = dict(BASE, review_note="ok", scene_verified=True)
+        self.assertEqual(schema.scene_hash(review, QUESTIONS["perekrestki-040"]), h1)
+
+
+class RenderTests(unittest.TestCase):
+    def test_full_scene_uses_only_the_svglite_subset(self):
+        check_subset(self, render.render(FULL))
+
+    def test_deterministic(self):
+        self.assertEqual(render.render(FULL), render.render(copy.deepcopy(FULL)))
+
+    def test_view_size(self):
+        root = ET.fromstring(render.render(BASE))
+        self.assertEqual(root.get("viewBox"), "0 0 440 275")
+
+    def test_plate_713_is_drawn_as_the_driver_sees_it(self):
+        # Main road from the south turning west. A driver coming from the north (heading south) sees the main road
+        # straight ahead (up) and to the right; one from the south sees it behind (down) and to the left.
+        L = render.Layout({"type": "cross", "main": ["S", "W"], "arms": {"N": {}, "E": {}, "S": {}, "W": {}}})
+        def thick(arm):
+            out = render.plate_713(L, arm, 0, 0, 40, 30)
+            dirs = set()
+            for m in re.finditer(r'd="M0 0 L(-?[\d.]+) (-?[\d.]+)" fill="none" stroke="#1A1A1A" stroke-width="4.5"', out):
+                x, y = float(m.group(1)), float(m.group(2))
+                dirs.add("right" if x > 0 else "left" if x < 0 else "down" if y > 0 else "up")
+            return dirs
+        self.assertEqual(thick("N"), {"up", "right"})
+        self.assertEqual(thick("S"), {"down", "left"})
+
+    def test_letter_and_digit_labels_are_text(self):
+        svg = render.render(BASE)
+        self.assertIn(">А</text>", svg)
+        self.assertIn(">Б</text>", svg)
+
+
+class CommittedScenesTests(unittest.TestCase):
+    def test_build_check_passes(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "scenes" / "build_scenes.py"), "--check"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_every_scene_has_a_picture_in_the_subset(self):
+        index = json.loads((SCENES / "index.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(index["scenes"]), 12)
+        for item in index["scenes"]:
+            p = ROOT / "data" / item["svg"]
+            self.assertTrue(p.exists(), p)
+            check_subset(self, p.read_text(encoding="utf-8"))
+
+    def test_prototype_covers_perekrestki(self):
+        ids = [p.stem for p in SCENES.glob("perekrestki-*.json")]
+        self.assertGreaterEqual(len(ids), 12)
+        diffs = {QUESTIONS[i]["difficulty"] for i in ids}
+        self.assertGreaterEqual(len(diffs), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

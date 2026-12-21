@@ -126,6 +126,7 @@ namespace PddTest.App.Services
                     await ShotSigns(t);
                     await ShotPddText(t);
                     await ShotFirstAid(t);
+                    await ShotScene(t);
                 }
 
                 // Large text (150 %), light theme.
@@ -135,6 +136,13 @@ namespace PddTest.App.Services
                 await Shot("scale150", "14-settings", () => _main.NavigateSection(Section.Settings));
                 await ShotSigns("scale150");
                 await ShotPddText("scale150");
+                // A question with a drawn scene at 150 % in all three themes.
+                foreach (var theme in new[] { ThemeMode.Light, ThemeMode.Dark, ThemeMode.HighContrast })
+                {
+                    SetTheme(theme, 150);
+                    await ShotScene(theme == ThemeMode.Light ? "scale150" : "scale150-" + theme.ToString().ToLowerInvariant());
+                }
+                SetTheme(ThemeMode.Light, 150);
 
                 // Minimum window size, collapsed navigation.
                 SetTheme(ThemeMode.Light, 100);
@@ -187,7 +195,7 @@ namespace PddTest.App.Services
 
         private async Task ShotExam(string t)
         {
-            var exam = _state.Study.CreateExam(_state.QuestionsWithMedia);
+            var exam = _state.Study.CreateExam(_state.QuestionsWithPicture);
             // Show the media layout: give the third question a demo image if no question of this exam has one.
             if (_demoMedia.Count > 0 && exam.Items.Count > 2 && !exam.Items.Any(i => _state.QuestionsWithMedia.Contains(i.Question.Id)))
             {
@@ -384,6 +392,33 @@ namespace PddTest.App.Services
             });
         }
 
+        /// <summary>A question with a verified scene of the road situation (no media of the user's own), before and after the answer.</summary>
+        private async Task ShotScene(string t)
+        {
+            var q = _state.Bank.OkQuestions.FirstOrDefault(x => x.Id == "perekrestki-100" && _state.SceneFor(x) != null && !_state.QuestionsWithMedia.Contains(x.Id))
+                ?? _state.Bank.OkQuestions.FirstOrDefault(x => _state.SceneFor(x) != null && !_state.QuestionsWithMedia.Contains(x.Id));
+            if (q == null)
+            {
+                _problems.Add("Scenes: no question with a verified scene");
+                return;
+            }
+            QuizViewModel? quiz = null;
+            var session = _state.Study.CreateFromQuestions(QuizMode.Search, new[] { q }, 0);
+            await Shot(t, "33-question-scene", async () =>
+            {
+                quiz = await _main.StartQuiz(session);
+                await Settle();
+                if (!quiz.ShowScene) _problems.Add("Scenes: the scene of " + q.Id + " is not shown");
+                if (quiz.ShowNoImageBanner) _problems.Add("Scenes: " + q.Id + " still shows the no-picture banner");
+            });
+            if (quiz == null) return;
+            await Shot(t, "34-question-scene-answered", async () =>
+            {
+                quiz.SelectIndex(session.Current!.Order.CorrectDisplay);
+                await Settle();
+            });
+        }
+
         // ---------- capture ----------
 
         private async Task Shot(string group, string name, Func<Task> action)
@@ -533,7 +568,7 @@ namespace PddTest.App.Services
                 // Two finished exams for the history.
                 for (int e = 0; e < 2; e++)
                 {
-                    var exam = _state.Study.CreateExam(_state.QuestionsWithMedia);
+                    var exam = _state.Study.CreateExam(_state.QuestionsWithPicture);
                     for (int i = 0; i < exam.Items.Count; i++)
                     {
                         exam.GoTo(i);

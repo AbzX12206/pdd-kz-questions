@@ -48,9 +48,13 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private bool _timerWarning;
         [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowMediaPanel))] private bool _hasMedia;
         [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowMediaPanel))] private bool _showSignPictures;
+        [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowMediaPanel), nameof(ShowScene))] private System.Windows.Media.ImageSource? _scenePicture;
 
-        /// <summary>Media of the user's own, or (when there is none) the verified pictures of the question's signs.</summary>
-        public bool ShowMediaPanel => HasMedia || ShowSignPictures;
+        /// <summary>A verified scene of the road situation (only when the user has no media of their own).</summary>
+        public bool ShowScene => ScenePicture != null;
+
+        /// <summary>Media of the user's own, or (when there is none) the verified scene and the verified pictures of the question's signs.</summary>
+        public bool ShowMediaPanel => HasMedia || ShowSignPictures || ShowScene;
 
         public ObservableCollection<SignPictureViewModel> SignPictures { get; } = new ObservableCollection<SignPictureViewModel>();
         [ObservableProperty] private bool _showNoImageBanner;
@@ -156,6 +160,7 @@ namespace PddTest.App.ViewModels
                 HasMedia = false;
                 SignPictures.Clear();
                 ShowSignPictures = false;
+                ScenePicture = null;
                 ShowNoImageBanner = false;
                 ShowFeedback = false;
                 return;
@@ -275,6 +280,7 @@ namespace PddTest.App.ViewModels
             Media.Clear();
             SignPictures.Clear();
             ShowSignPictures = false;
+            ScenePicture = null;
             SelectedMedia = null;
             var q = _session?.Current?.Question;
             if (q == null) return;
@@ -304,8 +310,21 @@ namespace PddTest.App.ViewModels
                     _state.Log.Error("Could not load sign pictures for question", ex);
                 }
                 ShowSignPictures = SignPictures.Count > 0;
+                // The user's own media has priority over the drawn scene too.
+                if (!HasMedia)
+                {
+                    try
+                    {
+                        var scene = _state.SceneFor(q);
+                        if (scene != null) ScenePicture = _state.SignImages.GetSvg(scene.Svg);
+                    }
+                    catch (Exception ex)
+                    {
+                        _state.Log.Error("Could not load the scene for question", ex);
+                    }
+                }
             }
-            ShowNoImageBanner = q.NeedsImage && !HasMedia && !ShowSignPictures;
+            ShowNoImageBanner = q.NeedsImage && !HasMedia && !ShowSignPictures && !ShowScene;
         }
 
         // ---------- answering and navigation ----------
