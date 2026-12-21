@@ -52,7 +52,7 @@
   {
    "question": "ostanovka-075",
    "svg": "scenes/svg/ostanovka-075.svg",
-   "verified": false,
+   "verified": true,
    "needs_image": true
   },
   {
@@ -94,7 +94,7 @@
   {
    "question": "perekhody-046",
    "svg": "scenes/svg/perekhody-046.svg",
-   "verified": false,
+   "verified": true,
    "needs_image": true
   },
   {
@@ -368,7 +368,7 @@
    "id": "perekrestki-121-2",
    "figure": "2",
    "svg": "scenes/svg/perekrestki-121-2.svg",
-   "verified": false,
+   "verified": true,
    "needs_image": true
   },
   {

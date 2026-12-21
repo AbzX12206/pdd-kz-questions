@@ -101,6 +101,62 @@ def build_ref_index(path: Path = SOURCE_KK):
     return refs
 
 
+def rule_text(ref: str, path: Path = SOURCE_KK) -> str:
+    """The official text of one rule_ref: a point ("п. N", with its subpoints), a subpoint ("п. N M)") or the
+    lines of a sign or marking ("1-қосымша, X", "2-қосымша, X"). "" if it is not found."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    secs = _sections(lines)
+    m = re.match(r"п\. (\d+(?:-\d+)?)(?: (\d+(?:-\d+)?)\))?$", ref)
+    if m:
+        point, sub = m.group(1), m.group(2)
+        out, inside, in_sub = [], False, False
+        for line in secs.get("main", []):
+            if line.startswith("#"):
+                continue
+            pm = POINT_RE.match(line)
+            if pm:
+                if inside and pm.group(1) != point and int(pm.group(1).split("-")[0]) > int(point.split("-")[0]):
+                    break
+                if pm.group(1) == point and not inside:
+                    inside = True
+                    if sub is None:
+                        out.append(line)
+                    continue
+            if not inside:
+                continue
+            if sub is None:
+                out.append(line)
+                continue
+            sm = SUB_RE.match(line)
+            if sm:
+                in_sub = sm.group(1) == sub
+            elif pm:   # some points number their subpoints "1.", "2." (e.g. point 73), as in build_ref_index
+                in_sub = pm.group(1) == sub
+            if in_sub:
+                out.append(line)
+        return "\n".join(x for x in out if x.strip())
+    m = re.match(r"([12])-қосымша, (.+)$", ref)
+    if m:
+        sec = "signs" if m.group(1) == "1" else "marking"
+        code = m.group(2)
+        found = [line for line in secs.get(sec, []) if code in leading_codes(line)]
+        if not found:   # several codes with their names on one line (as in build_ref_index)
+            found = [line for line in secs.get(sec, []) if re.search(rf'(?<![\d.]){re.escape(code)}\.?\s+"', line)]
+        return "\n".join(found)
+    m = re.match(r"(Негізгі ережелер|Ақаулар тізбесі), (\d+)$", ref)
+    if m:
+        sec = "basic" if m.group(1) == "Негізгі ережелер" else "faults"
+        out, inside = [], False
+        for line in secs.get(sec, []):
+            pm = POINT_RE.match(line)
+            if pm:
+                inside = pm.group(1) == m.group(2)
+            if inside and not line.startswith("#"):
+                out.append(line)
+        return "\n".join(x for x in out if x.strip())
+    return ""
+
+
 def leading_codes(line: str):
     """Sign/marking codes a line starts with, expanding ranges like 1.16.1 - 1.16.3."""
     # The official text sometimes ends a code with a dot: "5.19.1. - 5.19.3. "Тұйық""

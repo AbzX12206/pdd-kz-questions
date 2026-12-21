@@ -169,6 +169,38 @@ def _dashes(svg, x, ya, yb, w=0.15, dash=3.0, gap=3.0, color=None, g=None):
         y += dash + gap
 
 
+def _polyline(svg, g, pts, color, w):
+    """A line through pts (y increasing), broken at the crosswalk."""
+    holes = _gaps(g)
+    for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+        cuts = [ya]
+        for ha, hb in holes:
+            if hb > ya and ha < yb:
+                cuts += [max(ha, ya), min(hb, yb)]
+        cuts.append(yb)
+        at = lambda y: xa + (xb - xa) * (y - ya) / (yb - ya) if yb != ya else xa
+        for k in range(0, len(cuts), 2):
+            if cuts[k + 1] > cuts[k]:
+                svg.line((at(cuts[k]), cuts[k]), (at(cuts[k + 1]), cuts[k + 1]), color, w)
+
+
+ISLAND_TAPER = 5.0   # m: the centre line spreads round an island over this length
+
+
+def _island_lines(svg, g, s, left, right):
+    """The centre line (1.1, or 1.3 when center_line is double) in the middle of the carriageway; along the island
+    (plus a taper at both ends) it parts and goes round the island at the edges of the island gap."""
+    isl = s["island"]
+    y, ln = float(isl.get("at", 0)) + g.y0, float(isl.get("length", 10))
+    ya, yb = y - ln / 2, y + ln / 2
+    cx = (left + right) / 2
+    double = s.get("center_line", "solid") == "double"
+    for side, edge in ((-1, left), (1, right)):
+        off = cx + side * 0.15 if double else cx
+        pts = [(off, g.bottom), (off, ya - ISLAND_TAPER), (edge, ya), (edge, yb), (off, yb + ISLAND_TAPER), (off, g.top)]
+        _polyline(svg, g, pts, C["mark"], 0.12 if double else 0.15)
+
+
 def _kerb(svg, x, g):
     svg.line((x, g.bottom), (x, g.top), COL["kerb_edge"], 0.25)
 
@@ -191,9 +223,8 @@ def draw_carriageway(svg, g: Geo, i: int):
     # lines between neighbouring lanes
     for (a0, a1, da, ua), (b0, b1, db, ub) in zip(lanes, lanes[1:]):
         x = a1 if a1 == b0 else None
-        if x is None:          # the island gap lies between them: its edges are solid lines
-            _vline(svg, g, a1, C["mark"], 0.15)
-            _vline(svg, g, b0, C["mark"], 0.15)
+        if x is None:          # the island gap lies between them: the centre line goes round the island
+            _island_lines(svg, g, s, a1, b0)
             continue
         if da != db:
             cl = s.get("center_line", "solid")

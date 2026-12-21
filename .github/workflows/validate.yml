@@ -29,6 +29,8 @@ jobs:
         run: python scripts/validate_signs.py
       - name: Scenes (check and compare the generated SVG with the committed files)
         run: python scripts/scenes/build_scenes.py --check
+      - name: List of questions without a picture (docs/IMAGES_TODO.md up to date)
+        run: python scripts/images_todo.py --check
       - name: Tests of the check scripts
         run: python -m unittest discover -s scripts/tests -v
       # Kazakh editorial pass: wording only. Compares data/questions.json with the target branch of the pull request.

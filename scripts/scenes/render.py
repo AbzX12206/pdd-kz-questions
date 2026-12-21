@@ -191,8 +191,8 @@ def draw_road(svg: Svg, L: Layout):
     for a, s in L.arms.items():
         band(svg, L, a, -s["out"] * LANE - WALK, s["in"] * LANE + WALK, -WALK, FAR, C["walk"])
     for a, s in L.arms.items():
-        # arms reach 1 m into the junction box, so no seam shows where they meet it
-        band(svg, L, a, -s["out"] * LANE, s["in"] * LANE, -1.0 if L.type != "straight" else 0.0, FAR, C["asphalt"])
+        # arms reach 1 m into the junction box (on a straight road: into each other), so no seam shows where they meet
+        band(svg, L, a, -s["out"] * LANE, s["in"] * LANE, -1.0, FAR, C["asphalt"])
     if L.type != "straight":
         svg.rect_world(xmin, ymin, xmax, ymax, C["asphalt"])
 
@@ -203,9 +203,13 @@ def band(svg: Svg, L: Layout, arm, across_a, across_b, along_a, along_b, fill):
 
 
 def dashed(svg: Svg, L: Layout, arm, across, start, end, w=0.2, dash=3.0, gap=3.0):
+    # no dash on a crosswalk of the arm (it lies 1..5 m from the junction, see draw_markings)
+    hole = (1.0, 5.0) if L.arms[arm]["crosswalk"] else None
     t = start
     while t < end:
-        svg.line(L.at(arm, t, across), L.at(arm, min(t + dash, end), across), C["mark"], w)
+        e = min(t + dash, end)
+        if not hole or e <= hole[0] or t >= hole[1]:   # a dash that would touch the zebra is left out
+            svg.line(L.at(arm, t, across), L.at(arm, e, across), C["mark"], w)
         t += dash + gap
 
 
@@ -233,8 +237,12 @@ def draw_markings(svg: Svg, L: Layout):
     for a, s in L.arms.items():
         stop = L.stop_dist(a)
         start = stop + 0.6 if (s["stop"] or s["give_way"]) else 0.5
+        # on a straight road the two arms meet at 0: dashes of the second arm start after a gap, so the pattern
+        # goes on (dash 3 m, gap 3 m) instead of two dashes joining into one 6 m dash
+        phase = 0.0
         if L.type == "straight":
             start = 0.0
+            phase = 3.0 if a in ("S", "W") else 0.0
         # centre line
         if s["center"] == "solid":
             svg.line(L.at(a, start, 0), L.at(a, FAR, 0), C["mark"], 0.2)
@@ -242,15 +250,15 @@ def draw_markings(svg: Svg, L: Layout):
             for d in (-0.2, 0.2):
                 svg.line(L.at(a, start, d), L.at(a, FAR, d), C["mark"], 0.15)
         elif s["center"] == "dashed":
-            dashed(svg, L, a, 0, start, FAR if L.type != "straight" else FAR)
+            dashed(svg, L, a, 0, start + phase, FAR)
         # lane lines
         for k in range(1, s["in"]):
             if s["lane_line"] == "solid":
                 svg.line(L.at(a, start, k * LANE), L.at(a, FAR, k * LANE), C["mark"], 0.15)
             else:
-                dashed(svg, L, a, k * LANE, start, FAR, 0.15)
+                dashed(svg, L, a, k * LANE, start + phase, FAR, 0.15)
         for k in range(1, s["out"]):
-            dashed(svg, L, a, -k * LANE, 0.5 if L.type != "straight" else 0.0, FAR, 0.15)
+            dashed(svg, L, a, -k * LANE, 0.5 if L.type != "straight" else phase, FAR, 0.15)
         if s["crosswalk"]:
             x = -s["out"] * LANE + 0.25
             while x + 0.5 <= s["in"] * LANE - 0.1:
