@@ -152,6 +152,15 @@ def _picture_overlaps(scene: dict) -> list[str]:
     c = view.get("center", [0, 0])
     frame = (c[0] - w / 2, c[1] - w * 0.3125, c[0] + w / 2, c[1] + w * 0.3125)
     ctl = scene.get("controller") or {}
+    if ctl.get("panel") and (scene.get("railway") or {}).get("panel"):
+        out_panel = ["controller.panel and railway.panel: one left panel only"]
+    else:
+        out_panel = []
+    if (scene.get("railway") or {}).get("panel"):
+        import controller
+        frame = (frame[0] + controller.PANEL_W * w / 440, frame[1], frame[2], frame[3])
+        if scene["railway"].get("signal", "none") == "none":
+            out_panel.append("railway.panel needs a signal (off, red_flashing or white_flashing)")
     if ctl.get("panel"):
         # the pose panel covers the left PANEL_W px; the controller on the road must stay visible too
         import controller
@@ -159,6 +168,7 @@ def _picture_overlaps(scene: dict) -> list[str]:
         items.append(("controller", (-2.0, -2.0, 2.0, 2.0)))
     out = [f"{n} is not fully inside the picture (move it or set view.center / view.width)"
            for n, b in items if b[0] < frame[0] or b[1] < frame[1] or b[2] > frame[2] or b[3] > frame[3]]
+    out += out_panel
     items = [it for it in items if not it[0].startswith("vehicles")]
     for i in range(len(items)):
         for j in range(i + 1, len(items)):

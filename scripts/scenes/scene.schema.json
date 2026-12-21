@@ -541,6 +541,10 @@
             "red_flashing",
             "white_flashing"
           ]
+        },
+        "panel": {
+          "type": "boolean",
+          "description": "Also draw the crossing light large on the left (closeup.crossing_panel): two red lamps and a moon-white lamp below. Needs a signal other than none; shift the view west by about 9 m as for controller.panel."
         }
       }
     },
