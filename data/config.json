@@ -40,8 +40,10 @@
     "znaki": 120,
     "razmetka": 65,
     "dtp_pomosch": 35,
-    "tekh_sostoyanie": 25
+    "tekh_sostoyanie": 25,
+    "pervaya_pomosch": 45
   },
+  "topic_min_questions": {"pervaya_pomosch": 80},
   "forbidden_keywords": [
     "айыппұл", "айыппұлы", "айыппұл салу", "АЕК", "теңге", "құқығынан айыру", "құқығынан айырылады",
     "штраф", "МРП", "тенге", "лишение прав"

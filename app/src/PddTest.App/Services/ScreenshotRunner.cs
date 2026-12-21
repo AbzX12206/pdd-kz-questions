@@ -125,6 +125,7 @@ namespace PddTest.App.Services
                     await ShotEditor(t);
                     await ShotSigns(t);
                     await ShotPddText(t);
+                    await ShotFirstAid(t);
                 }
 
                 // Large text (150 %), light theme.
@@ -355,6 +356,31 @@ namespace PddTest.App.Services
             {
                 var vm = await _main.Navigate<PddTextViewModel>(v => v.OpenRef("999-тармақ"));
                 if (!vm.HasMessage || !vm.ShowToc) _problems.Add("PDD text: a missing point gave no message or no contents");
+            });
+        }
+
+        /// <summary>«Алғашқы көмек»: the topic screen with its note, and a first aid question whose source is shown as text.</summary>
+        private async Task ShotFirstAid(string t)
+        {
+            await Shot(t, "31-first-aid", async () =>
+            {
+                var vm = await _main.Navigate<FirstAidViewModel>();
+                if (!vm.CanStart) _problems.Add("First aid: the topic has no questions");
+            });
+            var q = _state.Bank.OkQuestions.FirstOrDefault(x => x.Topic == PddTest.Core.Questions.FirstAid.Topic);
+            if (q == null)
+            {
+                _problems.Add("First aid: no question for the screenshot");
+                return;
+            }
+            await Shot(t, "32-first-aid-feedback", async () =>
+            {
+                var session = _state.Study.CreatePractice(new[] { q.Topic }, new[] { 1, 2, 3 }, shuffleQuestions: false, limit: 1);
+                var quiz = await _main.StartQuiz(session);
+                quiz.SelectIndex(session.Current!.Order.CorrectDisplay);
+                await Settle();
+                if (string.IsNullOrEmpty(quiz.SourceRefText) || !string.IsNullOrEmpty(quiz.RuleRefText))
+                    _problems.Add("First aid: the source of " + session.Current.Question.Id + " is not shown as text");
             });
         }
 

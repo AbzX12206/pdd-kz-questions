@@ -1,0 +1,45 @@
+<UserControl x:Class="PddTest.App.Views.FirstAidView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PddTest.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="{StaticResource Pad.Page}" MaxWidth="820" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Text.Title}" Text="{Binding Title}" TextWrapping="Wrap" />
+            <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.FirstAid.Subtitle}" TextWrapping="Wrap" Margin="{StaticResource Gap.Bottom.L}" />
+
+            <!-- Required note: study material, not medical help. -->
+            <Border Style="{StaticResource Banner}" AutomationProperties.AutomationId="FirstAid.Note">
+                <DockPanel>
+                    <c:Icon DockPanel.Dock="Left" Data="{StaticResource Icon.Warning}" Width="20" Height="20" Margin="0,0,10,0" VerticalAlignment="Top" />
+                    <TextBlock Text="{StaticResource S.FirstAid.Note}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.FirstAid.CallTitle}" />
+                    <TextBlock Text="{StaticResource S.FirstAid.Call}" TextWrapping="Wrap"
+                               LineHeight="{Binding FontSize, RelativeSource={RelativeSource Self}, Converter={StaticResource LineHeightConverter}}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="{StaticResource Gap.Bottom.M}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource S.FirstAid.SourcesTitle}" />
+                    <TextBlock Text="{StaticResource S.FirstAid.Sources}" TextWrapping="Wrap"
+                               LineHeight="{Binding FontSize, RelativeSource={RelativeSource Self}, Converter={StaticResource LineHeightConverter}}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{StaticResource S.FirstAid.NotReviewed}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding CountText}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Button Style="{StaticResource Btn.Primary}" HorizontalAlignment="Left" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}"
+                    AutomationProperties.AutomationId="FirstAid.Start" Padding="24,12">
+                <StackPanel Orientation="Horizontal">
+                    <c:Icon Data="{StaticResource Icon.Play}" Width="18" Height="18" Margin="0,0,8,0" />
+                    <TextBlock Text="{StaticResource S.FirstAid.Start}" FontSize="{DynamicResource Font.Subtitle}" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

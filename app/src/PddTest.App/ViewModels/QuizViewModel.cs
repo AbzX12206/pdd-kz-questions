@@ -38,6 +38,9 @@ namespace PddTest.App.ViewModels
         [ObservableProperty] private string _feedbackTitle = "";
         [ObservableProperty] private string _explanation = "";
         [ObservableProperty] private string _ruleRefText = "";
+
+        /// <summary>Source of a first aid question (not the PDD text): shown as text, «ПДД мәтіні» cannot open it.</summary>
+        [ObservableProperty] private string _sourceRefText = "";
         [ObservableProperty] private bool _isFavorite;
         [ObservableProperty] private bool _isFlagged;
         [ObservableProperty] private string _timerText = "";
@@ -232,7 +235,10 @@ namespace PddTest.App.ViewModels
                 FeedbackTitle = !item.IsAnswered ? Loc.Get("S.Quiz.NotAnswered") : IsCorrect ? Loc.Get("S.Quiz.Correct") : Loc.Get("S.Quiz.Wrong");
                 var q = item.Question;
                 Explanation = q.Explanation;
-                RuleRefText = string.IsNullOrWhiteSpace(q.RuleRef) ? "" : Loc.Format("S.Quiz.RuleRef", PddTest.Core.Questions.RuleRefFormat.Display(q.RuleRef));
+                var shown = string.IsNullOrWhiteSpace(q.RuleRef) ? "" : PddTest.Core.Questions.RuleRefFormat.Display(q.RuleRef);
+                RuleRefText = shown.Length == 0 || q.HasExternalSource ? "" : Loc.Format("S.Quiz.RuleRef", shown);
+                SourceRefText = shown.Length == 0 || !q.HasExternalSource ? ""
+                    : Loc.Format("S.Quiz.SourceRef", q.SourceDoc.Length > 0 ? q.SourceDoc + " (" + shown + ")" : shown);
             }
         }
 
@@ -482,7 +488,7 @@ namespace PddTest.App.ViewModels
         private Task OpenRule()
         {
             var q = _session?.Current?.Question;
-            if (q == null || string.IsNullOrWhiteSpace(q.RuleRef)) return Task.CompletedTask;
+            if (q == null || string.IsNullOrWhiteSpace(q.RuleRef) || q.HasExternalSource) return Task.CompletedTask;
             return _main.OpenRules(q.RuleRef, this);
         }
 

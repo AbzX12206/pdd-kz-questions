@@ -35,6 +35,9 @@ namespace PddTest.Core.Editing
         public bool NativeReviewed { get; set; }
         public string PddEdition { get; set; } = "";
 
+        /// <summary>"source_doc" (first aid questions); kept as it is, not edited in the form.</summary>
+        public string SourceDoc { get; set; } = "";
+
         public static QuestionDraft From(Question q) => new QuestionDraft
         {
             Id = q.Id,
@@ -52,6 +55,7 @@ namespace PddTest.Core.Editing
             Status = q.Status,
             NativeReviewed = q.NativeReviewed,
             PddEdition = q.PddEdition,
+            SourceDoc = q.SourceDoc,
         };
 
         public QuestionDraft Clone()
@@ -67,7 +71,7 @@ namespace PddTest.Core.Editing
         public Question ToQuestion() => new Question(
             Id, Topic.Trim(), QType, Text.Trim(), Options.Select(o => o.Trim()).ToList(), Correct, Explanation.Trim(), RuleRef.Trim(),
             Math.Max(1, Math.Min(3, Difficulty)), SignCodes.Select(s => s.Trim()).Where(s => s.Length > 0).ToList(), NeedsImage,
-            AppliesTo.Count == 0 ? new[] { "all" } : (IReadOnlyList<string>)AppliesTo.ToList(), Status, NativeReviewed, PddEdition);
+            AppliesTo.Count == 0 ? new[] { "all" } : (IReadOnlyList<string>)AppliesTo.ToList(), Status, NativeReviewed, PddEdition, SourceDoc.Trim());
 
         /// <summary>
         /// Fingerprint of the content a user can edit. A base question whose fingerprint differs from the one stored
@@ -116,6 +120,7 @@ namespace PddTest.Core.Editing
             w.WriteNumber("correct", Correct);
             w.WriteString("explanation", Explanation.Trim());
             w.WriteString("rule_ref", RuleRef.Trim());
+            if (SourceDoc.Trim().Length > 0) w.WriteString("source_doc", SourceDoc.Trim());
             w.WriteNumber("difficulty", Math.Max(1, Math.Min(3, Difficulty)));
             w.WriteStartArray("sign_codes");
             foreach (var s in SignCodes.Select(x => x.Trim()).Where(x => x.Length > 0)) w.WriteStringValue(s);
@@ -186,6 +191,7 @@ namespace PddTest.Core.Editing
                 Status = S("status").Length == 0 ? "ok" : S("status"),
                 NativeReviewed = B("native_reviewed"),
                 PddEdition = S("pdd_edition"),
+                SourceDoc = S("source_doc"),
             };
         }
     }

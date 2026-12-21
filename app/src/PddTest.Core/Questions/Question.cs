@@ -9,7 +9,7 @@ namespace PddTest.Core.Questions
         public Question(
             string id, string topic, string qtype, string text, IReadOnlyList<string> options, int correct,
             string explanation, string ruleRef, int difficulty, IReadOnlyList<string> signCodes, bool needsImage,
-            IReadOnlyList<string> appliesTo, string status, bool nativeReviewed, string pddEdition)
+            IReadOnlyList<string> appliesTo, string status, bool nativeReviewed, string pddEdition, string sourceDoc = "")
         {
             Id = id;
             Topic = topic;
@@ -26,6 +26,7 @@ namespace PddTest.Core.Questions
             Status = status;
             NativeReviewed = nativeReviewed;
             PddEdition = pddEdition;
+            SourceDoc = sourceDoc ?? "";
         }
 
         public string Id { get; }
@@ -46,6 +47,15 @@ namespace PddTest.Core.Questions
         public string Status { get; }
         public bool NativeReviewed { get; }
         public string PddEdition { get; }
+
+        /// <summary>
+        /// "source_doc": the document rule_ref points into when it is not the PDD text (first aid questions:
+        /// "ҚР ДСМ-269/2020"). Empty for PDD questions.
+        /// </summary>
+        public string SourceDoc { get; }
+
+        /// <summary>rule_ref points into another document than the PDD text, so «ПДД мәтіні» cannot open it.</summary>
+        public bool HasExternalSource => SourceDoc.Length > 0 || RuleRefFormat.IsExternal(RuleRef);
 
         /// <summary>Only questions with status "ok" go into exams and practice.</summary>
         public bool IsOk => string.Equals(Status, "ok", StringComparison.Ordinal);
