@@ -337,6 +337,32 @@ class TramTurnTests(unittest.TestCase):
         self.assertTrue(errors_of(self.scene("EW", [["E", "W"]])))
 
 
+class CrossingPanelTests(unittest.TestCase):
+    def scene(self, signal):
+        sc = copy.deepcopy(BASE)
+        sc["view"] = {"center": [-9.8, 4], "width": 48}
+        sc["road"] = {"type": "straight", "arms": {"N": {}, "S": {}}}
+        sc["vehicles"] = [{"kind": "car", "arm": "S", "dist": 3}]
+        sc["railway"] = {"arm": "N", "dist": 10, "barrier": "none", "signal": signal, "panel": True}
+        return sc
+
+    def test_signals_differ_and_are_in_the_subset(self):
+        seen = set()
+        for sig in ("off", "red_flashing", "white_flashing"):
+            sc = self.scene(sig)
+            self.assertEqual(errors_of(sc), [], sig)
+            svg = render.render(sc)
+            check_subset(self, svg)
+            seen.add(svg)
+        self.assertEqual(len(seen), 3)
+
+    def test_panel_needs_a_signal_and_is_the_only_panel(self):
+        self.assertTrue(errors_of(self.scene("none")))
+        sc = self.scene("off")
+        sc["controller"] = {"facing": "S", "pose": "arms_side", "panel": True}
+        self.assertTrue(errors_of(sc))
+
+
 class CommittedScenesTests(unittest.TestCase):
     def test_build_check_passes(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "scenes" / "build_scenes.py"), "--check"],

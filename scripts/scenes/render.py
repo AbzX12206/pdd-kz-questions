@@ -784,6 +784,10 @@ def render(scene: dict) -> str:
     for p in scene.get("pedestrians") or []:
         if p.get("label"):
             draw_label(svg, (p["at"][0] + 1.8, p["at"][1] + 1.8), p["label"])
+    rw = scene.get("railway") or {}
+    if rw.get("panel"):
+        from closeup import crossing_panel   # the crossing light large: scripts/scenes/closeup.py
+        svg.add(crossing_panel(rw.get("signal", "none"), svg.hm * PX))
     c = scene.get("controller") or {}
     if c.get("panel"):
         from controller import pose_panel   # the controller's arms, large: scripts/scenes/controller.py

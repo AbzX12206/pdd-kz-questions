@@ -263,3 +263,25 @@ def render_closeup(scene: dict) -> str:
         x += (b - a) + GAP
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(width)}" height="{f(H)}" '
             f'viewBox="0 0 {f(width)} {f(H)}">' + "".join(body) + "</svg>\n")
+
+
+def crossing_panel(signal: str, height: float = 275.0, width: float = 180.0) -> str:
+    """The railway crossing light large, for the left panel of a road scene with railway.panel (п. 24 5), 31, 39):
+    two red lamps side by side and one moon-white lamp below them, on a pole. signal: red_flashing (both red lamps
+    flash; at the crossing they flash in turn), white_flashing, off (nothing lit). The layout is a convention: the
+    Rules name the signals, not where they sit."""
+    H0 = 275.0
+    cx, cy = width / 2, 70.0
+    dx = 40.0
+    wy = cy + 2 * R + 2 * PAD + 26                  # the white lamp, apart from the rays of the red ones
+    red = "flash" if signal == "red_flashing" else "off"
+    white = "flash" if signal == "white_flashing" else "off"
+    parts = [f'<rect x="0" y="0" width="{f(width)}" height="{f(H0)}" fill="{BG}"/>',
+             f'<rect x="{f(width - 2)}" y="0" width="2" height="{f(H0)}" fill="#90A4AE"/>',
+             f'<rect x="{f(cx - 5)}" y="{f(cy)}" width="10" height="{f(H0 - cy)}" fill="{POLE}"/>',
+             _housing(cx - dx - R - PAD, cy - R - PAD, cx + dx + R + PAD, cy + R + PAD),
+             _housing(cx - R - PAD, wy - R - PAD, cx + R + PAD, wy + R + PAD),
+             lamp(cx - dx, cy, "red", red),
+             lamp(cx + dx, cy, "red", red),
+             lamp(cx, wy, "white", white)]
+    return f'<g transform="scale({f(height / H0)})">' + "".join(parts) + "</g>"
