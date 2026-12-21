@@ -1113,7 +1113,7 @@
       "required": [
         "code"
       ],
-      "description": "One road marking of appendix 2 in a small top view (scripts/scenes/marking.py). Shapes follow figure 3 of the Rules.",
+      "description": "One road marking of appendix 2 (scripts/scenes/marking.py): horizontal markings in a small top view, vertical markings 2.1-2.7 in a front view. Shapes follow figure 3 of the Rules.",
       "properties": {
         "code": {
           "type": "string",
@@ -1131,7 +1131,16 @@
             "1.20",
             "1.22",
             "1.23",
-            "1.28"
+            "1.28",
+            "1.11",
+            "1.14.3",
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7"
           ]
         },
         "lights": {
@@ -1153,9 +1162,11 @@
           "type": "string",
           "enum": [
             "plain",
-            "taxi"
+            "taxi",
+            "finishing",
+            "jam"
           ],
-          "description": "1.10: taxi = a yellow car standing at the line."
+          "description": "1.10: taxi = a yellow car standing at the line; 1.14.3: plain = pedestrians cross on their green, finishing = the driver has green and a pedestrian finishes crossing in front, jam = the driver has green and a queue stands right behind the crossing."
         },
         "arrows": {
           "type": "array",

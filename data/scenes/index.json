@@ -116,6 +116,18 @@
    "needs_image": true
   },
   {
+   "question": "perekhody-005",
+   "svg": "scenes/svg/perekhody-005.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekhody-009",
+   "svg": "scenes/svg/perekhody-009.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekhody-045",
    "svg": "scenes/svg/perekhody-045.svg",
    "verified": true,
@@ -502,6 +514,12 @@
    "needs_image": true
   },
   {
+   "question": "razmetka-016",
+   "svg": "scenes/svg/razmetka-016.svg",
+   "verified": false,
+   "needs_image": true
+  },
+  {
    "question": "razmetka-017",
    "svg": "scenes/svg/razmetka-017.svg",
    "verified": true,
@@ -568,6 +586,54 @@
    "needs_image": true
   },
   {
+   "question": "razmetka-029",
+   "svg": "scenes/svg/razmetka-029.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-030",
+   "svg": "scenes/svg/razmetka-030.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-031",
+   "svg": "scenes/svg/razmetka-031.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-032",
+   "svg": "scenes/svg/razmetka-032.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-033",
+   "svg": "scenes/svg/razmetka-033.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-034",
+   "svg": "scenes/svg/razmetka-034.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-035",
+   "svg": "scenes/svg/razmetka-035.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-036",
+   "svg": "scenes/svg/razmetka-036.svg",
+   "verified": false,
+   "needs_image": true
+  },
+  {
    "question": "razmetka-040",
    "svg": "scenes/svg/razmetka-040.svg",
    "verified": true,
@@ -594,6 +660,18 @@
   {
    "question": "razmetka-045",
    "svg": "scenes/svg/razmetka-045.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-046",
+   "svg": "scenes/svg/razmetka-046.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-047",
+   "svg": "scenes/svg/razmetka-047.svg",
    "verified": true,
    "needs_image": true
   },
@@ -642,6 +720,12 @@
   {
    "question": "razmetka-071",
    "svg": "scenes/svg/razmetka-071.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "razmetka-072",
+   "svg": "scenes/svg/razmetka-072.svg",
    "verified": true,
    "needs_image": true
   },
@@ -967,6 +1051,12 @@
    "question": "svetofor-065",
    "svg": "scenes/svg/svetofor-065.svg",
    "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-071",
+   "svg": "scenes/svg/svetofor-071.svg",
+   "verified": false,
    "needs_image": true
   },
   {
