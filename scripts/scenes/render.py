@@ -733,6 +733,9 @@ def draw_railway(svg: Svg, L: Layout, rw: dict):
 # ---------------------------------------------------------------- scene
 
 def render(scene: dict) -> str:
+    if "marking" in scene:
+        from marking import render_marking   # road markings of appendix 2: scripts/scenes/marking.py
+        return render_marking(scene)
     if "closeup" in scene:
         from closeup import render_closeup   # traffic lights seen from the front: scripts/scenes/closeup.py
         return render_closeup(scene)

@@ -325,6 +325,28 @@ def check_tram_turns(road: dict) -> list[str]:
     return errors
 
 
+MARKING_OPTIONS = {"1.9": {"lights", "you_lane"}, "1.10": {"variant"}, "1.18": {"arrows", "you_lane"},
+                   "1.22": {"number"}}
+
+
+def check_marking(m: dict, q: dict) -> list[str]:
+    """A marking scene draws the marking its question is about (sign_codes or rule_ref), with options of that
+    code only."""
+    errors = []
+    extra = set(m) - {"code"} - MARKING_OPTIONS.get(m["code"], set())
+    if extra:
+        errors.append(f"marking {m['code']}: options {sorted(extra)} do not apply")
+    codes = set(q.get("sign_codes") or []) | {r.split(", ")[-1] for r in str(q.get("rule_ref", "")).split("; ")
+                                               if r.startswith("2-қосымша")}
+    if m["code"] not in codes:
+        errors.append(f"marking {m['code']} is not the marking of the question ({sorted(codes)})")
+    if m["code"] == "1.9" and m.get("you_lane") and not 1 <= m["you_lane"] <= 5:
+        errors.append("marking 1.9: you_lane is 1..5 (south to north)")
+    if m["code"] == "1.18" and m.get("you_lane") and not 1 <= m["you_lane"] <= len(m.get("arrows") or [1, 2, 3]):
+        errors.append("marking 1.18: you_lane is one of the lanes, from the left")
+    return errors
+
+
 def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     errors: list[str] = []
     check_schema(scene, SCHEMA, "scene", errors)
@@ -338,13 +360,16 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     q = questions.get(qid)
     if q is None:
         return errors + [f"question {qid} not found"]
-    kinds = [k for k in ("road", "section", "panels", "closeup") if k in scene]
+    kinds = [k for k in ("road", "section", "panels", "closeup", "marking") if k in scene]
     if len(kinds) != 1:
-        return errors + ["a scene has exactly one of road, section, panels, closeup"]
-    if kinds[0] == "closeup":
+        return errors + ["a scene has exactly one of road, section, panels, closeup, marking"]
+    if kinds[0] in ("closeup", "marking"):
         if fig:
-            errors.append("a closeup scene is the picture of its question, not a numbered figure")
-        errors += check_closeup(scene["closeup"])
+            errors.append(f"a {kinds[0]} scene is the picture of its question, not a numbered figure")
+        if kinds[0] == "closeup":
+            errors += check_closeup(scene["closeup"])
+        else:
+            errors += check_marking(scene["marking"], q)
         if not errors and scene.get("scene_verified") and scene.get("verified_sha256") != scene_hash(scene, q):
             errors.append("scene_verified is true but the scene or the question changed after the check "
                           "(verified_sha256 differs): check the scene again")
