@@ -92,6 +92,19 @@
               "$ref": "#/definitions/armSpec"
             }
           }
+        },
+        "tram_turns": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Curved tram tracks through the junction, [from, to]: from the track coming in on arm `from` to the track going out on arm `to` (both arms with tram: true, not opposite).",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/definitions/arm"
+            }
+          }
         }
       }
     },
@@ -459,6 +472,20 @@
             "arm_up",
             "right_arm_forward"
           ]
+        },
+        "panel": {
+          "type": "boolean",
+          "description": "Also draw the controller large on the left (scripts/scenes/controller.py): the arm positions of п. 33 at exact angles. Shift the view by about 9 m west (view.center [-9, y]) so the panel covers no part of the junction."
+        },
+        "tool": {
+          "type": "string",
+          "enum": [
+            "none",
+            "baton",
+            "lantern",
+            "disc"
+          ],
+          "description": "What the controller holds in the right hand in the panel (п. 33: таяқша or a red disc; п. 115 3): a red lantern)."
         }
       }
     },

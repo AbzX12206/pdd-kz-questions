@@ -289,6 +289,54 @@ class CloseupTests(unittest.TestCase):
         self.assertGreater(flash.count("stroke-linecap"), on.count("stroke-linecap"), "flashing rays drawn")
 
 
+class ControllerPanelTests(unittest.TestCase):
+    def scene(self, **ctl):
+        sc = copy.deepcopy(BASE)
+        sc["view"] = {"center": [-9.8, 0], "width": 48}
+        sc["vehicles"] = [{"kind": "car", "arm": "E", "dist": 3}]
+        sc["controller"] = dict({"facing": "S", "pose": "arms_side", "panel": True, "tool": "baton"}, **ctl)
+        return sc
+
+    def test_every_pose_and_tool_is_in_the_subset(self):
+        seen = set()
+        for pose in ("arms_down", "arms_side", "arm_up", "right_arm_forward"):
+            for tool in ("none", "baton", "lantern", "disc"):
+                sc = self.scene(pose=pose, tool=tool)
+                self.assertEqual(errors_of(sc), [], (pose, tool))
+                svg = render.render(sc)
+                check_subset(self, svg)
+                seen.add(svg)
+        self.assertEqual(len(seen), 16, "every pose and tool is drawn differently")
+
+    def test_nothing_under_the_panel(self):
+        sc = self.scene()
+        sc["vehicles"] = [{"kind": "car", "arm": "W", "dist": 12}]
+        self.assertTrue(any("inside the picture" in e for e in errors_of(sc)))
+        sc = self.scene()
+        sc["view"] = {"center": [5, 0], "width": 48}
+        self.assertTrue(any("controller" in e for e in errors_of(sc)), "the controller must not be under the panel")
+
+
+class TramTurnTests(unittest.TestCase):
+    def scene(self, arms, turns):
+        sc = copy.deepcopy(BASE)
+        sc["road"] = {"type": "cross", "arms": {a: ({"tram": True} if a in arms else {}) for a in "NESW"},
+                      "tram_turns": turns}
+        sc["vehicles"] = [{"kind": "tram", "arm": "E", "dist": 3}]
+        return sc
+
+    def test_turn_is_drawn_as_curved_rails(self):
+        sc = self.scene("ESW", [["E", "S"]])
+        self.assertEqual(errors_of(sc), [])
+        svg = render.render(sc)
+        check_subset(self, svg)
+        self.assertEqual(len(re.findall(r'd="M[^"]* Q', svg)), 2, "two rails of the turning track")
+
+    def test_turn_needs_tracks_on_both_arms_and_a_side_arm(self):
+        self.assertTrue(errors_of(self.scene("EW", [["E", "S"]])))
+        self.assertTrue(errors_of(self.scene("EW", [["E", "W"]])))
+
+
 class CommittedScenesTests(unittest.TestCase):
     def test_build_check_passes(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "scenes" / "build_scenes.py"), "--check"],

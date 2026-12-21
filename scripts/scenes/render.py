@@ -111,6 +111,7 @@ class Layout:
         self.type = road["type"]
         self.arms = {a: self._spec(s) for a, s in road["arms"].items()}
         self.main = list(road.get("main") or [])
+        self.tram_turns = [tuple(t) for t in road.get("tram_turns") or []]
         self.island = float(road.get("island_radius", 8))
         if self.type == "roundabout":
             self.ring_outer = self.island + 2 * LANE
@@ -229,6 +230,21 @@ def draw_tram(svg: Svg, L: Layout):
                     p1, p2 = L.at(a, FAR, track + rail), L.at(a, 0, track + rail)
                 svg.line(p1, p2, C["rail"], 0.18)
         done.add(a)
+    # a turning track: the rail at `across` on the incoming track of arm a goes on as the rail at -across on the
+    # outgoing track of arm b (each rail stays on the same side of the tram); a quadratic curve with its control
+    # point where the two straight rails would meet
+    for a, b in L.tram_turns:
+        for rail in (-0.75, 0.75):
+            off = LANE / 2 + rail
+            p1, q1 = L.at(a, 0, off), L.at(a, 1, off)
+            p2, q2 = L.at(b, 0, -off), L.at(b, 1, -off)
+            u, v = (p1[0] - q1[0], p1[1] - q1[1]), (p2[0] - q2[0], p2[1] - q2[1])
+            det = u[0] * v[1] - u[1] * v[0]
+            t = ((p2[0] - p1[0]) * v[1] - (p2[1] - p1[1]) * v[0]) / det
+            c = (p1[0] + u[0] * t, p1[1] + u[1] * t)
+            (x1, y1), (cx, cy), (x2, y2) = svg.p(p1), svg.p(c), svg.p(p2)
+            svg.add(f'<path d="M{f(x1)} {f(y1)} Q{f(cx)} {f(cy)} {f(x2)} {f(y2)}" fill="none" stroke="{C["rail"]}" '
+                    f'stroke-width="{f(0.18 * PX)}"/>')
 
 
 def draw_markings(svg: Svg, L: Layout):
@@ -768,4 +784,8 @@ def render(scene: dict) -> str:
     for p in scene.get("pedestrians") or []:
         if p.get("label"):
             draw_label(svg, (p["at"][0] + 1.8, p["at"][1] + 1.8), p["label"])
+    c = scene.get("controller") or {}
+    if c.get("panel"):
+        from controller import pose_panel   # the controller's arms, large: scripts/scenes/controller.py
+        svg.add(pose_panel(c["pose"], c.get("tool", "none"), svg.hm * PX))
     return svg.render()
