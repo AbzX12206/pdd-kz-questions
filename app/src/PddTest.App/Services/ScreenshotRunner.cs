@@ -417,6 +417,21 @@ namespace PddTest.App.Services
                 quiz.SelectIndex(session.Current!.Order.CorrectDisplay);
                 await Settle();
             });
+
+            // A scene with a traffic light and an additional section (0.5.0-pre2).
+            var lq = _state.Bank.OkQuestions.FirstOrDefault(x => x.Id == "svetofor-021" && _state.SceneFor(x) != null && !_state.QuestionsWithMedia.Contains(x.Id));
+            if (lq == null)
+            {
+                _problems.Add("Scenes: svetofor-021 has no verified scene");
+                return;
+            }
+            var lsession = _state.Study.CreateFromQuestions(QuizMode.Search, new[] { lq }, 0);
+            await Shot(t, "35-question-scene-light", async () =>
+            {
+                var lquiz = await _main.StartQuiz(lsession);
+                await Settle();
+                if (!lquiz.ShowScene) _problems.Add("Scenes: the scene of " + lq.Id + " is not shown");
+            });
         }
 
         // ---------- capture ----------

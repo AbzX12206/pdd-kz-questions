@@ -1,0 +1,34 @@
+{
+  "seed": 20261221,
+  "total": 46,
+  "chosen": {
+    "perekrestki": [
+      "perekrestki-021",
+      "perekrestki-026",
+      "perekrestki-033",
+      "perekrestki-039",
+      "perekrestki-056",
+      "perekrestki-094",
+      "perekrestki-099",
+      "perekrestki-107",
+      "perekrestki-114",
+      "perekrestki-117"
+    ],
+    "speczignaly": [
+      "speczignaly-005",
+      "speczignaly-010",
+      "speczignaly-023",
+      "speczignaly-028"
+    ],
+    "svetofor": [
+      "svetofor-009",
+      "svetofor-012",
+      "svetofor-014",
+      "svetofor-017",
+      "svetofor-018",
+      "svetofor-021",
+      "svetofor-058",
+      "svetofor-061"
+    ]
+  }
+}

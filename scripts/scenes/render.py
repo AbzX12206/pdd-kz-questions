@@ -43,8 +43,8 @@ ARROW_FREE = {"black": "#212121", "white": "#FFFFFF", "red": "#E53935", "blue": 
 DEFAULT_COLORS = ["blue", "red", "green", "yellow", "gray", "orange", "white", "black"]
 
 SIZE = {  # length, width in metres
-    "car": (4.6, 2.0), "truck": (7.5, 2.5), "bus": (11.0, 2.55), "tram": (12.0, 2.6), "motorcycle": (2.6, 1.1),
-    "bicycle": (1.9, 0.7), "ambulance": (5.4, 2.1), "police": (4.8, 2.0),
+    "car": (4.6, 2.0), "truck": (7.5, 2.5), "bus": (11.0, 2.55), "tram": (12.0, 2.6), "motorcycle": (3.4, 1.6),
+    "bicycle": (2.6, 1.2), "ambulance": (5.4, 2.1), "police": (4.8, 2.0),
 }
 
 
@@ -140,6 +140,7 @@ class Layout:
             "stop": bool(s.get("stop_line")), "give_way": bool(s.get("give_way_line")),
             "crosswalk": bool(s.get("crosswalk")), "tram": bool(s.get("tram")),
             "lane_arrows": list(s.get("lane_arrows") or []),
+            "stop_at": s.get("stop_line_dist"),
         }
 
     def frame(self, arm):
@@ -159,6 +160,8 @@ class Layout:
         return -(self.arms[arm]["out"] - lane + 0.5) * LANE
 
     def stop_dist(self, arm):
+        if self.arms[arm]["stop_at"] is not None:
+            return float(self.arms[arm]["stop_at"])
         return 6.0 if self.arms[arm]["crosswalk"] else 1.0
 
     def turn_target(self, arm, move):
@@ -256,10 +259,14 @@ def draw_markings(svg: Svg, L: Layout):
         if s["stop"]:
             band(svg, L, a, 0.1, s["in"] * LANE - 0.1, stop, stop + 0.4, C["mark"])
         if s["give_way"]:
-            x = 0.2
-            while x + 0.6 <= s["in"] * LANE - 0.1:
-                svg.poly([L.at(a, stop, x), L.at(a, stop, x + 0.6), L.at(a, stop + 0.9, x + 0.3)], C["mark"])
-                x += 1.2
+            # 1.13: triangles with the point towards the driver, across the whole width of the lanes
+            width = s["in"] * LANE - 0.2
+            n = max(3, int(width // 0.95))
+            step = width / n
+            for k in range(n):
+                x = 0.1 + k * step + 0.1
+                w = step - 0.2
+                svg.poly([L.at(a, stop, x), L.at(a, stop, x + w), L.at(a, stop + 1.6, x + w / 2)], C["mark"])
         for i, code in enumerate(s["lane_arrows"][: s["in"]]):
             if code:
                 lane_arrow(svg, L, a, L.in_offset(a, i + 1), stop + 7.0, code)
@@ -330,11 +337,12 @@ def draw_vehicle(svg: Svg, L: Layout, v: dict, color: str):
         out.append(f'<rect x="{f(-wp / 2 + 3)}" y="{f(-lp / 2 + 9)}" width="{f(wp - 6)}" height="7" rx="2" fill="{C["glass"]}"/>')
         out.append(f'<rect x="{f(-wp / 2 + 3)}" y="{f(lp / 2 - 11)}" width="{f(wp - 6)}" height="5" rx="2" fill="{C["glass"]}"/>')
         if k == "police":
-            out.append(f'<rect x="{f(-wp / 2)}" y="-3" width="{f(wp)}" height="6" fill="#1E63D6"/>')
+            out.append(f'<rect x="{f(-wp / 2)}" y="6" width="{f(wp)}" height="5" fill="#1E63D6"/>')
         if k == "ambulance":
             out.append('<rect x="-2" y="-1" width="4" height="14" fill="#D32F2F"/><rect x="-7" y="4" width="14" height="4" fill="#D32F2F"/>')
     elif k in ("truck",):
-        out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2 + 20)}" width="{f(wp)}" height="{f(lp - 20)}" rx="2" fill="#ECEFF1" stroke="{C["outline"]}" stroke-width="1.5"/>')
+        cargo = body if v.get("color") else "#ECEFF1"   # a truck given a colour is that colour all over
+        out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2 + 20)}" width="{f(wp)}" height="{f(lp - 20)}" rx="2" fill="{cargo}" stroke="{C["outline"]}" stroke-width="1.5"/>')
         out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2)}" width="{f(wp)}" height="18" rx="4" fill="{body}" stroke="{C["outline"]}" stroke-width="1.5"/>')
         out.append(f'<rect x="{f(-wp / 2 + 3)}" y="{f(-lp / 2 + 3)}" width="{f(wp - 6)}" height="5" rx="2" fill="{C["glass"]}"/>')
     elif k == "bus":
@@ -348,19 +356,31 @@ def draw_vehicle(svg: Svg, L: Layout, v: dict, color: str):
         out.append(f'<rect x="{f(-wp / 2 + 3)}" y="{f(-lp / 2 + 3)}" width="{f(wp - 6)}" height="6" rx="2" fill="{C["glass"]}"/>')
         out.append(f'<rect x="-6" y="{f(-lp / 4 - 2)}" width="12" height="4" fill="{C["outline"]}"/>')
     elif k == "motorcycle":
-        out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2)}" width="{f(wp)}" height="{f(lp)}" rx="4" fill="{body}" stroke="{C["outline"]}" stroke-width="1.5"/>')
-        out.append(f'<rect x="-8" y="{f(-lp / 2 + 3)}" width="16" height="2.5" fill="{C["outline"]}"/>')
-        out.append(f'<circle cx="0" cy="2" r="4.5" fill="#37474F" stroke="{C["outline"]}" stroke-width="1"/>')
+        # white casing so a small, dark vehicle stands out on the asphalt; a rider seen from above
+        out.append(f'<rect x="{f(-wp / 2 - 2)}" y="{f(-lp / 2 - 2)}" width="{f(wp + 4)}" height="{f(lp + 4)}" rx="7" fill="#FFFFFF"/>')
+        out.append(f'<rect x="-3.5" y="{f(-lp / 2)}" width="7" height="{f(lp)}" rx="3.5" fill="{C["outline"]}"/>')
+        out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2 + 5)}" width="{f(wp)}" height="{f(lp - 9)}" rx="6" fill="{body}" stroke="{C["outline"]}" stroke-width="1.5"/>')
+        out.append(f'<rect x="{f(-wp / 2 - 1)}" y="{f(-lp / 2 + 5)}" width="{f(wp + 2)}" height="3" rx="1.5" fill="{C["outline"]}"/>')
+        out.append(f'<circle cx="0" cy="2" r="5.5" fill="#37474F" stroke="#FFFFFF" stroke-width="1.5"/>')
     elif k == "bicycle":
-        out.append(f'<rect x="-1.5" y="{f(-lp / 2)}" width="3" height="{f(lp)}" fill="{C["outline"]}"/>')
-        out.append(f'<rect x="-7" y="{f(-lp / 2 + 3)}" width="14" height="2" fill="{C["outline"]}"/>')
-        out.append(f'<circle cx="0" cy="1" r="4" fill="{body}" stroke="{C["outline"]}" stroke-width="1"/>')
+        out.append(f'<rect x="{f(-wp / 2 - 2)}" y="{f(-lp / 2 - 2)}" width="{f(wp + 4)}" height="{f(lp + 4)}" rx="7" fill="#FFFFFF"/>')
+        out.append(f'<rect x="-2" y="{f(-lp / 2)}" width="4" height="{f(lp)}" rx="2" fill="{C["outline"]}"/>')
+        out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2 + 4)}" width="{f(wp)}" height="3" rx="1.5" fill="{C["outline"]}"/>')
+        out.append(f'<rect x="-6" y="-2" width="12" height="9" rx="4" fill="{body}" stroke="{C["outline"]}" stroke-width="1.2"/>')
+        out.append(f'<circle cx="0" cy="0" r="4.5" fill="#FFCC80" stroke="{C["outline"]}" stroke-width="1.2"/>')
     # beacon on the roof
     beacon = v.get("beacon", "none")
     if beacon != "none":
         cols = {"blue": ["#1565C0", "#1565C0"], "blue_red": ["#1565C0", "#E53935"], "orange": ["#FF9800", "#FF9800"]}[beacon]
-        out.append(f'<rect x="-7" y="-6" width="7" height="4" fill="{cols[0]}" stroke="{C["outline"]}" stroke-width="0.6"/>')
-        out.append(f'<rect x="0" y="-6" width="7" height="4" fill="{cols[1]}" stroke="{C["outline"]}" stroke-width="0.6"/>')
+        # a light bar across the roof: dark frame, two coloured halves, short rays at both ends (switched on)
+        out.append(f'<rect x="-12" y="-6" width="24" height="10" rx="2" fill="{C["outline"]}" stroke="#FFFFFF" stroke-width="1.2"/>')
+        out.append(f'<rect x="-10.5" y="-4.5" width="10" height="7" fill="{cols[0]}"/>')
+        out.append(f'<rect x="0.5" y="-4.5" width="10" height="7" fill="{cols[1]}"/>')
+        for sd, col in ((-1, cols[0]), (1, cols[1])):
+            x0 = sd * 14
+            d = f"M{f(x0)} -4 L{f(x0 + sd * 5)} -8 M{f(x0)} -1 L{f(x0 + sd * 6.5)} -1 M{f(x0)} 2 L{f(x0 + sd * 5)} 6"
+            out.append(f'<path d="{d}" fill="none" stroke="{C["outline"]}" stroke-width="3" stroke-linecap="round"/>')
+            out.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/>')
     # turn signals
     sig = v.get("signal", "none")
     sides = {"left": [-1], "right": [1], "hazard": [-1, 1]}.get(sig, [])
@@ -383,8 +403,9 @@ def move_path(L: Layout, v: dict):
     _, h, r = L.frame(arm)
     _, _, across = vehicle_pose(L, v)
     dist = float(v.get("dist", 3.0))
-    start = L.at(arm, max(dist - 0.8, 0.0), across)
-    entry = L.at(arm, 0.0, across)
+    inside = dist < 0.8           # the vehicle already stands in the junction
+    start = L.at(arm, dist - 0.8 if inside else max(dist - 0.8, 0.0), across)
+    entry = start if inside else L.at(arm, 0.0, across)
     tgt = L.turn_target(arm, move)
     if v["kind"] == "tram":
         ob = -LANE / 2
@@ -430,12 +451,35 @@ def draw_path_arrow(svg: Svg, cmds, color, casing):
     svg.add(f'<polygon points="{head(9)}" fill="{color}"/>')
 
 
-def label_point(L: Layout, v: dict):
-    """Beside the vehicle on its right (kerb) side, so the label hides neither the vehicle nor the road."""
+LABEL_R = 1.1   # m (11 px)
+
+
+def label_points(L: Layout, v: dict):
+    """Candidate places for the label, best first: beside the vehicle on its right (kerb) side, behind it, on its left."""
     centre, heading, _ = vehicle_pose(L, v)
-    _, width = SIZE[v["kind"]]
+    length, width = SIZE[v["kind"]]
     right = right_of(U[heading])
-    return add(centre, mul(right, width / 2 + 1.7))
+    return [add(centre, mul(right, width / 2 + 1.7)), add(centre, mul(U[heading], -(length / 2 + 1.5))),
+            add(centre, mul(right, -(width / 2 + 1.7)))]
+
+
+def label_point(L: Layout, v: dict, taken=(), frame=None):
+    """The first candidate place inside `frame` that does not touch a box in `taken` (signs, lights, other labels)."""
+    cands = label_points(L, v)
+    for pt in cands:
+        box = (pt[0] - LABEL_R, pt[1] - LABEL_R, pt[0] + LABEL_R, pt[1] + LABEL_R)
+        if frame and (box[0] < frame[0] or box[1] < frame[1] or box[2] > frame[2] or box[3] > frame[3]):
+            continue
+        if not any(box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3] for b in taken):
+            return pt
+    return cands[0]
+
+
+def picture_boxes(L: Layout, scene: dict) -> list:
+    """World boxes of the signs and the traffic lights."""
+    out = [picture_box(sign_centre(L, s), sign_extent(s)) for s in scene.get("signs") or [] if s["arm"] in L.arms]
+    out += [picture_box(light_centre(L, lt), light_extent(lt)) for lt in scene.get("lights") or [] if lt["arm"] in L.arms]
+    return out
 
 
 def draw_label(svg: Svg, at, text):
@@ -481,11 +525,25 @@ def plate_713(L: Layout, arm: str, cx: float, cy: float, w: float, h: float) -> 
     return "".join(out)
 
 
+def sign_extent(s: dict):
+    h = 40.0 + (34 if s.get("plates") else 0)
+    return -20.0, -h / 2, 20.0, h / 2
+
+
+def sign_centre(L: Layout, s: dict):
+    return L.at(s["arm"], float(s.get("dist", 4.0)), L.arms[s["arm"]]["in"] * LANE + 4.6)
+
+
+def picture_box(centre, ext):
+    """World box (x0, y0, x1, y1) of a picture drawn upright with px extent `ext` around `centre`."""
+    return (centre[0] + ext[0] / PX, centre[1] - ext[3] / PX, centre[0] + ext[2] / PX, centre[1] - ext[1] / PX)
+
+
 def draw_sign(svg: Svg, L: Layout, s: dict):
     arm = s["arm"]
     n_in = L.arms[arm]["in"]
     dist = float(s.get("dist", 4.0))
-    centre = L.at(arm, dist, n_in * LANE + 4.6)
+    centre = sign_centre(L, s)
     x, y = svg.p(centre)
     size = 40.0
     plates = s.get("plates") or []
@@ -497,31 +555,80 @@ def draw_sign(svg: Svg, L: Layout, s: dict):
         svg.add(plate_713(L, arm, x, top + size + 17, 40, 30))
 
 
+LIGHT_W, LIGHT_H, LAMP_R, LAMP_STEP, SECTION = 20.0, 54.0, 7.0, 17.0, 26.0   # px
+
+
+def light_extent(lt: dict):
+    """Box of the traffic light picture around its centre, px: (x0, y0, x1, y1)."""
+    x0, x1 = -LIGHT_W / 2, LIGHT_W / 2
+    if lt["signal"].endswith("flashing"):
+        x0, x1 = -17.0, 17.0
+    sec = lt.get("section", "none")
+    if sec.startswith("right"):
+        x1 = section_x(lt) + SECTION / 2
+    if sec.startswith("left"):
+        x0 = -section_x(lt) - SECTION / 2
+    return x0, -LIGHT_H / 2, x1, LIGHT_H / 2
+
+
+def section_x(lt: dict) -> float:
+    """Distance from the light's centre to the centre of an additional section, px (beyond the rays of a flashing lamp)."""
+    return (17.0 if lt["signal"].endswith("flashing") else LIGHT_W / 2) + 2 + SECTION / 2
+
+
+def _place(L: Layout, arm: str, ext, gap_side: float, gap_along: float, base_along: float):
+    """Centre (world) of a picture with px extent `ext`, beside the road on the right of a driver coming along `arm`:
+    its nearest edge `gap_side` m beyond the kerb and `gap_along` m upstream of `base_along`."""
+    u, h, r = L.frame(arm)
+    corners = [(ext[0], ext[1]), (ext[0], ext[3]), (ext[2], ext[1]), (ext[2], ext[3])]
+    to_road = (-r[0], r[1])        # screen direction towards the road (y down)
+    to_box = (-u[0], u[1])         # screen direction towards the junction
+    side = max(cx * to_road[0] + cy * to_road[1] for cx, cy in corners) / PX
+    along = max(cx * to_box[0] + cy * to_box[1] for cx, cy in corners) / PX
+    return L.at(arm, base_along + gap_along + along, L.arms[arm]["in"] * LANE + gap_side + side)
+
+
+def light_centre(L: Layout, lt: dict):
+    # 1.5 m upstream of the stop line: right at the corner it would look like the light of the crossing road
+    return _place(L, lt["arm"], light_extent(lt), 0.4, 1.5, L.stop_dist(lt["arm"]))
+
+
+def _arrow_pts(cx, cy, d, size):
+    """Arrow pointing right (d=1) or left (d=-1), centred at (cx, cy), `size` px long."""
+    a = size / 2
+    t = size * 0.13
+    pts = [(-a, -t), (a * 0.1, -t), (a * 0.1, -a * 0.7), (a, 0), (a * 0.1, a * 0.7), (a * 0.1, t), (-a, t)]
+    return " ".join(f"{f(cx + x * d)},{f(cy + y)}" for x, y in pts)
+
+
 def draw_light(svg: Svg, L: Layout, lt: dict):
-    arm = lt["arm"]
-    n_in = L.arms[arm]["in"]
-    centre = L.at(arm, L.stop_dist(arm) + 1.0, n_in * LANE + 1.6)
-    x, y = svg.p(centre)
+    x, y = svg.p(light_centre(L, lt))
     sig = lt["signal"]
     lit = {"red": ["red"], "yellow": ["yellow"], "green": ["green"], "red_yellow": ["red", "yellow"],
            "green_flashing": ["green"], "yellow_flashing": ["yellow"], "off": []}[sig]
-    out = [f'<rect x="{f(x - 7)}" y="{f(y - 20)}" width="14" height="40" rx="3" fill="{C["housing"]}" stroke="#FFFFFF" stroke-width="1"/>']
+    out = [f'<rect x="{f(x - LIGHT_W / 2)}" y="{f(y - LIGHT_H / 2)}" width="{f(LIGHT_W)}" height="{f(LIGHT_H)}" rx="4" fill="{C["housing"]}" stroke="#FFFFFF" stroke-width="1.5"/>']
     for i, name in enumerate(("red", "yellow", "green")):
-        ly = y - 12 + i * 12
-        col = C[name] if name in lit else C["lamp_off"]
-        out.append(f'<circle cx="{f(x)}" cy="{f(ly)}" r="4.5" fill="{col}"/>')
-        if name in lit and sig.endswith("flashing"):
-            out.append(f'<path d="M{f(x - 9)} {f(ly)} L{f(x - 14)} {f(ly)} M{f(x + 9)} {f(ly)} L{f(x + 14)} {f(ly)} M{f(x - 9)} {f(ly - 5)} L{f(x - 13)} {f(ly - 8)} M{f(x + 9)} {f(ly - 5)} L{f(x + 13)} {f(ly - 8)} M{f(x - 9)} {f(ly + 5)} L{f(x - 13)} {f(ly + 8)} M{f(x + 9)} {f(ly + 5)} L{f(x + 13)} {f(ly + 8)}" fill="none" stroke="{C["housing"]}" stroke-width="1.6" stroke-linecap="round"/>')
+        ly = y + (i - 1) * LAMP_STEP
+        on = name in lit
+        out.append(f'<circle cx="{f(x)}" cy="{f(ly)}" r="{f(LAMP_R)}" fill="{C[name] if on else C["lamp_off"]}"/>')
+        if on and sig.endswith("flashing"):
+            # rays on both sides of the lamp: the usual mark of a flashing signal; dark casing, lamp colour
+            d = []
+            for sd in (-1, 1):
+                for dy0, dy1 in ((-4.5, -8.5), (0, 0), (4.5, 8.5)):
+                    d.append(f"M{f(x + sd * 11.5)} {f(ly + dy0)} L{f(x + sd * 16)} {f(ly + dy1)}")
+            dd = " ".join(d)
+            out.append(f'<path d="{dd}" fill="none" stroke="{C["outline"]}" stroke-width="4" stroke-linecap="round"/>')
+            out.append(f'<path d="{dd}" fill="none" stroke="{C[name]}" stroke-width="2" stroke-linecap="round"/>')
     sec = lt.get("section", "none")
     if sec != "none":
         side, state = sec.split("_")
-        sx = x + 13 if side == "right" else x - 13
-        out.append(f'<rect x="{f(sx - 6)}" y="{f(y + 6)}" width="12" height="13" rx="2" fill="{C["housing"]}" stroke="#FFFFFF" stroke-width="1"/>')
-        col = C["green"] if state == "on" else C["lamp_off"]
         d = 1 if side == "right" else -1
-        ay = y + 12.5
-        pts = [(sx - 4 * d, ay - 1.2), (sx + 0.5 * d, ay - 1.2), (sx + 0.5 * d, ay - 4), (sx + 4.5 * d, ay), (sx + 0.5 * d, ay + 4), (sx + 0.5 * d, ay + 1.2), (sx - 4 * d, ay + 1.2)]
-        out.append(f'<polygon points="{" ".join(f"{f(a)},{f(b)}" for a, b in pts)}" fill="{col}"/>')
+        sx = x + d * section_x(lt)
+        sy = y + LAMP_STEP          # at the level of the green signal
+        out.append(f'<rect x="{f(sx - SECTION / 2)}" y="{f(sy - SECTION / 2)}" width="{f(SECTION)}" height="{f(SECTION)}" rx="3" fill="{C["housing"]}" stroke="#FFFFFF" stroke-width="1.5"/>')
+        out.append(f'<circle cx="{f(sx)}" cy="{f(sy)}" r="{f(SECTION / 2 - 2.5)}" fill="{C["lamp_off"]}"/>')
+        out.append(f'<polygon points="{_arrow_pts(sx, sy, d, 17)}" fill="{C["green"] if state == "on" else "#8A8A8A"}"/>')
     svg.add("".join(out))
 
 
@@ -633,9 +740,12 @@ def render(scene: dict) -> str:
         draw_person(svg, tuple(p["at"]), p["heading"], C["person"], 1.5)
     if scene.get("controller"):
         draw_controller(svg, scene["controller"])
+    taken = picture_boxes(L, scene)
     for v in vehicles:
         if v.get("label"):
-            draw_label(svg, label_point(L, v), v["label"])
+            pt = label_point(L, v, taken, (svg.x0, svg.y1 - svg.hm, svg.x0 + svg.wm, svg.y1))
+            taken.append((pt[0] - LABEL_R, pt[1] - LABEL_R, pt[0] + LABEL_R, pt[1] + LABEL_R))
+            draw_label(svg, pt, v["label"])
     for p in scene.get("pedestrians") or []:
         if p.get("label"):
             draw_label(svg, (p["at"][0] + 1.8, p["at"][1] + 1.8), p["label"])

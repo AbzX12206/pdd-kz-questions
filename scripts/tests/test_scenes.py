@@ -39,7 +39,7 @@ BASE = {
 
 FULL = {
     "schema_version": 1, "question": "perekrestki-040", "scene_check": "Проверка всех элементов формата сцены.",
-    "view": {"center": [0, -2], "width": 60},
+    "view": {"center": [0, 2], "width": 80},
     "road": {"type": "cross", "main": ["S", "W"], "arms": {
         "N": {"give_way_line": True, "tram": True}, "E": {"lanes_in": 2, "lanes_out": 2, "center_line": "solid", "stop_line": True, "lane_arrows": ["r", "sl"]},
         "S": {"crosswalk": True, "tram": True, "center_line": "double"}, "W": {"lanes_in": 2, "lane_line": "solid"}}},
@@ -53,7 +53,7 @@ FULL = {
                  {"kind": "bicycle", "arm": "S", "dist": 12}],
     "signs": [{"code": "2.1", "arm": "S", "plates": ["7.13"]}, {"code": "2.4", "arm": "N", "plates": ["7.13"]},
               {"code": "2.5", "arm": "E", "dist": 10}],
-    "lights": [{"arm": "E", "signal": "red", "section": "right_on"}, {"arm": "N", "signal": "yellow_flashing"}],
+    "lights": [{"arm": "E", "signal": "red", "section": "right_on"}, {"arm": "W", "signal": "yellow_flashing"}],
     "controller": {"facing": "S", "pose": "arms_side"},
     "pedestrians": [{"at": [-6, -10], "heading": "E", "label": "4"}],
     "railway": {"arm": "N", "dist": 20, "barrier": "closed", "signal": "red_flashing"},
@@ -160,6 +160,39 @@ class FormatTests(unittest.TestCase):
         review = dict(BASE, review_note="ok", scene_verified=True)
         self.assertEqual(schema.scene_hash(review, QUESTIONS["perekrestki-040"]), h1)
 
+    def test_pictures_must_be_inside_and_apart(self):
+        s = copy.deepcopy(FULL)
+        s["lights"][1]["arm"] = "N"          # the N light stands where the N sign 2.4 is
+        self.assertTrue(any("signs[1] and lights[1] overlap" in e for e in errors_of(s)))
+        s = copy.deepcopy(BASE)
+        s["view"] = {"center": [0, 0], "width": 30}
+        s["vehicles"][0]["dist"] = 12        # the car far down the south arm is out of the frame
+        self.assertTrue(any("vehicles[0] is not fully inside" in e for e in errors_of(s)))
+        s = copy.deepcopy(BASE)
+        s["signs"] = [{"code": "2.4", "arm": "S", "dist": 30}]
+        s["road"]["main"] = ["E", "W"]
+        self.assertTrue(any("signs[0] is not fully inside" in e for e in errors_of(s)))
+
+    def test_vehicle_may_stand_in_the_junction(self):
+        s = copy.deepcopy(BASE)
+        s["vehicles"][1]["dist"] = -2.5
+        self.assertEqual(errors_of(s), [])
+        s["vehicles"][1]["dist"] = -20
+        self.assertTrue(errors_of(s))
+
+    def test_hash_covers_the_picture(self):
+        # Same scene and question, different drawing code: the hash must change, so a verified scene whose
+        # picture changed has to be checked again.
+        q = QUESTIONS["perekrestki-040"]
+        h1 = schema.scene_hash(BASE, q)
+        orig = render.render
+        try:
+            render.render = lambda scene: orig(scene).replace("</svg>", "<rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/></svg>")
+            self.assertNotEqual(h1, schema.scene_hash(BASE, q))
+        finally:
+            render.render = orig
+        self.assertEqual(h1, schema.scene_hash(BASE, q))
+
 
 class RenderTests(unittest.TestCase):
     def test_full_scene_uses_only_the_svglite_subset(self):
@@ -185,6 +218,22 @@ class RenderTests(unittest.TestCase):
             return dirs
         self.assertEqual(thick("N"), {"up", "right"})
         self.assertEqual(thick("S"), {"down", "left"})
+
+    def test_traffic_lights(self):
+        def light(**kw):
+            sc = copy.deepcopy(BASE)
+            sc["lights"] = [dict({"arm": "S", "signal": "green"}, **kw)]
+            return render.render(sc)
+        plain = light()
+        check_subset(self, plain)
+        flashing = light(signal="yellow_flashing")
+        self.assertGreater(flashing.count("stroke-linecap"), plain.count("stroke-linecap"), "flashing rays drawn")
+        on, off = light(signal="red", section="right_on"), light(signal="red", section="right_off")
+        self.assertNotEqual(on, off)
+        self.assertNotEqual(light(signal="red", section="left_on"), on, "left and right arrows differ")
+        self.assertNotEqual(light(signal="off"), plain)
+        for svg in (flashing, on, off):
+            check_subset(self, svg)
 
     def test_letter_and_digit_labels_are_text(self):
         svg = render.render(BASE)

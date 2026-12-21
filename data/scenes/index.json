@@ -2,8 +2,56 @@
  "schema_version": 1,
  "scenes": [
   {
+   "question": "perekrestki-013",
+   "svg": "scenes/svg/perekrestki-013.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-020",
+   "svg": "scenes/svg/perekrestki-020.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-021",
+   "svg": "scenes/svg/perekrestki-021.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-026",
+   "svg": "scenes/svg/perekrestki-026.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-033",
+   "svg": "scenes/svg/perekrestki-033.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-034",
    "svg": "scenes/svg/perekrestki-034.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-037",
+   "svg": "scenes/svg/perekrestki-037.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-038",
+   "svg": "scenes/svg/perekrestki-038.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-039",
+   "svg": "scenes/svg/perekrestki-039.svg",
    "verified": true,
    "needs_image": true
   },
@@ -26,8 +74,56 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-043",
+   "svg": "scenes/svg/perekrestki-043.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-044",
    "svg": "scenes/svg/perekrestki-044.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-049",
+   "svg": "scenes/svg/perekrestki-049.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-052",
+   "svg": "scenes/svg/perekrestki-052.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-054",
+   "svg": "scenes/svg/perekrestki-054.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-055",
+   "svg": "scenes/svg/perekrestki-055.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-056",
+   "svg": "scenes/svg/perekrestki-056.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-058",
+   "svg": "scenes/svg/perekrestki-058.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-091",
+   "svg": "scenes/svg/perekrestki-091.svg",
    "verified": true,
    "needs_image": true
   },
@@ -44,8 +140,38 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-094",
+   "svg": "scenes/svg/perekrestki-094.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-095",
+   "svg": "scenes/svg/perekrestki-095.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-096",
    "svg": "scenes/svg/perekrestki-096.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-097",
+   "svg": "scenes/svg/perekrestki-097.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-098",
+   "svg": "scenes/svg/perekrestki-098.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-099",
+   "svg": "scenes/svg/perekrestki-099.svg",
    "verified": true,
    "needs_image": true
   },
@@ -68,8 +194,146 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-103",
+   "svg": "scenes/svg/perekrestki-103.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-104",
+   "svg": "scenes/svg/perekrestki-104.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-107",
+   "svg": "scenes/svg/perekrestki-107.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-108",
+   "svg": "scenes/svg/perekrestki-108.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-109",
+   "svg": "scenes/svg/perekrestki-109.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-110",
+   "svg": "scenes/svg/perekrestki-110.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-111",
+   "svg": "scenes/svg/perekrestki-111.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-114",
+   "svg": "scenes/svg/perekrestki-114.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-117",
    "svg": "scenes/svg/perekrestki-117.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-118",
+   "svg": "scenes/svg/perekrestki-118.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "speczignaly-005",
+   "svg": "scenes/svg/speczignaly-005.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "speczignaly-010",
+   "svg": "scenes/svg/speczignaly-010.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "speczignaly-023",
+   "svg": "scenes/svg/speczignaly-023.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "speczignaly-028",
+   "svg": "scenes/svg/speczignaly-028.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-009",
+   "svg": "scenes/svg/svetofor-009.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-012",
+   "svg": "scenes/svg/svetofor-012.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-014",
+   "svg": "scenes/svg/svetofor-014.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-017",
+   "svg": "scenes/svg/svetofor-017.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-018",
+   "svg": "scenes/svg/svetofor-018.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-020",
+   "svg": "scenes/svg/svetofor-020.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-021",
+   "svg": "scenes/svg/svetofor-021.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-058",
+   "svg": "scenes/svg/svetofor-058.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-059",
+   "svg": "scenes/svg/svetofor-059.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "svetofor-061",
+   "svg": "scenes/svg/svetofor-061.svg",
    "verified": true,
    "needs_image": true
   }
