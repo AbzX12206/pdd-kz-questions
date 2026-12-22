@@ -1,0 +1,331 @@
+{
+ "order_by_exam_weight": [
+  "znaki",
+  "perekrestki",
+  "voditel",
+  "manevrirovanie",
+  "ostanovka",
+  "razmetka",
+  "svetofor",
+  "raspolozhenie",
+  "obgon",
+  "svet_buksirovka",
+  "obshchie",
+  "peshekhody_passazhiry",
+  "speczignaly",
+  "skorost",
+  "perevozki",
+  "pervaya_pomosch",
+  "perekhody",
+  "dtp_pomosch",
+  "pereezdy",
+  "avtomagistrali",
+  "spec_uchastniki",
+  "tekh_sostoyanie",
+  "zhilye_zony"
+ ],
+ "blind_done": [
+  "znaki",
+  "perekrestki",
+  "voditel",
+  "manevrirovanie",
+  "ostanovka"
+ ],
+ "adjudicated": [],
+ "batches": [
+  {
+   "batch": "znaki_01",
+   "topic": "znaki",
+   "weight": 120,
+   "n": 29
+  },
+  {
+   "batch": "znaki_02",
+   "topic": "znaki",
+   "weight": 120,
+   "n": 29
+  },
+  {
+   "batch": "znaki_03",
+   "topic": "znaki",
+   "weight": 120,
+   "n": 29
+  },
+  {
+   "batch": "znaki_04",
+   "topic": "znaki",
+   "weight": 120,
+   "n": 29
+  },
+  {
+   "batch": "znaki_05",
+   "topic": "znaki",
+   "weight": 120,
+   "n": 25
+  },
+  {
+   "batch": "perekrestki_01",
+   "topic": "perekrestki",
+   "weight": 110,
+   "n": 29
+  },
+  {
+   "batch": "perekrestki_02",
+   "topic": "perekrestki",
+   "weight": 110,
+   "n": 29
+  },
+  {
+   "batch": "perekrestki_03",
+   "topic": "perekrestki",
+   "weight": 110,
+   "n": 29
+  },
+  {
+   "batch": "perekrestki_04",
+   "topic": "perekrestki",
+   "weight": 110,
+   "n": 26
+  },
+  {
+   "batch": "voditel_01",
+   "topic": "voditel",
+   "weight": 65,
+   "n": 38
+  },
+  {
+   "batch": "voditel_02",
+   "topic": "voditel",
+   "weight": 65,
+   "n": 37
+  },
+  {
+   "batch": "manevrirovanie_01",
+   "topic": "manevrirovanie",
+   "weight": 65,
+   "n": 37
+  },
+  {
+   "batch": "manevrirovanie_02",
+   "topic": "manevrirovanie",
+   "weight": 65,
+   "n": 36
+  },
+  {
+   "batch": "ostanovka_01",
+   "topic": "ostanovka",
+   "weight": 65,
+   "n": 26
+  },
+  {
+   "batch": "ostanovka_02",
+   "topic": "ostanovka",
+   "weight": 65,
+   "n": 26
+  },
+  {
+   "batch": "ostanovka_03",
+   "topic": "ostanovka",
+   "weight": 65,
+   "n": 25
+  },
+  {
+   "batch": "razmetka_01",
+   "topic": "razmetka",
+   "weight": 65,
+   "n": 27
+  },
+  {
+   "batch": "razmetka_02",
+   "topic": "razmetka",
+   "weight": 65,
+   "n": 27
+  },
+  {
+   "batch": "razmetka_03",
+   "topic": "razmetka",
+   "weight": 65,
+   "n": 25
+  },
+  {
+   "batch": "svetofor_01",
+   "topic": "svetofor",
+   "weight": 60,
+   "n": 37
+  },
+  {
+   "batch": "svetofor_02",
+   "topic": "svetofor",
+   "weight": 60,
+   "n": 36
+  },
+  {
+   "batch": "raspolozhenie_01",
+   "topic": "raspolozhenie",
+   "weight": 55,
+   "n": 35
+  },
+  {
+   "batch": "raspolozhenie_02",
+   "topic": "raspolozhenie",
+   "weight": 55,
+   "n": 35
+  },
+  {
+   "batch": "obgon_01",
+   "topic": "obgon",
+   "weight": 55,
+   "n": 31
+  },
+  {
+   "batch": "obgon_02",
+   "topic": "obgon",
+   "weight": 55,
+   "n": 30
+  },
+  {
+   "batch": "svet_buksirovka_01",
+   "topic": "svet_buksirovka",
+   "weight": 50,
+   "n": 31
+  },
+  {
+   "batch": "svet_buksirovka_02",
+   "topic": "svet_buksirovka",
+   "weight": 50,
+   "n": 31
+  },
+  {
+   "batch": "obshchie_01",
+   "topic": "obshchie",
+   "weight": 45,
+   "n": 32
+  },
+  {
+   "batch": "obshchie_02",
+   "topic": "obshchie",
+   "weight": 45,
+   "n": 32
+  },
+  {
+   "batch": "peshekhody_passazhiry_01",
+   "topic": "peshekhody_passazhiry",
+   "weight": 45,
+   "n": 31
+  },
+  {
+   "batch": "peshekhody_passazhiry_02",
+   "topic": "peshekhody_passazhiry",
+   "weight": 45,
+   "n": 31
+  },
+  {
+   "batch": "speczignaly_01",
+   "topic": "speczignaly",
+   "weight": 45,
+   "n": 28
+  },
+  {
+   "batch": "speczignaly_02",
+   "topic": "speczignaly",
+   "weight": 45,
+   "n": 27
+  },
+  {
+   "batch": "skorost_01",
+   "topic": "skorost",
+   "weight": 45,
+   "n": 28
+  },
+  {
+   "batch": "skorost_02",
+   "topic": "skorost",
+   "weight": 45,
+   "n": 28
+  },
+  {
+   "batch": "perevozki_01",
+   "topic": "perevozki",
+   "weight": 45,
+   "n": 30
+  },
+  {
+   "batch": "perevozki_02",
+   "topic": "perevozki",
+   "weight": 45,
+   "n": 29
+  },
+  {
+   "batch": "pervaya_pomosch_01",
+   "topic": "pervaya_pomosch",
+   "weight": 45,
+   "n": 32
+  },
+  {
+   "batch": "pervaya_pomosch_02",
+   "topic": "pervaya_pomosch",
+   "weight": 45,
+   "n": 32
+  },
+  {
+   "batch": "pervaya_pomosch_03",
+   "topic": "pervaya_pomosch",
+   "weight": 45,
+   "n": 32
+  },
+  {
+   "batch": "perekhody_01",
+   "topic": "perekhody",
+   "weight": 35,
+   "n": 24
+  },
+  {
+   "batch": "perekhody_02",
+   "topic": "perekhody",
+   "weight": 35,
+   "n": 23
+  },
+  {
+   "batch": "dtp_pomosch_01",
+   "topic": "dtp_pomosch",
+   "weight": 35,
+   "n": 42
+  },
+  {
+   "batch": "pereezdy_01",
+   "topic": "pereezdy",
+   "weight": 25,
+   "n": 39
+  },
+  {
+   "batch": "avtomagistrali_01",
+   "topic": "avtomagistrali",
+   "weight": 25,
+   "n": 35
+  },
+  {
+   "batch": "spec_uchastniki_01",
+   "topic": "spec_uchastniki",
+   "weight": 25,
+   "n": 23
+  },
+  {
+   "batch": "spec_uchastniki_02",
+   "topic": "spec_uchastniki",
+   "weight": 25,
+   "n": 22
+  },
+  {
+   "batch": "tekh_sostoyanie_01",
+   "topic": "tekh_sostoyanie",
+   "weight": 25,
+   "n": 35
+  },
+  {
+   "batch": "zhilye_zony_01",
+   "topic": "zhilye_zony",
+   "weight": 15,
+   "n": 24
+  }
+ ]
+}
