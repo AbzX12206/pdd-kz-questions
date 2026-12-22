@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "question": "perekrestki-115",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Регулируемый перекрёсток 2+2. Водитель (жёлтая обводка, приехал с юга) уже за стоп-линией, внутри перекрёстка, ждёт поворота налево. Сейчас для юга и севера горит красный (для запада и востока тоже ещё красный). Встречная красная машина с севера уже на перекрёстке, целиком за своей стоп-линией, и едет прямо. На западе и востоке машин нет.",
+  "view": {
+    "width": 54
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      }
+    }
+  },
+  "vehicles": [
+    {
+      "kind": "car",
+      "arm": "S",
+      "lane": 2,
+      "dist": -5.2,
+      "move": "left",
+      "role": "you",
+      "color": "blue",
+      "signal": "left"
+    },
+    {
+      "kind": "car",
+      "arm": "N",
+      "lane": 2,
+      "dist": -4,
+      "move": "straight",
+      "color": "red"
+    }
+  ],
+  "lights": [
+    {
+      "arm": "N",
+      "signal": "red"
+    },
+    {
+      "arm": "E",
+      "signal": "red"
+    },
+    {
+      "arm": "S",
+      "signal": "red"
+    },
+    {
+      "arm": "W",
+      "signal": "red"
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "7e69e16170558f09ba3a107d61738b85a8ce143bbc26c657e1218391f7ffbe80",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 2: факты сверены с вопросом, ответом и п. 98; п. 95; верный ответ верен при любом разумном прочтении рисунка."
+}

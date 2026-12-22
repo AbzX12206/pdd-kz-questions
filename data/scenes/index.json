@@ -8,6 +8,66 @@
    "needs_image": true
   },
   {
+   "question": "manevrirovanie-005",
+   "svg": "scenes/svg/manevrirovanie-005.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "manevrirovanie-006",
+   "svg": "scenes/svg/manevrirovanie-006.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "manevrirovanie-007",
+   "svg": "scenes/svg/manevrirovanie-007.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "manevrirovanie-008",
+   "svg": "scenes/svg/manevrirovanie-008.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "manevrirovanie-009",
+   "svg": "scenes/svg/manevrirovanie-009.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "manevrirovanie-016",
+   "svg": "scenes/svg/manevrirovanie-016.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "manevrirovanie-017",
+   "svg": "scenes/svg/manevrirovanie-017.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "obgon-051",
+   "svg": "scenes/svg/obgon-051.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "obgon-052",
+   "svg": "scenes/svg/obgon-052.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "obgon-055",
+   "svg": "scenes/svg/obgon-055.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "obshchie-058",
    "svg": "scenes/svg/obshchie-058.svg",
    "verified": true,
@@ -46,6 +106,36 @@
   {
    "question": "obshchie-064",
    "svg": "scenes/svg/obshchie-064.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "ostanovka-041",
+   "svg": "scenes/svg/ostanovka-041.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "ostanovka-049",
+   "svg": "scenes/svg/ostanovka-049.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "ostanovka-050",
+   "svg": "scenes/svg/ostanovka-050.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "ostanovka-051",
+   "svg": "scenes/svg/ostanovka-051.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "ostanovka-067",
+   "svg": "scenes/svg/ostanovka-067.svg",
    "verified": true,
    "needs_image": true
   },
@@ -116,6 +206,12 @@
    "needs_image": true
   },
   {
+   "question": "perekhody-002",
+   "svg": "scenes/svg/perekhody-002.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekhody-005",
    "svg": "scenes/svg/perekhody-005.svg",
    "verified": true,
@@ -164,8 +260,50 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-022",
+   "svg": "scenes/svg/perekrestki-022.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-023",
+   "svg": "scenes/svg/perekrestki-023.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-024",
+   "svg": "scenes/svg/perekrestki-024.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-026",
    "svg": "scenes/svg/perekrestki-026.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-027",
+   "svg": "scenes/svg/perekrestki-027.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-028",
+   "svg": "scenes/svg/perekrestki-028.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-029",
+   "svg": "scenes/svg/perekrestki-029.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-030",
+   "svg": "scenes/svg/perekrestki-030.svg",
    "verified": true,
    "needs_image": true
   },
@@ -242,6 +380,12 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-053",
+   "svg": "scenes/svg/perekrestki-053.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-054",
    "svg": "scenes/svg/perekrestki-054.svg",
    "verified": true,
@@ -262,6 +406,12 @@
   {
    "question": "perekrestki-058",
    "svg": "scenes/svg/perekrestki-058.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-065",
+   "svg": "scenes/svg/perekrestki-065.svg",
    "verified": true,
    "needs_image": true
   },
@@ -356,6 +506,12 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-106",
+   "svg": "scenes/svg/perekrestki-106.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-107",
    "svg": "scenes/svg/perekrestki-107.svg",
    "verified": true,
@@ -392,6 +548,12 @@
    "needs_image": true
   },
   {
+   "question": "perekrestki-115",
+   "svg": "scenes/svg/perekrestki-115.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "perekrestki-117",
    "svg": "scenes/svg/perekrestki-117.svg",
    "verified": true,
@@ -400,6 +562,12 @@
   {
    "question": "perekrestki-118",
    "svg": "scenes/svg/perekrestki-118.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "perekrestki-119",
+   "svg": "scenes/svg/perekrestki-119.svg",
    "verified": true,
    "needs_image": true
   },
@@ -436,6 +604,12 @@
    "needs_image": true
   },
   {
+   "question": "perevozki-056",
+   "svg": "scenes/svg/perevozki-056.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "peshekhody_passazhiry-060",
    "svg": "scenes/svg/peshekhody_passazhiry-060.svg",
    "verified": true,
@@ -450,6 +624,24 @@
   {
    "question": "peshekhody_passazhiry-062",
    "svg": "scenes/svg/peshekhody_passazhiry-062.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "raspolozhenie-056",
+   "svg": "scenes/svg/raspolozhenie-056.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "raspolozhenie-057",
+   "svg": "scenes/svg/raspolozhenie-057.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "raspolozhenie-058",
+   "svg": "scenes/svg/raspolozhenie-058.svg",
    "verified": true,
    "needs_image": true
   },
@@ -742,6 +934,12 @@
    "needs_image": true
   },
   {
+   "question": "skorost-056",
+   "svg": "scenes/svg/skorost-056.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "speczignaly-005",
    "svg": "scenes/svg/speczignaly-005.svg",
    "verified": true,
@@ -754,6 +952,12 @@
    "needs_image": true
   },
   {
+   "question": "speczignaly-013",
+   "svg": "scenes/svg/speczignaly-013.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "speczignaly-023",
    "svg": "scenes/svg/speczignaly-023.svg",
    "verified": true,
@@ -762,6 +966,12 @@
   {
    "question": "speczignaly-026",
    "svg": "scenes/svg/speczignaly-026.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "speczignaly-027",
+   "svg": "scenes/svg/speczignaly-027.svg",
    "verified": true,
    "needs_image": true
   },
@@ -1062,6 +1272,30 @@
   {
    "question": "svetofor-073",
    "svg": "scenes/svg/svetofor-073.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "zhilye_zony-018",
+   "svg": "scenes/svg/zhilye_zony-018.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "znaki-106",
+   "svg": "scenes/svg/znaki-106.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "znaki-107",
+   "svg": "scenes/svg/znaki-107.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
+   "question": "znaki-108",
+   "svg": "scenes/svg/znaki-108.svg",
    "verified": true,
    "needs_image": true
   }

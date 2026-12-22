@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "question": "ostanovka-049",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Вне населённого пункта (тротуаров и домов нет), дорога 2+2. Машина водителя (жёлтая обводка) стоит у правого края проезжей части, передом на восток; позади справа знак 2.1. Обочины нет.",
+  "view": {
+    "width": 44,
+    "center": [
+      0,
+      -2
+    ]
+  },
+  "road": {
+    "type": "straight",
+    "arms": {
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      }
+    },
+    "rural": true
+  },
+  "vehicles": [
+    {
+      "kind": "car",
+      "arm": "E",
+      "outgoing": true,
+      "lane": 2,
+      "kerb": true,
+      "dist": 3,
+      "role": "you",
+      "color": "blue"
+    }
+  ],
+  "signs": [
+    {
+      "code": "2.1",
+      "arm": "W",
+      "dist": 8
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "44aa56b8c4480730c737977c48f8e2063d87caee8b5c8fcc35e12f4567ee143c",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 1: факты сверены с вопросом, ответом и п. 88 3); верный ответ верен при любом разумном прочтении рисунка."
+}
