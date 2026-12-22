@@ -29,7 +29,11 @@
   "perekrestki",
   "voditel",
   "manevrirovanie",
-  "ostanovka"
+  "ostanovka",
+  "razmetka",
+  "svetofor",
+  "raspolozhenie",
+  "obgon"
  ],
  "adjudicated": [],
  "batches": [
