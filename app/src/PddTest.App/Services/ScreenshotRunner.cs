@@ -261,7 +261,7 @@ namespace PddTest.App.Services
             {
                 Code = r.Code, Kind = r.Kind, GroupKey = r.GroupKey, GroupName = r.GroupName, Name = r.Name,
                 NameFromCode = r.NameFromCode, Description = r.Description, RuleRef = r.RuleRef, Svg = r.Svg, Image = r.Image, ImageFormat = r.ImageFormat,
-                Source = r.Source, Verified = r.HasPicture,
+                Source = r.Source, Verified = r.HasPicture, Variants = r.Variants,
             }));
             _state.UseSignsForScreenshots(demo);
             _shots.Add("# from here on: DEMO sign catalog, every drawn sign treated as verified (layout check only)");
@@ -324,6 +324,16 @@ namespace PddTest.App.Services
                 return;
             }
             await Shot(t, "26-question-sign", () => _main.StartQuiz(_state.Study.CreateFromQuestions(QuizMode.Search, new[] { q }, 0)));
+
+            // A question that shows the second official picture of its sign.
+            var qv = _state.Bank.OkQuestions.FirstOrDefault(x => _state.Signs.ForQuestion(x).Any(r => r.ForPicture(x.Id) != r));
+            var variant = qv == null ? null : _state.SignPicturesFor(qv, false).FirstOrDefault(r => r.Variants.Any(v => v.Image == r.Image));
+            if (qv == null || variant == null || _state.SignImages.Get(variant) == null)
+            {
+                _problems.Add("The second picture of a sign is not shown with its question");
+                return;
+            }
+            await Shot(t, "26b-question-sign-variant", () => _main.StartQuiz(_state.Study.CreateFromQuestions(QuizMode.Search, new[] { qv }, 0)));
         }
 
         /// <summary>«ПДД мәтіні»: contents with a bookmark, search, a point opened from a question, a reference that is not in the text.</summary>

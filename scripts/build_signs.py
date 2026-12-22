@@ -99,6 +99,8 @@ def main():
     verification = json.loads((SIGNS_DIR / "verification.json").read_text(encoding="utf-8"))["entries"]
     off_index = SIGNS_DIR / "official" / "index.json"
     official = json.loads(off_index.read_text(encoding="utf-8")) if off_index.exists() else {"images": {}, "source": ""}
+    var_path = SIGNS_DIR / "variants.json"
+    chosen = json.loads(var_path.read_text(encoding="utf-8"))["variants"] if var_path.exists() else []
     for s in signs:
         s["group_key"] = group_key(s["kind"], s["group"])
         s["group_name_kk"] = s["group"]
@@ -125,6 +127,12 @@ def main():
             if off.get("confirmed"):
                 s["verified_basis"] = (f"Рисунок взят из официального файла (казахский PDF, стр. {off['pdf_page']}, русский — "
                                         f"стр. {off['pdf_page_ru']}); код: {off['confirmed']}")
+            # a second official picture of the code, shown only with the questions listed in data/signs/variants.json
+            pics = {p["id"]: p for p in off.get("variants", [])}
+            variants = [{"id": c["id"], "image": pics[c["id"]]["file"], "image_format": pics[c["id"]]["format"],
+                         "questions": c["questions"]} for c in chosen if c["code"] == s["code"] and c["id"] in pics]
+            if variants:
+                s["variants"] = variants
         else:
             s["image"] = s["svg"]
             s["image_format"] = "svg" if has else None
