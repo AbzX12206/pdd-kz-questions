@@ -50,6 +50,12 @@
    "needs_image": true
   },
   {
+   "question": "obgon-046",
+   "svg": "scenes/svg/obgon-046.svg",
+   "verified": true,
+   "needs_image": true
+  },
+  {
    "question": "obgon-051",
    "svg": "scenes/svg/obgon-051.svg",
    "verified": true,

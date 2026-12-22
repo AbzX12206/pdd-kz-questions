@@ -1495,7 +1495,7 @@
       "group_key": "sign-3",
       "group_name_kk": "3-тарау. Тыйым салатын белгілер",
       "related_rule_ref": "1-қосымша, 3.20",
-      "svg": null,
+      "svg": "signs/svg/3.20.svg",
       "image": "signs/official/3.20.jpg",
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
@@ -2295,11 +2295,11 @@
       "group_name_kk": "5-тарау. Ақпараттық-нұсқағыш белгілер",
       "related_rule_ref": "1-қосымша, 5.8.3",
       "svg": null,
-      "image": null,
-      "image_format": null,
-      "source": null,
-      "verified": false,
-      "verified_basis": null
+      "image": "signs/official/5.8.3.jpg",
+      "image_format": "jpeg",
+      "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
+      "verified": true,
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 103, русский — стр. 104); код: подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; позже совпало с подписью на веб-странице adilet.zan.kz, см. docs/SIGNS_5_8_PROPOSAL.md"
     },
     {
       "code": "5.8.4",
@@ -2312,11 +2312,11 @@
       "group_name_kk": "5-тарау. Ақпараттық-нұсқағыш белгілер",
       "related_rule_ref": "1-қосымша, 5.8.4",
       "svg": null,
-      "image": null,
-      "image_format": null,
-      "source": null,
-      "verified": false,
-      "verified_basis": null
+      "image": "signs/official/5.8.4.jpg",
+      "image_format": "jpeg",
+      "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
+      "verified": true,
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 103, русский — стр. 104); код: подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; позже совпало с подписью на веб-странице adilet.zan.kz, см. docs/SIGNS_5_8_PROPOSAL.md"
     },
     {
       "code": "5.8.5",
@@ -2329,11 +2329,11 @@
       "group_name_kk": "5-тарау. Ақпараттық-нұсқағыш белгілер",
       "related_rule_ref": "1-қосымша, 5.8.5",
       "svg": null,
-      "image": null,
-      "image_format": null,
-      "source": null,
-      "verified": false,
-      "verified_basis": null
+      "image": "signs/official/5.8.5.jpg",
+      "image_format": "jpeg",
+      "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
+      "verified": true,
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 104, русский — стр. 105); код: подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; позже совпало с подписью на веб-странице adilet.zan.kz, см. docs/SIGNS_5_8_PROPOSAL.md"
     },
     {
       "code": "5.8.6",
@@ -2346,11 +2346,11 @@
       "group_name_kk": "5-тарау. Ақпараттық-нұсқағыш белгілер",
       "related_rule_ref": "1-қосымша, 5.8.6",
       "svg": null,
-      "image": null,
-      "image_format": null,
-      "source": null,
-      "verified": false,
-      "verified_basis": null
+      "image": "signs/official/5.8.6.jpg",
+      "image_format": "jpeg",
+      "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
+      "verified": true,
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 104, русский — стр. 105); код: подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; позже совпало с подписью на веб-странице adilet.zan.kz, см. docs/SIGNS_5_8_PROPOSAL.md"
     },
     {
       "code": "5.8.7",
@@ -2363,11 +2363,11 @@
       "group_name_kk": "5-тарау. Ақпараттық-нұсқағыш белгілер",
       "related_rule_ref": "1-қосымша, 5.8.7",
       "svg": null,
-      "image": null,
-      "image_format": null,
-      "source": null,
-      "verified": false,
-      "verified_basis": null
+      "image": "signs/official/5.8.7.jpg",
+      "image_format": "jpeg",
+      "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
+      "verified": true,
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 105, русский — стр. 106); код: подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; позже совпало с подписью на веб-странице adilet.zan.kz, см. docs/SIGNS_5_8_PROPOSAL.md"
     },
     {
       "code": "5.8.8",
@@ -2380,11 +2380,11 @@
       "group_name_kk": "5-тарау. Ақпараттық-нұсқағыш белгілер",
       "related_rule_ref": "1-қосымша, 5.8.8",
       "svg": null,
-      "image": null,
-      "image_format": null,
-      "source": null,
-      "verified": false,
-      "verified_basis": null
+      "image": "signs/official/5.8.8.jpg",
+      "image_format": "jpeg",
+      "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
+      "verified": true,
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 106, русский — стр. 107); код: подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; позже совпало с подписью на веб-странице adilet.zan.kz, см. docs/SIGNS_5_8_PROPOSAL.md"
     },
     {
       "code": "5.8.9",

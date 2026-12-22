@@ -283,6 +283,21 @@ def number_sign(n, fill=WHT, color=BLK, size=40):
     return text(50, 50 + size * 0.36, n, size, color)
 
 
+def car_rear(x, color):
+    """A car seen from behind (3.20): x = its left edge; proportions measured on the official picture."""
+    return [path(f"M{x + 3:.1f} 48.4 L{x + 6.2:.1f} 39.4 Q{x + 6.6:.1f} 38.3 {x + 7.8:.1f} 38.3 L{x + 22.4:.1f} 38.3 "
+                 f"Q{x + 23.6:.1f} 38.3 {x + 24:.1f} 39.4 L{x + 27.2:.1f} 48.4", stroke=color, sw=1.8),
+            rect(f"{x:.1f}", 47.4, 30.2, 10.7, color, rx=1.6),
+            *[e for w in (1.9, 23) for e in (rect(f"{x + w:.1f}", 58.9, 5.4, 3.7, color),
+                                              circle(2.7, color, cx=f"{x + w + 2.7:.1f}", cy=62.6))]]
+
+
+@sign("3.20")
+def s_3_20():
+    # the ring is narrower than in the other prohibition signs, as on the official picture: both cars must fit
+    return svg(100, 100, [circle(48, WHT), circle(43, WHT, RED, 8), *car_rear(16, RED), *car_rear(53.6, BLK)])
+
+
 @sign("3.24")
 def s_3_24():
     return prohibit(number_sign("40"))
