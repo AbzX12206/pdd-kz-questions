@@ -350,6 +350,26 @@ def check_marking(m: dict, q: dict) -> list[str]:
     return errors
 
 
+SPECIAL_RULES = {"hand": "п. 48", "oversize_load": "Негізгі ережелер, 9", "beacon_roadside": "п. 42", "slope": "п. 83",
+                 "narrow": "п. 83", "four_lanes": "1-қосымша, 5.8.7", "reversible": "1-қосымша, 5.8.7",
+                 "lane_ban": "1-қосымша, 5.8.7", "middle_lane_start": "1-қосымша, 5.8.4", "extra_lane_end": "1-қосымша, 5.8.5"}
+SPECIAL_OPTIONS = {"hand": {"hands", "stop_lamp"}, "slope": {"obstacle"}}
+
+
+def check_special(sp: dict, q: dict) -> list[str]:
+    """A special drawing belongs to the rule its question is about, with options of that drawing only."""
+    errors = []
+    code = sp["code"]
+    extra = set(sp) - {"code"} - SPECIAL_OPTIONS.get(code, set())
+    if extra:
+        errors.append(f"special {code}: options {sorted(extra)} do not apply")
+    if SPECIAL_RULES[code] not in str(q.get("rule_ref", "")).split("; "):
+        errors.append(f"special {code} needs a question with rule_ref {SPECIAL_RULES[code]}")
+    if code == "hand" and len(sp.get("hands") or []) not in (1, 4):
+        errors.append("special hand: one figure or four")
+    return errors
+
+
 def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     errors: list[str] = []
     check_schema(scene, SCHEMA, "scene", errors)
@@ -363,16 +383,18 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
     q = questions.get(qid)
     if q is None:
         return errors + [f"question {qid} not found"]
-    kinds = [k for k in ("road", "section", "panels", "closeup", "marking") if k in scene]
+    kinds = [k for k in ("road", "section", "panels", "closeup", "marking", "special") if k in scene]
     if len(kinds) != 1:
-        return errors + ["a scene has exactly one of road, section, panels, closeup, marking"]
-    if kinds[0] in ("closeup", "marking"):
+        return errors + ["a scene has exactly one of road, section, panels, closeup, marking, special"]
+    if kinds[0] in ("closeup", "marking", "special"):
         if fig:
             errors.append(f"a {kinds[0]} scene is the picture of its question, not a numbered figure")
         if kinds[0] == "closeup":
             errors += check_closeup(scene["closeup"])
-        else:
+        elif kinds[0] == "marking":
             errors += check_marking(scene["marking"], q)
+        else:
+            errors += check_special(scene["special"], q)
         if not errors and scene.get("scene_verified") and scene.get("verified_sha256") != scene_hash(scene, q):
             errors.append("scene_verified is true but the scene or the question changed after the check "
                           "(verified_sha256 differs): check the scene again")
@@ -436,8 +458,11 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
         if v["kind"] == "tram":
             if not arms[a].get("tram"):
                 errors.append(f"{p}: tram on an arm without tracks")
-            if move not in ("none", "straight"):
-                errors.append(f"{p}: trams only go straight in format 1")
+            turns = [tuple(x) for x in road.get("tram_turns") or []]
+            order = "NESW"
+            side = {"left": order[(order.index(a) + 1) % 4], "right": order[(order.index(a) + 3) % 4]}.get(move)
+            if move == "u_turn" or side and (a, side) not in turns:
+                errors.append(f"{p}: trams only go straight without a turning track (road.tram_turns {a}->{side})")
             if move == "straight" and not arms.get(OPP[a], {}).get("tram"):
                 errors.append(f"{p}: no tracks on the opposite arm")
         if move in ("straight", "left", "right") and t != "roundabout":
@@ -472,21 +497,34 @@ def check_scene(scene: dict, name: str, questions: dict) -> list[str]:
         errors += _picture_overlaps(scene)
         errors += check_tram_turns(scene["road"])
 
+    if road.get("solid_through") and (t != "tee" or any(
+            arms[a].get("center_line") != "solid" for a in arms if OPP[a] in arms)):
+        errors.append("solid_through: a tee whose through road has a solid centre line")
+    for i, v in enumerate(scene.get("vehicles") or []):
+        if v.get("tight") and (v.get("move") != "left" or v["kind"] == "tram"):
+            errors.append(f"vehicles[{i}]: tight only with a left turn, not a tram")
+    if scene.get("houses") and scene["houses"] not in arms:
+        errors.append("houses on a missing arm")
     lights = scene.get("lights") or []
-    if len({x["arm"] for x in lights}) != len(lights):
+    if len({(x["arm"], bool(x.get("exit"))) for x in lights}) != len(lights):
         errors.append("more than one traffic light on an arm")
+    if any(x.get("stop_line") and not x.get("exit") for x in lights):
+        errors.append("lights: stop_line only with exit (else arms.stop_line)")
     for x in lights:
         if x["arm"] not in arms:
             errors.append(f"light on missing arm {x['arm']}")
     for i, s in enumerate(scene.get("signs") or []):
         p = f"signs[{i}]"
         code, a = s["code"], s["arm"]
+        if "number" in s and code != "3.24":
+            errors.append(f"{p}: number only on 3.24")
         if a not in arms:
             errors.append(f"{p}: arm {a} missing")
         if not (SIGN_SVG_DIR / f"{code}.svg").exists():
             errors.append(f"{p}: no drawn picture data/signs/svg/{code}.svg for sign {code}")
         if code in ("2.1",) or code.startswith("2.3."):
-            if a not in main:
+            # on a straight road there is no junction to give main arms to: 2.1 alone names the road
+            if a not in main and not (t == "straight" and code == "2.1"):
                 errors.append(f"{p}: {code} stands on the main road, {a} is not in road.main")
         if code in ("2.4", "2.5") and (not main or a in main):
             errors.append(f"{p}: {code} stands on a secondary road; road.main must exist and not contain {a}")

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "question": "perekrestki-030",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Большой перекрёсток 2+2. Водитель (жёлтая обводка, с юга) внутри перекрёстка движется на север (стрелка не нарисована). На выезде справа от его полос светофор с красным сигналом, перед ним внутри перекрёстка стоп-линия. Знак 5.33 на схеме не нарисован (его картинка показывается рядом).",
+  "view": {
+    "width": 54
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      }
+    }
+  },
+  "vehicles": [
+    {
+      "kind": "car",
+      "arm": "S",
+      "lane": 1,
+      "dist": -6,
+      "role": "you",
+      "color": "blue"
+    }
+  ],
+  "lights": [
+    {
+      "arm": "S",
+      "signal": "green"
+    },
+    {
+      "arm": "N",
+      "signal": "red",
+      "exit": true,
+      "stop_line": true
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "b57aa9a058ce0fda7377aa5e7c010010f782c4ae14591b4766335ea21fd0a2ac",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 2: факты сверены с вопросом, ответом и п. 98; 1-қосымша, 5.33; верный ответ верен при любом разумном прочтении рисунка."
+}

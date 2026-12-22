@@ -105,6 +105,18 @@
               "$ref": "#/definitions/arm"
             }
           }
+        },
+        "rural": {
+          "type": "boolean",
+          "description": "Outside a settlement: no sidewalks."
+        },
+        "solid_through": {
+          "type": "boolean",
+          "description": "Tee: the solid centre line goes on across the junction, opposite the side road."
+        },
+        "mud": {
+          "type": "boolean",
+          "description": "Mud covers the carriageways and the markings."
         }
       }
     },
@@ -190,6 +202,13 @@
     },
     "marking": {
       "$ref": "#/definitions/marking"
+    },
+    "houses": {
+      "$ref": "#/definitions/arm",
+      "description": "Houses along this arm: it leads out of a residential zone."
+    },
+    "special": {
+      "$ref": "#/definitions/special"
     }
   },
   "definitions": {
@@ -310,7 +329,8 @@
             "motorcycle",
             "bicycle",
             "ambulance",
-            "police"
+            "police",
+            "fire_truck"
           ]
         },
         "label": {
@@ -383,6 +403,18 @@
             "blue_red",
             "orange"
           ]
+        },
+        "kerb": {
+          "type": "boolean",
+          "description": "Stopped at the right edge of the carriageway, not in the middle of the lane."
+        },
+        "siren": {
+          "type": "boolean",
+          "description": "The special sound signal is on: arcs in front of the vehicle."
+        },
+        "tight": {
+          "type": "boolean",
+          "description": "Left turn before the middle of the junction (п. 95-1)."
         }
       }
     },
@@ -416,6 +448,12 @@
           "type": "number",
           "minimum": 0,
           "maximum": 60
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 99,
+          "description": "The number on 3.24."
         }
       }
     },
@@ -452,6 +490,14 @@
             "left_off"
           ],
           "description": "Additional section with a green arrow."
+        },
+        "exit": {
+          "type": "boolean",
+          "description": "At the exit from the junction along this arm, for drivers leaving by it."
+        },
+        "stop_line": {
+          "type": "boolean",
+          "description": "With exit: a stop line inside the junction before this light."
         }
       }
     },
@@ -1190,6 +1236,82 @@
           "type": "string",
           "pattern": "^[0-9]{1,2}$",
           "description": "1.22: the road number."
+        }
+      }
+    },
+    "hand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm",
+        "pose"
+      ],
+      "properties": {
+        "arm": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "pose": {
+          "type": "string",
+          "enum": [
+            "out",
+            "bent_up",
+            "up",
+            "indicator"
+          ]
+        }
+      }
+    },
+    "special": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "description": "One drawing of scripts/scenes/special.py: hand signals of п. 48, the oversize load plate, road situations of the signs 5.8.x and п. 83.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "hand",
+            "oversize_load",
+            "four_lanes",
+            "reversible",
+            "lane_ban",
+            "middle_lane_start",
+            "extra_lane_end",
+            "beacon_roadside",
+            "slope",
+            "narrow"
+          ]
+        },
+        "hands": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/definitions/hand"
+          },
+          "description": "hand: one figure, or four (2 x 2)."
+        },
+        "stop_lamp": {
+          "type": "string",
+          "enum": [
+            "none",
+            "broken"
+          ],
+          "description": "hand: broken = the stop lamp is crossed out."
+        },
+        "obstacle": {
+          "type": "string",
+          "enum": [
+            "middle",
+            "up_side"
+          ],
+          "description": "slope: where the obstacle is: in the middle, or on the side of the vehicle going up."
         }
       }
     }

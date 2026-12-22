@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "question": "perekrestki-024",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Перекрёсток 2+2 без светофора и знаков. Синяя машина с юга и красная с севера одновременно поворачивают налево; траектории не пересекаются, каждая поворачивает до середины перекрёстка — они разъезжаются правыми бортами. Возможные помехи геометрии перекрёстка не показаны.",
+  "view": {
+    "width": 44
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      }
+    }
+  },
+  "vehicles": [
+    {
+      "kind": "car",
+      "arm": "S",
+      "lane": 2,
+      "dist": 1,
+      "move": "left",
+      "tight": true,
+      "color": "blue",
+      "signal": "left"
+    },
+    {
+      "kind": "car",
+      "arm": "N",
+      "lane": 2,
+      "dist": 1,
+      "move": "left",
+      "tight": true,
+      "color": "red",
+      "signal": "left"
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "3002b8d80f2c474d5ea0fc401eccdc6559e26cf0b406fbf146f0b317e679260d",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 1: факты сверены с вопросом, ответом и п. 95-1; верный ответ верен при любом разумном прочтении рисунка."
+}

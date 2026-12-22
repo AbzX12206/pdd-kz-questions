@@ -404,6 +404,88 @@ class MarkingTests(unittest.TestCase):
         self.assertNotEqual(a, b)
 
 
+class SpecialTests(unittest.TestCase):
+    """Hand signals, the oversize load plate, road situations (scene key "special", from 0.5.0-pre10)."""
+
+    def scene(self, qid, **sp):
+        return {"schema_version": 1, "question": qid, "scene_check": "Особый рисунок: проверка формата и содержания.",
+                "special": sp, "scene_verified": False}
+
+    def test_every_drawing_is_in_the_subset(self):
+        import special
+        seen = set()
+        for code in list(special.TOP) + list(special.OWN):
+            sp = {"code": code}
+            if code == "hand":
+                sp["hands"] = [{"arm": "left", "pose": "out"}]
+            svg = render.render({"special": sp})
+            check_subset(self, svg)
+            seen.add(svg)
+        self.assertEqual(len(seen), len(special.TOP) + len(special.OWN))
+        self.assertEqual(set(special.TOP) | set(special.OWN), set(schema.SPECIAL_RULES))
+
+    def test_belongs_to_the_rule_of_the_question(self):
+        left = [{"arm": "left", "pose": "out"}]
+        self.assertEqual(errors_of(self.scene("manevrirovanie-005", code="hand", hands=left)), [])
+        self.assertTrue(errors_of(self.scene("manevrirovanie-005", code="oversize_load")))
+        self.assertTrue(errors_of(self.scene("manevrirovanie-005", code="hand", hands=left * 2)), "one figure or four")
+        self.assertTrue(errors_of(self.scene("perevozki-056", code="oversize_load", obstacle="middle")))
+
+    def test_hand_signals_differ_and_match_the_question(self):
+        """The signalling arm is on its own side (seen from behind: left = left) and reaches as far as п. 48 says."""
+        import special
+        seen = {special._arm(sd, pose) for sd in (-1, 1) for pose in ("out", "bent_up", "up")}
+        self.assertEqual(len(seen), 6)
+        want = {"manevrirovanie-005": ("left", "out"), "manevrirovanie-006": ("right", "bent_up"),
+                "manevrirovanie-007": ("left", "bent_up"), "manevrirovanie-008": ("right", "out")}
+        for qid, (arm, pose) in want.items():
+            sc = json.loads((SCENES / f"{qid}.json").read_text(encoding="utf-8"))
+            self.assertEqual(sc["special"]["hands"], [{"arm": arm, "pose": pose}], qid)
+            self.assertIn("сол қол" if arm == "left" else "оң қол", QUESTIONS[qid]["question"].lower(), qid)
+
+    def test_oversize_plate_has_stripes_of_50_mm(self):
+        """Eight stripe widths across = one side of the plate (400 / 50 mm): 11 bands along the diagonal."""
+        import special
+        reds = special._plate(0, 0, 400).count("<polygon")
+        self.assertIn(reds, (6, 7))
+
+
+class StageFRoadTests(unittest.TestCase):
+    def test_tram_turns_only_along_its_track(self):
+        s = json.loads((SCENES / "perekrestki-027.json").read_text(encoding="utf-8"))
+        s["scene_verified"] = False
+        self.assertEqual(errors_of(s), [])
+        s["vehicles"][0]["move"] = "right"
+        self.assertTrue(errors_of(s), "no turning track to the right")
+
+    def test_solid_through_needs_a_tee_with_a_solid_centre_line(self):
+        s = json.loads((SCENES / "ostanovka-041.json").read_text(encoding="utf-8"))
+        s["scene_verified"] = False
+        self.assertEqual(errors_of(s), [])
+        s["road"]["arms"]["W"]["center_line"] = "dashed"
+        self.assertTrue(errors_of(s))
+
+    def test_exit_light_and_inner_stop_line(self):
+        s = json.loads((SCENES / "perekrestki-029.json").read_text(encoding="utf-8"))
+        s["scene_verified"] = False
+        self.assertFalse(any(x.get("stop_line") for x in s["lights"]), "the question says there is no inner stop line")
+        s["lights"][0]["stop_line"] = True
+        self.assertTrue(errors_of(s), "stop_line only with exit")
+
+    def test_two_left_turns_do_not_cross(self):
+        """п. 95-1: the oncoming left-turner stays on the right: its path is on the other side of the middle."""
+        s = json.loads((SCENES / "perekrestki-024.json").read_text(encoding="utf-8"))
+        L = render.Layout(s["road"])
+        for v, sign in zip(s["vehicles"], (-1, 1)):
+            cmds = render.move_path(L, v)
+            p0, (c1, c2, p3) = cmds[1][1][-1], cmds[2][1]
+            for k in range(11):
+                t = k / 10
+                x, y = (sum(w * p[i] for w, p in zip(((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3),
+                                                     (p0, c1, c2, p3))) for i in (0, 1))
+                self.assertLess((x + y) * -sign, 0.0, (x, y))
+
+
 class CommittedScenesTests(unittest.TestCase):
     def test_build_check_passes(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "scenes" / "build_scenes.py"), "--check"],

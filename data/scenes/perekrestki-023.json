@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "question": "perekrestki-023",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Регулируемый перекрёсток, трамвайные пути запад-восток и поворот с запада на север. Для запада и востока зелёный. Жёлтый трамвай с запада поворачивает налево, на север; красный трамвай с востока едет прямо, на запад.",
+  "view": {
+    "width": 56
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "tram": true,
+        "center_line": "none",
+        "stop_line": true
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "tram": true,
+        "center_line": "none",
+        "stop_line": true
+      },
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "tram": true,
+        "center_line": "none",
+        "stop_line": true
+      }
+    },
+    "tram_turns": [
+      [
+        "W",
+        "N"
+      ]
+    ]
+  },
+  "vehicles": [
+    {
+      "kind": "tram",
+      "arm": "W",
+      "dist": 2.5,
+      "move": "left",
+      "color": "yellow"
+    },
+    {
+      "kind": "tram",
+      "arm": "E",
+      "dist": 2.5,
+      "move": "straight",
+      "color": "red"
+    }
+  ],
+  "lights": [
+    {
+      "arm": "W",
+      "signal": "green"
+    },
+    {
+      "arm": "E",
+      "signal": "green"
+    },
+    {
+      "arm": "N",
+      "signal": "red"
+    },
+    {
+      "arm": "S",
+      "signal": "red"
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "d1be630abe515a17c5957847d5bd30f4bd9802c4531fea83a55a9cffc7edff23",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 1: факты сверены с вопросом, ответом и п. 95; верный ответ верен при любом разумном прочтении рисунка."
+}

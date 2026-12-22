@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "question": "perekrestki-028",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Регулируемый перекрёсток. Трамвай с запада поворачивает направо, на юг: для него горит красный вместе с зелёной стрелкой направо в дополнительной секции. Синий автомобиль с севера едет прямо, на юг, на зелёный (для трамвая — слева).",
+  "view": {
+    "width": 56
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "tram": true,
+        "center_line": "none",
+        "stop_line": true
+      },
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "tram": true,
+        "center_line": "none",
+        "stop_line": true
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "tram": true,
+        "center_line": "none",
+        "stop_line": true
+      }
+    },
+    "tram_turns": [
+      [
+        "W",
+        "S"
+      ]
+    ]
+  },
+  "vehicles": [
+    {
+      "kind": "tram",
+      "arm": "W",
+      "dist": 2.5,
+      "move": "right",
+      "color": "yellow"
+    },
+    {
+      "kind": "car",
+      "arm": "N",
+      "lane": 1,
+      "dist": 2.5,
+      "move": "straight",
+      "color": "blue"
+    }
+  ],
+  "lights": [
+    {
+      "arm": "W",
+      "signal": "red",
+      "section": "right_on"
+    },
+    {
+      "arm": "N",
+      "signal": "green"
+    },
+    {
+      "arm": "S",
+      "signal": "green"
+    },
+    {
+      "arm": "E",
+      "signal": "red"
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "3f35a643900d7af350c83096838189e162676e354e9fffbb5a133f93ba118ed4",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 1: факты сверены с вопросом, ответом и п. 97; верный ответ верен при любом разумном прочтении рисунка."
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "question": "speczignaly-027",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Регулируемый перекрёсток 2+2. С юга к стоп-линии подъезжает пожарный автомобиль (красный, лестница на крыше) с включённым синим маяком и звуковым сигналом (дуги впереди); для него горит красный. Для запада и востока зелёный; машины с запада и востока стоят у своих стоп-линий (уступают).",
+  "view": {
+    "width": 58
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      }
+    }
+  },
+  "vehicles": [
+    {
+      "kind": "fire_truck",
+      "arm": "S",
+      "lane": 1,
+      "dist": 2.6,
+      "beacon": "blue",
+      "siren": true,
+      "move": "straight",
+      "role": "you"
+    },
+    {
+      "kind": "car",
+      "arm": "W",
+      "lane": 2,
+      "dist": 2.2,
+      "color": "blue"
+    },
+    {
+      "kind": "car",
+      "arm": "E",
+      "lane": 2,
+      "dist": 2.2,
+      "color": "green"
+    }
+  ],
+  "lights": [
+    {
+      "arm": "S",
+      "signal": "red"
+    },
+    {
+      "arm": "N",
+      "signal": "red"
+    },
+    {
+      "arm": "W",
+      "signal": "green"
+    },
+    {
+      "arm": "E",
+      "signal": "green"
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "d47ef4286a06e74f6455c6627bf7701d3700a38fc9be6c99492dbd3c23ce511e",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 1: факты сверены с вопросом, ответом и п. 40; верный ответ верен при любом разумном прочтении рисунка."
+}

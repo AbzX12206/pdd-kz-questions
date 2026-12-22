@@ -44,7 +44,7 @@ DEFAULT_COLORS = ["blue", "red", "green", "yellow", "gray", "orange", "white", "
 
 SIZE = {  # length, width in metres
     "car": (4.6, 2.0), "truck": (7.5, 2.5), "bus": (11.0, 2.55), "tram": (12.0, 2.6), "motorcycle": (3.4, 1.6),
-    "bicycle": (2.6, 1.2), "ambulance": (5.4, 2.1), "police": (4.8, 2.0),
+    "bicycle": (2.6, 1.2), "ambulance": (5.4, 2.1), "police": (4.8, 2.0), "fire_truck": (8.0, 2.5),
 }
 
 
@@ -113,6 +113,9 @@ class Layout:
         self.main = list(road.get("main") or [])
         self.tram_turns = [tuple(t) for t in road.get("tram_turns") or []]
         self.island = float(road.get("island_radius", 8))
+        self.walk = 0.0 if road.get("rural") else WALK      # no sidewalks outside settlements
+        self.through = bool(road.get("solid_through"))
+        self.mud = bool(road.get("mud"))
         if self.type == "roundabout":
             self.ring_outer = self.island + 2 * LANE
             self.edge = {a: self.ring_outer - 0.5 for a in ARMS}
@@ -188,9 +191,10 @@ def draw_road(svg: Svg, L: Layout):
         svg.circle((0, 0), L.island, C["grass"], C["kerb"], 0.4)
         return
     xmin, ymin, xmax, ymax = L.box
-    svg.rect_world(xmin - WALK, ymin - WALK, xmax + WALK, ymax + WALK, C["walk"])
-    for a, s in L.arms.items():
-        band(svg, L, a, -s["out"] * LANE - WALK, s["in"] * LANE + WALK, -WALK, FAR, C["walk"])
+    if L.walk:
+        svg.rect_world(xmin - WALK, ymin - WALK, xmax + WALK, ymax + WALK, C["walk"])
+        for a, s in L.arms.items():
+            band(svg, L, a, -s["out"] * LANE - WALK, s["in"] * LANE + WALK, -WALK, FAR, C["walk"])
     for a, s in L.arms.items():
         # arms reach 1 m into the junction box (on a straight road: into each other), so no seam shows where they meet
         band(svg, L, a, -s["out"] * LANE, s["in"] * LANE, -1.0, FAR, C["asphalt"])
@@ -250,6 +254,10 @@ def draw_tram(svg: Svg, L: Layout):
 def draw_markings(svg: Svg, L: Layout):
     if L.type == "roundabout":
         return
+    if L.through:
+        # tee: the solid centre line (1.1) of the through road goes on across the junction, opposite the side road
+        a = next(a for a in L.arms if OPP[a] in L.arms)
+        svg.line(L.at(a, 0.6, 0), L.at(OPP[a], 0.6, 0), C["mark"], 0.2)
     for a, s in L.arms.items():
         stop = L.stop_dist(a)
         start = stop + 0.6 if (s["stop"] or s["give_way"]) else 0.5
@@ -340,6 +348,9 @@ def vehicle_pose(L: Layout, v: dict):
         heading = OPP[arm]
     if v["kind"] == "tram":
         across = -LANE / 2 if v.get("outgoing") else LANE / 2
+    elif v.get("kerb"):          # stopped at the right edge of the carriageway, 0.3 m from it
+        edge = L.arms[arm]["out" if v.get("outgoing") else "in"] * LANE - SIZE[v["kind"]][1] / 2 - 0.3
+        across = -edge if v.get("outgoing") else edge
     centre = L.at(arm, dist + length / 2, across)
     return centre, heading, across
 
@@ -369,6 +380,20 @@ def draw_vehicle_at(svg: Svg, centre, heading: str, v: dict, color: str):
             out.append(f'<rect x="{f(-wp / 2)}" y="6" width="{f(wp)}" height="5" fill="#1E63D6"/>')
         if k == "ambulance":
             out.append('<rect x="-2" y="-1" width="4" height="14" fill="#D32F2F"/><rect x="-7" y="4" width="14" height="4" fill="#D32F2F"/>')
+    elif k == "fire_truck":
+        # red body with white stripes along the sides, a ladder on the roof
+        red = BODY["red"]
+        out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2)}" width="{f(wp)}" height="{f(lp)}" rx="4" fill="{red}" stroke="{C["outline"]}" stroke-width="1.5"/>')
+        out.append(f'<rect x="{f(-wp / 2 + 3)}" y="{f(-lp / 2 + 3)}" width="{f(wp - 6)}" height="6" rx="2" fill="{C["glass"]}"/>')
+        for x in (-wp / 2 + 1.2, wp / 2 - 3.7):
+            out.append(f'<rect x="{f(x)}" y="{f(-lp / 2 + 14)}" width="2.5" height="{f(lp - 17)}" fill="#FFFFFF"/>')
+        top, bot = 7.0, lp / 2 - 4
+        for x in (-5.0, 3.0):
+            out.append(f'<rect x="{f(x)}" y="{f(top)}" width="2" height="{f(bot - top)}" fill="#ECEFF1" stroke="{C["outline"]}" stroke-width="0.5"/>')
+        y = top + 2.5
+        while y < bot - 1:
+            out.append(f'<rect x="-3" y="{f(y)}" width="6" height="1.6" fill="#ECEFF1"/>')
+            y += 4.5
     elif k in ("truck",):
         cargo = body if v.get("color") else "#ECEFF1"   # a truck given a colour is that colour all over
         out.append(f'<rect x="{f(-wp / 2)}" y="{f(-lp / 2 + 20)}" width="{f(wp)}" height="{f(lp - 20)}" rx="2" fill="{cargo}" stroke="{C["outline"]}" stroke-width="1.5"/>')
@@ -410,6 +435,13 @@ def draw_vehicle_at(svg: Svg, centre, heading: str, v: dict, color: str):
             d = f"M{f(x0)} -4 L{f(x0 + sd * 5)} -8 M{f(x0)} -1 L{f(x0 + sd * 6.5)} -1 M{f(x0)} 2 L{f(x0 + sd * 5)} 6"
             out.append(f'<path d="{d}" fill="none" stroke="{C["outline"]}" stroke-width="3" stroke-linecap="round"/>')
             out.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/>')
+    if v.get("siren"):
+        # the special sound signal: three arcs in front of the vehicle
+        for i in range(3):
+            w, y0 = 7 + i * 5, -lp / 2 - 6 - i * 6
+            d = f"M{f(-w)} {f(y0)} Q0 {f(y0 - 7 - i * 2)} {f(w)} {f(y0)}"
+            out.append(f'<path d="{d}" fill="none" stroke="{C["outline"]}" stroke-width="4.4" stroke-linecap="round"/>')
+            out.append(f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>')
     # turn signals
     sig = v.get("signal", "none")
     sides = {"left": [-1], "right": [1], "hazard": [-1, 1]}.get(sig, [])
@@ -436,6 +468,11 @@ def move_path(L: Layout, v: dict):
     start = L.at(arm, dist - 0.8 if inside else max(dist - 0.8, 0.0), across)
     entry = start if inside else L.at(arm, 0.0, across)
     tgt = L.turn_target(arm, move)
+    if v["kind"] == "tram" and move in ("left", "right"):
+        # along the turning track (road.tram_turns): the centre line between its two rails
+        p1, q1, p2, q2 = L.at(arm, 0, LANE / 2), L.at(arm, 1, LANE / 2), L.at(tgt, 0, -LANE / 2), L.at(tgt, 1, -LANE / 2)
+        ctrl = (p1[0], p2[1]) if abs(p1[0] - q1[0]) < 1e-6 else (p2[0], p1[1])
+        return [("M", [start]), ("L", [p1]), ("Q", [ctrl, p2]), ("L", [L.at(tgt, TURN_END, -LANE / 2)])]
     if v["kind"] == "tram":
         ob = -LANE / 2
         b = OPP[arm]
@@ -443,12 +480,19 @@ def move_path(L: Layout, v: dict):
     if move == "straight":
         # keep to the same side of the road: the out lane closest to the mirrored offset
         ob = min((L.out_offset(tgt, k) for k in range(1, L.arms[tgt]["out"] + 1)), key=lambda o: abs(o + across))
+        if v.get("kerb"):
+            ob = -across          # along the edge of the carriageway all the way
         return [("M", [start]), ("L", [entry]), ("L", [L.at(tgt, 0, ob)]), ("L", [L.at(tgt, STRAIGHT_END, ob)])]
     if move in ("right", "left"):
         ob = L.out_offset(tgt, 1 if move == "right" else L.arms[tgt]["out"])
         _, _, rb = L.frame(tgt)
         ctrl = add(mul(r, across), mul(rb, ob))
         exit_ = L.at(tgt, 0, ob)
+        if v.get("tight"):
+            # a left turn before the middle of the junction: oncoming left-turners pass each other on their right (п. 95-1)
+            mid1 = add(entry, mul(add(ctrl, mul(entry, -1)), 0.4))
+            mid2 = add(exit_, mul(add(ctrl, mul(exit_, -1)), 0.4))
+            return [("M", [start]), ("L", [entry]), ("C", [mid1, mid2, exit_]), ("L", [L.at(tgt, TURN_END, ob)])]
         # turning arrows end sooner than straight ones, so in a shared lane both arrowheads stay visible
         return [("M", [start]), ("L", [entry]), ("Q", [ctrl, exit_]), ("L", [L.at(tgt, TURN_END, ob)])]
     # u-turn
@@ -519,12 +563,17 @@ def draw_label(svg: Svg, at, text):
 
 # ---------------------------------------------------------------- signs, lights, others
 
-def inline_sign(code: str, cx: float, cy: float, size: float) -> str:
-    """The drawn picture of a sign (data/signs/svg/<code>.svg), scaled into a box of `size` px around (cx, cy)."""
+def inline_sign(code: str, cx: float, cy: float, size: float, number: int | None = None) -> str:
+    """The drawn picture of a sign (data/signs/svg/<code>.svg), scaled into a box of `size` px around (cx, cy);
+    `number` replaces the number on a speed limit sign."""
     root = ET.parse(SIGN_SVG_DIR / f"{code}.svg").getroot()
     vb = [float(v) for v in root.get("viewBox").split()]
     s = size / max(vb[2], vb[3])
     tx, ty = cx - vb[2] * s / 2 - vb[0] * s, cy - vb[3] * s / 2 - vb[1] * s
+    if number is not None:
+        for e in root.iter():
+            if e.tag.split("}")[-1] == "text":
+                e.text = str(number)
     inner = "".join(_emit(e) for e in root)
     return f'<g transform="translate({f(tx)} {f(ty)}) scale({f(s)})">{inner}</g>'
 
@@ -579,7 +628,7 @@ def draw_sign(svg: Svg, L: Layout, s: dict):
     total_h = size + (34 if plates else 0)
     top = y - total_h / 2
     svg.add(f'<rect x="{f(x - 1.5)}" y="{f(top + size / 2)}" width="3" height="{f(total_h / 2 + 6)}" fill="#607D8B"/>')
-    svg.add(inline_sign(s["code"], x, top + size / 2, size))
+    svg.add(inline_sign(s["code"], x, top + size / 2, size, s.get("number")))
     if "7.13" in plates:
         svg.add(plate_713(L, arm, x, top + size + 17, 40, 30))
 
@@ -618,8 +667,21 @@ def _place(L: Layout, arm: str, ext, gap_side: float, gap_along: float, base_alo
 
 
 def light_centre(L: Layout, lt: dict):
+    if lt.get("exit"):
+        # a light at the exit from a large junction, for drivers leaving along this arm: on their right, just beyond
+        # the edge of the crossing carriageway
+        return exit_light_centre(L, lt)
     # 1.5 m upstream of the stop line: right at the corner it would look like the light of the crossing road
     return _place(L, lt["arm"], light_extent(lt), 0.4, 1.5, L.stop_dist(lt["arm"]))
+
+
+def exit_light_centre(L: Layout, lt: dict):
+    u, _, r = L.frame(lt["arm"])
+    ext = light_extent(lt)
+    half = (ext[2] / PX, ext[3] / PX)
+    side = half[0] if abs(r[0]) > 0.5 else half[1]
+    along = half[1] if abs(u[1]) > 0.5 else half[0]
+    return L.at(lt["arm"], 0.6 + along, -L.arms[lt["arm"]]["out"] * LANE - 0.4 - side)
 
 
 def _arrow_pts(cx, cy, d, size):
@@ -631,6 +693,8 @@ def _arrow_pts(cx, cy, d, size):
 
 
 def draw_light(svg: Svg, L: Layout, lt: dict):
+    if lt.get("stop_line"):          # 1.12 inside the junction, before the light at the exit
+        band(svg, L, lt["arm"], -L.arms[lt["arm"]]["out"] * LANE + 0.1, -0.1, -1.4, -1.0, C["mark"])
     x, y = svg.p(light_centre(L, lt))
     sig = lt["signal"]
     lit = {"red": ["red"], "yellow": ["yellow"], "green": ["green"], "red_yellow": ["red", "yellow"],
@@ -686,6 +750,36 @@ def draw_controller(svg: Svg, c: dict):
     svg.add(f'<g transform="translate({f(X)} {f(Y)}) rotate({HEADING_DEG[c["facing"]]}) scale(1.6)">' + "".join(parts) + "</g>")
 
 
+def draw_houses(svg: Svg, L: Layout, arm: str):
+    """Dwelling houses (roofs from above) and trees on both sides of an arm: the arm leads out of a residential zone."""
+    s = L.arms[arm]
+    for sd, w in ((1, s["in"] * LANE), (-1, s["out"] * LANE)):
+        for k, along in enumerate((L.walk + 1.2, L.walk + 10.2)):
+            a, b = sd * (w + L.walk + 1.2), sd * (w + L.walk + 9.2)
+            mid = (a + b) / 2
+            lo, hi = min(a, b), max(a, b)
+            band(svg, L, arm, lo, hi, along, along + 3.2, "#B5594B")
+            band(svg, L, arm, lo, hi, along + 3.2, along + 6.4, "#8E4438")
+            svg.line(L.at(arm, along + 3.2, lo), L.at(arm, along + 3.2, hi), "#5D2E26", 0.15)
+            svg.circle(L.at(arm, along + 7.8, mid + sd * 2.5), 1.0, "#66A05B", "#3E7A38", 0.12)
+            svg.circle(L.at(arm, along + 7.8, mid - sd * 2.0), 0.9, "#66A05B", "#3E7A38", 0.12)
+
+
+def draw_mud(svg: Svg, L: Layout):
+    """Mud over all the carriageways: neither the pavement nor any marking can be made out."""
+    for a, s in L.arms.items():
+        band(svg, L, a, -s["out"] * LANE, s["in"] * LANE, -L.edge[a] if L.type != "straight" else 0, FAR, "#8D6E4F")
+    spots = [(0.3, 1.2), (0.75, 3.4), (0.2, 6.0), (0.6, 8.3), (0.85, 11.0), (0.35, 13.2), (0.7, 16.0), (0.15, 18.4)]
+    for i, (a, s) in enumerate(L.arms.items()):
+        w = (s["in"] + s["out"]) * LANE
+        for k, (x, y) in enumerate(spots):
+            c = L.at(a, y + i * 0.4, -s["out"] * LANE + 0.6 + x * (w - 1.2))
+            svg.circle(c, 0.35 + 0.08 * ((k + i) % 4), "#6D5138" if (k + i) % 2 else "#A98A68")
+        for x in (0.22, 0.42, 0.62, 0.82):             # wheel ruts
+            o = -s["out"] * LANE + x * w
+            svg.line(L.at(a, 0.5, o), L.at(a, FAR, o), "#7A5D41", 0.25)
+
+
 def draw_railway(svg: Svg, L: Layout, rw: dict):
     arm = rw["arm"]
     d = float(rw["dist"])
@@ -736,6 +830,9 @@ def render(scene: dict) -> str:
     if "marking" in scene:
         from marking import render_marking   # road markings of appendix 2: scripts/scenes/marking.py
         return render_marking(scene)
+    if "special" in scene:
+        from special import render_special   # hand signals, plates, road situations: scripts/scenes/special.py
+        return render_special(scene)
     if "closeup" in scene:
         from closeup import render_closeup   # traffic lights seen from the front: scripts/scenes/closeup.py
         return render_closeup(scene)
@@ -747,9 +844,13 @@ def render(scene: dict) -> str:
     L = Layout(scene["road"])
     draw_road(svg, L)
     draw_tram(svg, L)
+    if scene.get("houses"):
+        draw_houses(svg, L, scene["houses"])
     if scene.get("railway"):
         draw_railway(svg, L, scene["railway"])
     draw_markings(svg, L)
+    if L.mud:
+        draw_mud(svg, L)
     for lt in scene.get("lights") or []:
         draw_light(svg, L, lt)
     for s in scene.get("signs") or []:

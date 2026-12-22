@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "question": "perekrestki-029",
+  "scene_check": "Вид сверху, север вверху, правостороннее движение. Большой перекрёсток 2+2. Водитель (жёлтая обводка, с юга) проехал стоп-линию на зелёный и находится внутри перекрёстка, едет прямо, на север. На выезде из перекрёстка, справа от его полос, светофор с красным сигналом. Стоп-линии внутри перекрёстка нет; единственная стоп-линия — у въезда, позади водителя.",
+  "view": {
+    "width": 54
+  },
+  "road": {
+    "type": "cross",
+    "arms": {
+      "S": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid",
+        "stop_line": true
+      },
+      "N": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "E": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      },
+      "W": {
+        "lanes_in": 2,
+        "lanes_out": 2,
+        "center_line": "solid"
+      }
+    }
+  },
+  "vehicles": [
+    {
+      "kind": "car",
+      "arm": "S",
+      "lane": 1,
+      "dist": -7,
+      "move": "straight",
+      "role": "you",
+      "color": "blue"
+    }
+  ],
+  "lights": [
+    {
+      "arm": "S",
+      "signal": "green"
+    },
+    {
+      "arm": "N",
+      "signal": "red",
+      "exit": true
+    }
+  ],
+  "scene_verified": true,
+  "verified_sha256": "ccf9e35bf80b76c71cee16a2ad02256283a7fd5f92618c54b92157338b1ea10f",
+  "review_note": "Независимая проверка (субагент, не автор), 22.12.2026, Этап F, раунд 1: факты сверены с вопросом, ответом и п. 98; верный ответ верен при любом разумном прочтении рисунка."
+}
