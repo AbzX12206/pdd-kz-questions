@@ -38,7 +38,16 @@
   "obshchie",
   "peshekhody_passazhiry",
   "speczignaly",
-  "skorost"
+  "skorost",
+  "perevozki",
+  "pervaya_pomosch",
+  "perekhody",
+  "dtp_pomosch",
+  "pereezdy",
+  "avtomagistrali",
+  "spec_uchastniki",
+  "tekh_sostoyanie",
+  "zhilye_zony"
  ],
  "adjudicated": [],
  "batches": [
