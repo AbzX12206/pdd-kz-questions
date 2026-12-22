@@ -122,6 +122,9 @@ def main():
             s["verified"] = True
             s["verified_basis"] = (f"Рисунок взят из официального файла (казахский PDF, стр. {off['pdf_page']}); код совпадает "
                                     f"с сопоставлением по русскому PDF (стр. {off['pdf_page_ru']}), см. docs/SIGNS_OFFICIAL.md")
+            if off.get("confirmed"):
+                s["verified_basis"] = (f"Рисунок взят из официального файла (казахский PDF, стр. {off['pdf_page']}, русский — "
+                                        f"стр. {off['pdf_page_ru']}); код: {off['confirmed']}")
         else:
             s["image"] = s["svg"]
             s["image_format"] = "svg" if has else None
