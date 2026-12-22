@@ -1,0 +1,2099 @@
+[
+ {
+  "pair": [
+   "obgon-044",
+   "znaki-066"
+  ],
+  "class": "duplicate",
+  "keep": "obgon-044",
+  "comment": "Один вопрос, один ответ (3.21). В znaki-066 варианты содержат названия знаков, ответ угадывается по тексту; в obgon-044 только номера — проверяет знание."
+ },
+ {
+  "pair": [
+   "peshekhody_passazhiry-059",
+   "perekhody-034"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки (5.17.3 и 5.16.3), общий шаблон «белгісі қалай аталады»."
+ },
+ {
+  "pair": [
+   "pervaya_pomosch-035",
+   "pervaya_pomosch-039"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы: кровотечение из головы (п. 7 2)) и из шеи (п. 7 4))."
+ },
+ {
+  "pair": [
+   "svet_buksirovka-056",
+   "svet_buksirovka-057"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма п. 145 3) с двух сторон: масса больше половины — нельзя; меньше — только жёстко или частичной погрузкой."
+ },
+ {
+  "pair": [
+   "znaki-047",
+   "znaki-050"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.11 и 3.14."
+ },
+ {
+  "pair": [
+   "razmetka-051",
+   "razmetka-053"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.4 и 1.18, общий шаблон."
+ },
+ {
+  "pair": [
+   "speczignaly-045",
+   "dtp_pomosch-030"
+  ],
+  "class": "duplicate",
+  "keep": "dtp_pomosch-030",
+  "comment": "Тот же вопрос и ответ (знак аварийной остановки — минимум в одном направлении); у dtp_pomosch-030 полнее ответ и дистракторы."
+ },
+ {
+  "pair": [
+   "manevrirovanie-048",
+   "perekrestki-075"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-075",
+  "comment": "Тот же вопрос (п. 56, помеха справа), тот же ответ; у perekrestki-075 больше вариантов."
+ },
+ {
+  "pair": [
+   "perekrestki-011",
+   "perekrestki-085"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 94 с двух сторон: какой перекрёсток регулируемый / когда считается нерегулируемым."
+ },
+ {
+  "pair": [
+   "svetofor-043",
+   "svetofor-047"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные жесты регулировщика (руки в стороны / правая вперёд)."
+ },
+ {
+  "pair": [
+   "manevrirovanie-054",
+   "ostanovka-024"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы: разворот (п. 58) и остановка (п. 87), общий шаблон."
+ },
+ {
+  "pair": [
+   "voditel-049",
+   "tekh_sostoyanie-015"
+  ],
+  "class": "duplicate",
+  "keep": "voditel-049",
+  "comment": "Неработающие стеклоочистители в дождь — нельзя; ответ тот же. У voditel-049 больше дистракторов."
+ },
+ {
+  "pair": [
+   "razmetka-051",
+   "razmetka-052"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.4 и 1.10."
+ },
+ {
+  "pair": [
+   "svetofor-046",
+   "svetofor-051"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные жесты регулировщика для пешеходов."
+ },
+ {
+  "pair": [
+   "razmetka-052",
+   "razmetka-053"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.10 и 1.18."
+ },
+ {
+  "pair": [
+   "znaki-080",
+   "znaki-081"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.32 и 3.33."
+ },
+ {
+  "pair": [
+   "manevrirovanie-070",
+   "znaki-104"
+  ],
+  "class": "near_duplicate",
+  "keep": "manevrirovanie-070",
+  "comment": "Одна норма: действие 5.8.1/5.8.2 перед перекрёстком — на весь перекрёсток; отличается только номер знака."
+ },
+ {
+  "pair": [
+   "svetofor-044",
+   "svetofor-048"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные жесты и стороны подхода трамвая."
+ },
+ {
+  "pair": [
+   "znaki-041",
+   "znaki-044"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.6 и 3.9."
+ },
+ {
+  "pair": [
+   "svet_buksirovka-017",
+   "tekh_sostoyanie-017"
+  ],
+  "class": "duplicate",
+  "keep": "tekh_sostoyanie-017",
+  "comment": "Тот же вопрос (отказ габаритов ночью на неосвещённой дороге) и ответ; tekh_sostoyanie-017 точнее по терминам («тәуліктің қараңғы уақыты», «аялдаған»)."
+ },
+ {
+  "pair": [
+   "pervaya_pomosch-071",
+   "pervaya_pomosch-072"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы транспортировки: травма груди (9 4)) и живота (9 5))."
+ },
+ {
+  "pair": [
+   "speczignaly-050",
+   "dtp_pomosch-028"
+  ],
+  "class": "near_duplicate",
+  "keep": "dtp_pomosch-028",
+  "comment": "Одна норма п. 45 (30 м вне населённого пункта): прямой вопрос и проверка 20 м; ответ speczignaly-050 прямо называет 30 м."
+ },
+ {
+  "pair": [
+   "skorost-054",
+   "znaki-068"
+  ],
+  "class": "duplicate",
+  "keep": "znaki-068",
+  "comment": "Тот же вопрос и ответ (ступенчатое ограничение не применяется перед н. п. с 5.22 при видимости ≥150 м); у znaki-068 есть картинка и условие полнее."
+ },
+ {
+  "pair": [
+   "ostanovka-058",
+   "znaki-035"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.27 и 3.1."
+ },
+ {
+  "pair": [
+   "avtomagistrali-002",
+   "zhilye_zony-022"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 5.2 и 5.39, общий шаблон."
+ },
+ {
+  "pair": [
+   "pervaya_pomosch-027",
+   "pervaya_pomosch-029"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы СЛР: дети 1–12 лет и младенцы."
+ },
+ {
+  "pair": [
+   "pervaya_pomosch-070",
+   "pervaya_pomosch-072"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы (без сознания 9 1) и травма живота 9 5)); совпадает только ответ «восстановительное положение»."
+ },
+ {
+  "pair": [
+   "perevozki-012",
+   "tekh_sostoyanie-028"
+  ],
+  "class": "duplicate",
+  "keep": "perevozki-012",
+  "comment": "Высота борта при перевозке детей 80 см — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "pervaya_pomosch-067",
+   "pervaya_pomosch-068"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма 9 3) с двух сторон: жёсткие носилки (на спине) и мягкие (на животе)."
+ },
+ {
+  "pair": [
+   "obshchie-029",
+   "perekrestki-003"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-003",
+  "comment": "Граница перекрёстка (п. 2 33)) — тот же вопрос и ответ; у perekrestki-003 больше вариантов."
+ },
+ {
+  "pair": [
+   "skorost-049",
+   "znaki-093"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.24 и 4.7."
+ },
+ {
+  "pair": [
+   "svetofor-073",
+   "razmetka-066"
+  ],
+  "class": "duplicate",
+  "keep": "svetofor-073",
+  "comment": "Та же картинка, тот же вопрос и ответ (реверсивные светофоры погасли — вправо за 1.9); у svetofor-073 условие полнее и больше вариантов."
+ },
+ {
+  "pair": [
+   "perekrestki-039",
+   "perekrestki-094"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные схемы: главная поворачивает на восток (оба на главной) и на запад (Б на второстепенной)."
+ },
+ {
+  "pair": [
+   "znaki-037",
+   "znaki-038"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Знак 3.4 с двух сторон: что запрещает / что не запрещает."
+ },
+ {
+  "pair": [
+   "znaki-042",
+   "znaki-043"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.7 и 3.8."
+ },
+ {
+  "pair": [
+   "obgon-025",
+   "obgon-027"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Разные ветви п. 81 2): второстепенная дорога (три исключения) и главная, меняющая направление (только обгон справа). Обе верны по тексту п. 81 2)."
+ },
+ {
+  "pair": [
+   "raspolozhenie-020",
+   "raspolozhenie-062"
+  ],
+  "class": "near_duplicate",
+  "keep": "raspolozhenie-020",
+  "comment": "п. 63: в raspolozhenie-062 спрошено одно из условий, в -020 все условия («барлығы дұрыс»)."
+ },
+ {
+  "pair": [
+   "speczignaly-049",
+   "speczignaly-050"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 45 с разными значениями: 15 м в населённом пункте и 30 м вне его."
+ },
+ {
+  "pair": [
+   "razmetka-023",
+   "razmetka-024"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.19 и 1.20."
+ },
+ {
+  "pair": [
+   "peshekhody_passazhiry-001",
+   "spec_uchastniki-004"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные участники: пешеходы (п. 13) и велосипедисты (п. 166)."
+ },
+ {
+  "pair": [
+   "pereezdy-033",
+   "znaki-004"
+  ],
+  "class": "duplicate",
+  "keep": "znaki-004",
+  "comment": "Тот же вопрос и ответ о 1.4.1–1.4.6; в pereezdy-033 вопрос подсказывает «қосымша ескерту», в znaki-004 нейтрально."
+ },
+ {
+  "pair": [
+   "pereezdy-029",
+   "pereezdy-030"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 1.1 и 1.2."
+ },
+ {
+  "pair": [
+   "perekrestki-040",
+   "perekrestki-117"
+  ],
+  "class": "near_duplicate",
+  "keep": "perekrestki-040",
+  "comment": "Одна норма (помеха справа на равнозначных, оба прямо); в perekrestki-117 не сказано, что перекрёсток нерегулируемый."
+ },
+ {
+  "pair": [
+   "perekrestki-070",
+   "razmetka-012"
+  ],
+  "class": "duplicate",
+  "keep": "razmetka-012",
+  "comment": "Та же картинка, тот же вопрос и ответ о 1.12 (стоп-линия)."
+ },
+ {
+  "pair": [
+   "svetofor-071",
+   "razmetka-014"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.14.3 и 1.14.1."
+ },
+ {
+  "pair": [
+   "voditel-001",
+   "peshekhody_passazhiry-036"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные субъекты и нормы: водитель (п. 9 5)) и пассажир (п. 21 1))."
+ },
+ {
+  "pair": [
+   "speczignaly-019",
+   "speczignaly-020"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 43 с двух сторон: от каких знаков можно отступать (019) и от каких пунктов Правил (020)."
+ },
+ {
+  "pair": [
+   "skorost-052",
+   "znaki-067"
+  ],
+  "class": "near_duplicate",
+  "keep": "znaki-067",
+  "comment": "Одна норма о ступенчатом ограничении шагом ≤20 км/ч; в znaki-067 ещё расстояние 100–150 м и картинка."
+ },
+ {
+  "pair": [
+   "manevrirovanie-056",
+   "manevrirovanie-064"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма видимости 100 м (п. 58 5)) для разворота и через п. 59 для движения задним ходом."
+ },
+ {
+  "pair": [
+   "pereezdy-032",
+   "znaki-006"
+  ],
+  "class": "duplicate",
+  "keep": "znaki-006",
+  "comment": "Место установки 1.3.1 — тот же вопрос и ответ; znaki-006 охватывает 1.3.1 и 1.3.2, больше вариантов."
+ },
+ {
+  "pair": [
+   "znaki-035",
+   "znaki-040"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.1 и 3.5."
+ },
+ {
+  "pair": [
+   "pervaya_pomosch-066",
+   "pervaya_pomosch-071"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы транспортировки: голова/шея и грудь."
+ },
+ {
+  "pair": [
+   "skorost-019",
+   "skorost-026"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные ТС и подпункты: микроавтобус 90 и легковой 100 км/ч."
+ },
+ {
+  "pair": [
+   "perekrestki-039",
+   "perekrestki-095"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные схемы с участием разных машин."
+ },
+ {
+  "pair": [
+   "ostanovka-058",
+   "znaki-072"
+  ],
+  "class": "duplicate",
+  "keep": "znaki-072",
+  "comment": "Тот же вопрос и ответ о 3.27 (запрет остановки и стоянки)."
+ },
+ {
+  "pair": [
+   "voditel-060",
+   "spec_uchastniki-013"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы: мотоцикл (п. 12 14)) и велосипед (п. 171 3)); совпадает только число 50 см."
+ },
+ {
+  "pair": [
+   "obshchie-059",
+   "obshchie-061"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма (обочина, п. 2 26)), разные картинки и ответы (1-я схема / ни на одной)."
+ },
+ {
+  "pair": [
+   "perekrestki-110",
+   "pereezdy-015"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "2.5 со стоп-линией (стоп перед линией) и без неё у переезда (перед знаком)."
+ },
+ {
+  "pair": [
+   "pereezdy-015",
+   "znaki-031"
+  ],
+  "class": "duplicate",
+  "keep": "pereezdy-015",
+  "comment": "Тот же вопрос и ответ (2.5 у переезда без стоп-линии — перед знаком)."
+ },
+ {
+  "pair": [
+   "svetofor-071",
+   "razmetka-016"
+  ],
+  "class": "duplicate",
+  "keep": "razmetka-016",
+  "comment": "Значение 1.14.3 — тот же вопрос и ответ; у razmetka-016 больше вариантов."
+ },
+ {
+  "pair": [
+   "manevrirovanie-030",
+   "perekrestki-078"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-078",
+  "comment": "Исключение из п. 52 для кольцевого перекрёстка — тот же вопрос и ответ; условие perekrestki-078 полнее."
+ },
+ {
+  "pair": [
+   "voditel-048",
+   "tekh_sostoyanie-012"
+  ],
+  "class": "near_duplicate",
+  "keep": "voditel-048",
+  "comment": "п. 12 9): voditel-048 про тормоз или рулевое, tekh_sostoyanie-012 только про тормоз."
+ },
+ {
+  "pair": [
+   "obgon-033",
+   "ostanovka-024"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы: обгон (п. 81) и остановка (п. 87)."
+ },
+ {
+  "pair": [
+   "obgon-059",
+   "svet_buksirovka-038"
+  ],
+  "class": "duplicate",
+  "keep": "obgon-059",
+  "comment": "Предупреждение об обгоне светом (п. 140) — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "perekrestki-094",
+   "perekrestki-095"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные схемы (094 и 095 с разными машинами)."
+ },
+ {
+  "pair": [
+   "manevrirovanie-011",
+   "manevrirovanie-012"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 48 с двух сторон: когда начинать и когда прекращать сигнал поворота."
+ },
+ {
+  "pair": [
+   "perekrestki-074",
+   "razmetka-021"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-074",
+  "comment": "Та же картинка, значение 1.18 — тот же вопрос и ответ; условие perekrestki-074 полнее."
+ },
+ {
+  "pair": [
+   "obgon-032",
+   "pereezdy-026"
+  ],
+  "class": "near_duplicate",
+  "keep": "obgon-032",
+  "comment": "Обгон ближе 100 м до переезда: 70 м/трактор и 80 м/грузовик — только числа другие."
+ },
+ {
+  "pair": [
+   "obshchie-026",
+   "perekrestki-006"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-006",
+  "comment": "Асфальт против гравия без знаков — тот же вопрос и ответ; условие perekrestki-006 точнее."
+ },
+ {
+  "pair": [
+   "perekrestki-100",
+   "perekrestki-101"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные схемы очерёдности."
+ },
+ {
+  "pair": [
+   "skorost-001",
+   "skorost-014"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные подпункты: 60 км/ч в н. п. и 100 км/ч вне."
+ },
+ {
+  "pair": [
+   "spec_uchastniki-029",
+   "tekh_sostoyanie-029"
+  ],
+  "class": "duplicate",
+  "keep": "spec_uchastniki-029",
+  "comment": "Оборудование учебного ТС — тот же вопрос и ответ; у spec_uchastniki-029 больше вариантов."
+ },
+ {
+  "pair": [
+   "razmetka-014",
+   "razmetka-016"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.14.1 и 1.14.3."
+ },
+ {
+  "pair": [
+   "znaki-100",
+   "znaki-122"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 5.1 и 5.38."
+ },
+ {
+  "pair": [
+   "voditel-011",
+   "svetofor-055"
+  ],
+  "class": "near_duplicate",
+  "keep": "svetofor-055",
+  "comment": "Одинаковый способ требования остановки (п. 9 2) и п. 34), различается лишь субъект (сотрудник в форме / регулировщик)."
+ },
+ {
+  "pair": [
+   "skorost-017",
+   "avtomagistrali-029"
+  ],
+  "class": "duplicate",
+  "keep": "skorost-017",
+  "comment": "Грузовик ≤3,5 т на автомагистрали 110 км/ч — тот же вопрос и ответ; в skorost-017 корректная единица км/сағ."
+ },
+ {
+  "pair": [
+   "obgon-021",
+   "obgon-039"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Один принцип, но разные подпункты п. 81 (1) регулируемый перекрёсток, 6) конец подъёма)."
+ },
+ {
+  "pair": [
+   "perekhody-003",
+   "perekhody-004"
+  ],
+  "class": "near_duplicate",
+  "keep": "perekhody-004",
+  "comment": "п. 107: соседняя машина остановилась / только снизила скорость; perekhody-004 покрывает менее очевидный случай."
+ },
+ {
+  "pair": [
+   "obshchie-034",
+   "svet_buksirovka-001"
+  ],
+  "class": "duplicate",
+  "keep": "obshchie-034",
+  "comment": "Определение тёмного времени суток — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "speczignaly-011",
+   "spec_uchastniki-043"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы и субъекты: водитель (п. 41) и ТС без водителя (п. 197)."
+ },
+ {
+  "pair": [
+   "obgon-007",
+   "obgon-014"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные подпункты п. 77 (встречный транспорт / сзади уже начали обгон)."
+ },
+ {
+  "pair": [
+   "svetofor-048",
+   "svetofor-049"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные стороны подхода и ТС."
+ },
+ {
+  "pair": [
+   "speczignaly-016",
+   "speczignaly-021"
+  ],
+  "class": "near_duplicate",
+  "keep": "speczignaly-016",
+  "comment": "п. 43: одно и то же условие (безопасность обеспечена) — прямым вопросом и вопросом да/нет про разметку."
+ },
+ {
+  "pair": [
+   "skorost-050",
+   "znaki-065"
+  ],
+  "class": "duplicate",
+  "keep": "znaki-065",
+  "comment": "Зона действия 3.24 в н. п. без перекрёстков — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "obgon-041",
+   "obgon-043"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.20 и 3.22, общий шаблон."
+ },
+ {
+  "pair": [
+   "perekrestki-056",
+   "znaki-029"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-056",
+  "comment": "2.4 с 7.13 — тот же вопрос и ответ; у perekrestki-056 больше вариантов и картинок."
+ },
+ {
+  "pair": [
+   "dtp_pomosch-041",
+   "tekh_sostoyanie-025"
+  ],
+  "class": "duplicate",
+  "keep": "tekh_sostoyanie-025",
+  "comment": "ДТП с запрещающими неисправностями — повторный техосмотр; тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "svetofor-067",
+   "pereezdy-025"
+  ],
+  "class": "near_duplicate",
+  "keep": "pereezdy-025",
+  "comment": "п. 39: что означает звуковой сигнал / какой сигнал подаётся — ответ одного раскрывает другой."
+ },
+ {
+  "pair": [
+   "voditel-034",
+   "tekh_sostoyanie-027"
+  ],
+  "class": "near_duplicate",
+  "keep": "voditel-034",
+  "comment": "Такси M1 без техосмотра (4 и 3 года) — та же норма и ответ."
+ },
+ {
+  "pair": [
+   "perekrestki-055",
+   "perekrestki-056"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "2.4 без таблички и с 7.13 — разные случаи одной нормы."
+ },
+ {
+  "pair": [
+   "voditel-050",
+   "tekh_sostoyanie-014"
+  ],
+  "class": "duplicate",
+  "keep": "voditel-050",
+  "comment": "Не горят задние габариты ночью — тот же вопрос и ответ; у voditel-050 больше вариантов."
+ },
+ {
+  "pair": [
+   "speczignaly-051",
+   "svet_buksirovka-042"
+  ],
+  "class": "duplicate",
+  "keep": "speczignaly-051",
+  "comment": "Неисправна аварийка у буксируемого — знак сзади; тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "perekrestki-093",
+   "perekrestki-094"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные схемы (A поворачивает по главной / A прямо)."
+ },
+ {
+  "pair": [
+   "obshchie-028",
+   "perekrestki-004"
+  ],
+  "class": "duplicate",
+  "keep": "obshchie-028",
+  "comment": "Выезд с прилегающей территории не перекрёсток — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "manevrirovanie-018",
+   "manevrirovanie-019"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 49 с двух сторон: выезд на дорогу и съезд с дороги."
+ },
+ {
+  "pair": [
+   "znaki-037",
+   "znaki-041"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки 3.4 и 3.6; совпадает формулировка ответа (тракторы и самоходные машины)."
+ },
+ {
+  "pair": [
+   "skorost-020",
+   "skorost-033"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные случаи: грузовик 12 т на автомагистрали и перевозка людей в кузове."
+ },
+ {
+  "pair": [
+   "skorost-051",
+   "znaki-069"
+  ],
+  "class": "duplicate",
+  "keep": "skorost-051",
+  "comment": "Действие 3.24 до 5.22 — тот же вопрос и ответ; в skorost-051 точнее («5.22-ге жетпей»), в znaki-069 «бірге қойылған» двусмысленно."
+ },
+ {
+  "pair": [
+   "svet_buksirovka-046",
+   "svet_buksirovka-047"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 143: гибкая сцепка 4–6 м и жёсткая не более 4 м."
+ },
+ {
+  "pair": [
+   "razmetka-060",
+   "razmetka-068"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разная разметка 1.5 и 1.8."
+ },
+ {
+  "pair": [
+   "ostanovka-034",
+   "ostanovka-039"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные подпункты: 5 м до перехода и 15 м до остановки."
+ },
+ {
+  "pair": [
+   "zhilye_zony-022",
+   "znaki-122"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Знаки 5.38 и 5.39 — начало и конец жилой зоны."
+ },
+ {
+  "pair": [
+   "obshchie-005",
+   "ostanovka-001"
+  ],
+  "class": "duplicate",
+  "keep": "ostanovka-001",
+  "comment": "Определение «аялдау» (до 5 минут) — тот же вопрос и ответ; у ostanovka-001 больше вариантов."
+ },
+ {
+  "pair": [
+   "manevrirovanie-066",
+   "razmetka-073"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма (разрешение левого поворота даёт разворот) — для знака 5.8.2 и для разметки 1.18."
+ },
+ {
+  "pair": [
+   "skorost-015",
+   "avtomagistrali-028"
+  ],
+  "class": "duplicate",
+  "keep": "skorost-015",
+  "comment": "Предел 140 км/ч на автомагистрали — тот же вопрос и ответ; в skorost-015 корректная единица км/сағ."
+ },
+ {
+  "pair": [
+   "spec_uchastniki-020",
+   "znaki-044"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Знаки 4.5 (разрешает) и 3.9 (запрещает) для одного перечня ТС."
+ },
+ {
+  "pair": [
+   "speczignaly-044",
+   "dtp_pomosch-012"
+  ],
+  "class": "duplicate",
+  "keep": "dtp_pomosch-012",
+  "comment": "Замена знака аварийной остановки мигающим красным фонарём — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "speczignaly-025",
+   "speczignaly-055"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 40 в разных приложениях: превышение скорости и въезд под 3.1."
+ },
+ {
+  "pair": [
+   "obgon-040",
+   "znaki-060"
+  ],
+  "class": "near_duplicate",
+  "keep": "znaki-060",
+  "comment": "Исключение для ТС <30 км/ч под 3.20 — в obgon-040 прямо, в znaki-060 внутри ответа."
+ },
+ {
+  "pair": [
+   "manevrirovanie-005",
+   "manevrirovanie-006"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Два разных жеста с одним значением (налево)."
+ },
+ {
+  "pair": [
+   "pereezdy-035",
+   "znaki-010"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма повторной установки предупреждающих знаков (≥50 м) для разных знаков 1.1 и 1.10."
+ },
+ {
+  "pair": [
+   "svetofor-038",
+   "pereezdy-023"
+  ],
+  "class": "duplicate",
+  "keep": "pereezdy-023",
+  "comment": "Та же картинка: мигающий бело-лунный — движение разрешено; тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "skorost-013",
+   "skorost-014"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "п. 74 1): с разделительной полосой 110 и без неё 100 км/ч."
+ },
+ {
+  "pair": [
+   "ostanovka-025",
+   "ostanovka-035"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные места остановки: переезд и пешеходный переход."
+ },
+ {
+  "pair": [
+   "raspolozhenie-008",
+   "raspolozhenie-010"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы: п. 61 (4+ полосы) и п. 62 (3 полосы)."
+ },
+ {
+  "pair": [
+   "perekrestki-065",
+   "znaki-127"
+  ],
+  "class": "duplicate",
+  "keep": "perekrestki-065",
+  "comment": "Назначение 7.1.2 под 2.4 — тот же вопрос и ответ."
+ },
+ {
+  "pair": [
+   "perekrestki-070",
+   "znaki-121"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одно значение (место остановки) для разметки 1.12 и знака 5.33."
+ },
+ {
+  "pair": [
+   "znaki-059",
+   "znaki-086"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки (3.19 и 4.1.2), совпадает только шаблон «на кого не распространяется» и ответ."
+ },
+ {
+  "pair": [
+   "speczignaly-030",
+   "speczignaly-054"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные нормы: аварийная сигнализация (п. 44) и знак аварийной остановки (п. 45)."
+ },
+ {
+  "pair": [
+   "skorost-017",
+   "skorost-020"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные категории грузовиков (до 3,5 т и 12 т) и разные пределы скорости."
+ },
+ {
+  "pair": [
+   "manevrirovanie-006",
+   "manevrirovanie-007"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Один п. 48, зеркальные жесты: правая рука вверх = влево, левая рука вверх = вправо."
+ },
+ {
+  "pair": [
+   "skorost-026",
+   "skorost-028"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные знаки и пределы: 5.23 (100 км/ч вне н.п.) и 5.22 (60 км/ч в н.п.)."
+ },
+ {
+  "pair": [
+   "ostanovka-067",
+   "znaki-065"
+  ],
+  "class": "near_duplicate",
+  "keep": "znaki-065",
+  "comment": "Одна общая норма зоны действия запрещающих знаков в н.п. (до конца н.п. при отсутствии перекрёстка), меняется только знак 3.28/3.24; в znaki-065 условие полнее."
+ },
+ {
+  "pair": [
+   "perekrestki-053",
+   "znaki-028"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одно семейство знаков 2.3: в одном вопросе примыкание справа (2.3.2/4/6), в другом слева (2.3.3)."
+ },
+ {
+  "pair": [
+   "manevrirovanie-067",
+   "znaki-112"
+  ],
+  "class": "duplicate",
+  "keep": "znaki-112",
+  "comment": "Оба: можно ли повернуть налево у 5.11.1 — нет. Тот же вопрос с тем же ответом; в znaki-112 условие полнее."
+ },
+ {
+  "pair": [
+   "obgon-020",
+   "obgon-022"
+  ],
+  "class": "distinct",
+  "keep": "",
+  "comment": "Разные подпункты п. 81: регулируемый перекрёсток (1) и нерегулируемый по второстепенной дороге (2)."
+ },
+ {
+  "pair": [
+   "pereezdy-024",
+   "svetofor-039"
+  ],
+  "class": "duplicate",
+  "keep": "svetofor-039",
+  "comment": "Та же норма п. 31 и та же картинка: сигналы переезда не горят — ехать, если поезда не видно. В svetofor-039 точнее описаны сигналы."
+ },
+ {
+  "pair": [
+   "raspolozhenie-057",
+   "znaki-108"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Классическая пара в обе стороны: какие знаки → реверсивное движение и что организуют 5.8.7/5.8.8."
+ },
+ {
+  "pair": [
+   "svetofor-013",
+   "svetofor-060"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка переезда, разные вопросы: что делать при красном мигающем и где останавливаться."
+ },
+ {
+  "pair": [
+   "svetofor-033",
+   "svetofor-035"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка трамвайного светофора: форма «Т» и разрешённое направление."
+ },
+ {
+  "pair": [
+   "raspolozhenie-011",
+   "razmetka-001"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.1 и выезд на встречную через 1.1."
+ },
+ {
+  "pair": [
+   "raspolozhenie-011",
+   "razmetka-055"
+  ],
+  "class": "near_duplicate",
+  "keep": "raspolozhenie-011",
+  "comment": "Оба про пересечение 1.1 для выезда на встречную/начала обгона — нельзя; в raspolozhenie-011 ответ точнее (с оговоркой об исключениях Правил)."
+ },
+ {
+  "pair": [
+   "raspolozhenie-011",
+   "razmetka-056"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка 1.1: запрет выезда на встречную и исключение для остановки у края."
+ },
+ {
+  "pair": [
+   "raspolozhenie-011",
+   "razmetka-058"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка 1.1: общий запрет и исключение для объезда препятствия."
+ },
+ {
+  "pair": [
+   "razmetka-001",
+   "razmetka-055"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.1 и запрет пересекать её для обгона."
+ },
+ {
+  "pair": [
+   "razmetka-001",
+   "razmetka-056"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.1 и исключение для остановки у края проезжей части."
+ },
+ {
+  "pair": [
+   "razmetka-001",
+   "razmetka-058"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.1 и исключение для объезда препятствия."
+ },
+ {
+  "pair": [
+   "razmetka-055",
+   "razmetka-056"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Разные стороны 1.1: запрет для обгона и разрешение для остановки у края."
+ },
+ {
+  "pair": [
+   "razmetka-055",
+   "razmetka-058"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Запрет пересекать 1.1 для обгона и исключение для объезда препятствия."
+ },
+ {
+  "pair": [
+   "razmetka-056",
+   "razmetka-058"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Два разных исключения для 1.1: остановка у края и объезд препятствия."
+ },
+ {
+  "pair": [
+   "razmetka-030",
+   "razmetka-046"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 2.2 ↔ какой разметкой обозначается низ пролётного строения."
+ },
+ {
+  "pair": [
+   "razmetka-031",
+   "razmetka-047"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 2.3 ↔ какой разметкой обозначается тумба."
+ },
+ {
+  "pair": [
+   "razmetka-007",
+   "razmetka-037"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.7 ↔ какой разметкой обозначаются полосы в пределах перекрёстка."
+ },
+ {
+  "pair": [
+   "razmetka-007",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Общая картинка, разные вопросы: значение 1.7 и какие линии пересекать с любой стороны."
+ },
+ {
+  "pair": [
+   "razmetka-037",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Общая картинка, разные вопросы: обозначение полос на перекрёстке и пересекаемые линии."
+ },
+ {
+  "pair": [
+   "razmetka-002",
+   "razmetka-038"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.2 ↔ какой разметкой обозначен край проезжей части на автомагистрали."
+ },
+ {
+  "pair": [
+   "razmetka-002",
+   "razmetka-057"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.2 и когда её можно пересечь."
+ },
+ {
+  "pair": [
+   "razmetka-038",
+   "razmetka-057"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Какой разметкой край на автомагистрали и когда можно пересечь 1.2."
+ },
+ {
+  "pair": [
+   "perekrestki-070",
+   "perekrestki-110"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.12 и применение: где остановиться при 2.5 и 1.12."
+ },
+ {
+  "pair": [
+   "perekrestki-070",
+   "razmetka-039"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.12 ↔ какая разметка показывает место остановки при 2.5."
+ },
+ {
+  "pair": [
+   "perekrestki-070",
+   "svetofor-072"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.12 целиком и вопрос о второй его части (сигнал светофора); пересекаются, но спрошено с разных сторон."
+ },
+ {
+  "pair": [
+   "perekrestki-110",
+   "razmetka-012"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Применение 1.12 при 2.5 и значение 1.12."
+ },
+ {
+  "pair": [
+   "perekrestki-110",
+   "razmetka-039"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Где остановиться при 2.5 и 1.12 ↔ какая разметка показывает место остановки при 2.5. Близко, но в обратной формулировке."
+ },
+ {
+  "pair": [
+   "perekrestki-110",
+   "svetofor-072"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Остановка при 2.5 у 1.12 и вторая часть значения 1.12 (запрещающий сигнал)."
+ },
+ {
+  "pair": [
+   "razmetka-012",
+   "razmetka-039"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.12 ↔ какая разметка показывает место остановки при 2.5."
+ },
+ {
+  "pair": [
+   "razmetka-012",
+   "svetofor-072"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.12 целиком и вопрос о его второй части (запрещающий сигнал)."
+ },
+ {
+  "pair": [
+   "razmetka-039",
+   "svetofor-072"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Две разные части значения 1.12: при знаке 2.5 и при запрещающем сигнале."
+ },
+ {
+  "pair": [
+   "razmetka-009",
+   "razmetka-040"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.9 ↔ какой разметкой обозначаются реверсивные полосы."
+ },
+ {
+  "pair": [
+   "ostanovka-071",
+   "razmetka-010"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Какая разметка и с какими знаками ↔ что означает 1.10."
+ },
+ {
+  "pair": [
+   "ostanovka-071",
+   "razmetka-041"
+  ],
+  "class": "near_duplicate",
+  "keep": "ostanovka-071",
+  "comment": "ostanovka-071 спрашивает ту же разметку (1.10) для мест, где запрещена стоянка, плюс знаки; razmetka-041 — подмножество того же вопроса."
+ },
+ {
+  "pair": [
+   "ostanovka-071",
+   "razmetka-071"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка 1.10: значение со знаками и исключение для водителей-инвалидов I группы."
+ },
+ {
+  "pair": [
+   "razmetka-010",
+   "razmetka-041"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.10 ↔ какой разметкой обозначают места запрета стоянки."
+ },
+ {
+  "pair": [
+   "razmetka-010",
+   "razmetka-071"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.10 и на кого её требование не распространяется."
+ },
+ {
+  "pair": [
+   "razmetka-041",
+   "razmetka-071"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Какой разметкой обозначают запрет стоянки и на кого 1.10 не распространяется."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "ostanovka-072"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка 1.4: значение и цвет 1.4/1.10."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "ostanovka-073"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и какая линия не распространяется на маршрутные ТС."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "razmetka-004"
+  ],
+  "class": "duplicate",
+  "keep": "razmetka-004",
+  "comment": "Оба: что означает жёлтая 1.4 — места, где запрещена остановка. Отличаются только дистракторами; в razmetka-004 условие полнее (где наносится)."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "razmetka-042"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 ↔ какой номер у жёлтой линии запрета остановки."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "razmetka-051"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и с каким знаком она применяется (3.27)."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "razmetka-069"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и исключение для маршрутных ТС."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и какие линии бывают только жёлтыми."
+ },
+ {
+  "pair": [
+   "ostanovka-070",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и зона действия 3.27 вместе с 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "ostanovka-073"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка: цвет 1.4/1.10 и исключение 1.4 для маршрутных ТС."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "razmetka-004"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Цвет 1.4/1.10 и значение 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "razmetka-042"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Цвет 1.4/1.10 и номер жёлтой линии запрета остановки."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "razmetka-051"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Цвет 1.4/1.10 и с каким знаком применяется 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "razmetka-069"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Цвет 1.4/1.10 и исключение для маршрутных ТС."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Цвет 1.4 и 1.10 и перечень всех только жёлтых линий (1.4, 1.10, 1.17); пересекаются, но вопросы разные."
+ },
+ {
+  "pair": [
+   "ostanovka-072",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Цвет 1.4/1.10 и зона действия 3.27 с 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-073",
+   "razmetka-004"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Какая линия не распространяется на маршрутные ТС ↔ значение 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-073",
+   "razmetka-042"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Исключение 1.4 для маршрутных ТС и номер линии запрета остановки."
+ },
+ {
+  "pair": [
+   "ostanovka-073",
+   "razmetka-051"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Исключение 1.4 для маршрутных ТС и с каким знаком применяется 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-073",
+   "razmetka-069"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна норма спрошена с двух сторон: какая линия не распространяется на маршрутные ТС ↔ может ли автобус остановиться на 1.4."
+ },
+ {
+  "pair": [
+   "ostanovka-073",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Исключение 1.4 для маршрутных ТС и перечень жёлтых линий."
+ },
+ {
+  "pair": [
+   "ostanovka-073",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Исключение 1.4 для маршрутных ТС и зона действия 3.27 с 1.4."
+ },
+ {
+  "pair": [
+   "razmetka-004",
+   "razmetka-042"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 ↔ номер жёлтой линии запрета остановки."
+ },
+ {
+  "pair": [
+   "razmetka-004",
+   "razmetka-051"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и с каким знаком она применяется."
+ },
+ {
+  "pair": [
+   "razmetka-004",
+   "razmetka-069"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и исключение для маршрутных ТС."
+ },
+ {
+  "pair": [
+   "razmetka-004",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и перечень жёлтых линий."
+ },
+ {
+  "pair": [
+   "razmetka-004",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.4 и зона действия 3.27 с 1.4."
+ },
+ {
+  "pair": [
+   "razmetka-042",
+   "razmetka-051"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Номер линии 1.4 и с каким знаком она применяется."
+ },
+ {
+  "pair": [
+   "razmetka-042",
+   "razmetka-069"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Номер линии 1.4 и исключение для маршрутных ТС."
+ },
+ {
+  "pair": [
+   "razmetka-042",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Номер линии 1.4 и перечень жёлтых линий."
+ },
+ {
+  "pair": [
+   "razmetka-042",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Номер линии 1.4 и зона действия 3.27 с 1.4."
+ },
+ {
+  "pair": [
+   "razmetka-051",
+   "razmetka-069"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "С каким знаком применяется 1.4 и исключение для маршрутных ТС."
+ },
+ {
+  "pair": [
+   "razmetka-051",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "С каким знаком применяется 1.4 и перечень жёлтых линий."
+ },
+ {
+  "pair": [
+   "razmetka-051",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Связь 1.4 со знаком 3.27 спрошена с двух сторон: с каким знаком применяется ↔ как определяется зона действия."
+ },
+ {
+  "pair": [
+   "razmetka-069",
+   "razmetka-075"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Исключение 1.4 для маршрутных ТС и перечень жёлтых линий."
+ },
+ {
+  "pair": [
+   "razmetka-069",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Исключение 1.4 для маршрутных ТС и зона действия 3.27 с 1.4."
+ },
+ {
+  "pair": [
+   "razmetka-075",
+   "znaki-082"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Перечень жёлтых линий и зона действия 3.27 с 1.4."
+ },
+ {
+  "pair": [
+   "razmetka-020",
+   "razmetka-043"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.17 ↔ какой разметкой обозначают остановки и стоянки такси."
+ },
+ {
+  "pair": [
+   "razmetka-026",
+   "razmetka-044"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.22 ↔ какая разметка показывает номер дороги."
+ },
+ {
+  "pair": [
+   "razmetka-027",
+   "razmetka-045"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.23 ↔ какой разметкой обозначается выделенная полоса."
+ },
+ {
+  "pair": [
+   "razmetka-024",
+   "razmetka-048"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.20 ↔ какая разметка предупреждает о 1.13."
+ },
+ {
+  "pair": [
+   "razmetka-008",
+   "razmetka-049"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.8 ↔ какой разметкой обозначается граница полосы разгона."
+ },
+ {
+  "pair": [
+   "razmetka-008",
+   "razmetka-068"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.8 и можно ли её пересекать."
+ },
+ {
+  "pair": [
+   "razmetka-008",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.8 и какие линии пересекать с любой стороны."
+ },
+ {
+  "pair": [
+   "razmetka-049",
+   "razmetka-068"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Номер линии 1.8 и можно ли её пересекать."
+ },
+ {
+  "pair": [
+   "razmetka-049",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Номер линии 1.8 и какие линии пересекать с любой стороны."
+ },
+ {
+  "pair": [
+   "razmetka-068",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Частный вопрос (можно ли пересечь 1.8) и общий (какие линии 1.5–1.8 пересекаются с любой стороны); пересекаются, но не одно и то же."
+ },
+ {
+  "pair": [
+   "perekrestki-058",
+   "perekrestki-110"
+  ],
+  "class": "near_duplicate",
+  "keep": "perekrestki-058",
+  "comment": "Одна норма знака 2.5: обязательная остановка перед стоп-линией. Ответ perekrestki-058 уже содержит ответ perekrestki-110 (где стоять), поэтому оставить 058."
+ },
+ {
+  "pair": [
+   "razmetka-003",
+   "razmetka-059"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.3 и запрет её пересекать."
+ },
+ {
+  "pair": [
+   "razmetka-005",
+   "razmetka-060"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.5 и можно ли её пересекать при обгоне."
+ },
+ {
+  "pair": [
+   "razmetka-005",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.5 и какие линии пересекать с любой стороны."
+ },
+ {
+  "pair": [
+   "razmetka-060",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Частный вопрос про 1.5 и общий про линии 1.5–1.8."
+ },
+ {
+  "pair": [
+   "razmetka-011",
+   "razmetka-061"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.11 и пересечение с прерывистой стороны."
+ },
+ {
+  "pair": [
+   "razmetka-011",
+   "razmetka-062"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.11 и пересечение со сплошной стороны."
+ },
+ {
+  "pair": [
+   "razmetka-011",
+   "razmetka-063"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.11 и запрет начинать обгон со сплошной стороны."
+ },
+ {
+  "pair": [
+   "razmetka-061",
+   "razmetka-062"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Две стороны 1.11: прерывистая (можно) и сплошная (только при завершении обгона/объезда)."
+ },
+ {
+  "pair": [
+   "razmetka-061",
+   "razmetka-063"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Две стороны 1.11: прерывистая (можно) и сплошная (начать обгон нельзя)."
+ },
+ {
+  "pair": [
+   "razmetka-062",
+   "razmetka-063"
+  ],
+  "class": "near_duplicate",
+  "keep": "razmetka-063",
+  "comment": "Одна норма: со сплошной стороны 1.11 пересекать можно только при завершении обгона/объезда; ответы почти дословно совпадают. В razmetka-063 есть ситуация, оставить его."
+ },
+ {
+  "pair": [
+   "razmetka-064",
+   "razmetka-066"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Реверсивные светофоры выключены: можно ли пересечь 1.9 справа и что делать водителю на реверсивной полосе."
+ },
+ {
+  "pair": [
+   "razmetka-064",
+   "svetofor-073"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "То же, что пара 104: пересечение 1.9 справа ↔ обязанность перестроиться вправо. (Сама пара razmetka-066 / svetofor-073 — явный дубль, она в пакете dup_1.)"
+ },
+ {
+  "pair": [
+   "razmetka-006",
+   "razmetka-076"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка 1.6: значение и соотношение штрихов."
+ },
+ {
+  "pair": [
+   "razmetka-006",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Общая картинка, разные вопросы: значение 1.6 и какие линии пересекаются с любой стороны."
+ },
+ {
+  "pair": [
+   "razmetka-076",
+   "razmetka-078"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Общая картинка, разные вопросы: соотношение штрихов 1.6 и пересекаемые линии."
+ },
+ {
+  "pair": [
+   "perekrestki-071",
+   "perekrestki-109"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.13 и применение: где стоять при 2.4 и 1.13."
+ },
+ {
+  "pair": [
+   "perekrestki-071",
+   "razmetka-013"
+  ],
+  "class": "duplicate",
+  "keep": "razmetka-013",
+  "comment": "Оба: что показывает 1.13 — место, где водитель при необходимости останавливается и уступает дорогу. Отличаются только дистракторами."
+ },
+ {
+  "pair": [
+   "perekrestki-109",
+   "razmetka-013"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Применение 1.13 при 2.4 и значение 1.13."
+ },
+ {
+  "pair": [
+   "obshchie-057",
+   "perekhody-002"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Какой разметкой обозначается пешеходный переход и очерёдность на нерегулируемом переходе с 1.14.1."
+ },
+ {
+  "pair": [
+   "obshchie-057",
+   "razmetka-014"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Какой разметкой обозначается переход ↔ что означает 1.14.1."
+ },
+ {
+  "pair": [
+   "perekhody-002",
+   "razmetka-014"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Значение 1.14.1 (нерегулируемый переход) и обязанность уступить пешеходам; perekhody-002 проверяет ещё и п. 106."
+ },
+ {
+  "pair": [
+   "svetofor-046",
+   "svetofor-054"
+  ],
+  "class": "reverse",
+  "keep": "",
+  "comment": "Одна картинка регулировщика, разные нормы: переход пешеходов при вытянутых руках и чем пользуется регулировщик."
+ }
+]

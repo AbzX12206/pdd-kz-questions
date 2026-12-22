@@ -212,6 +212,12 @@
 По указанию владельца raspolozhenie-056, 057, 058 и znaki-106, 107, 108 переведены из `ok` в `needs_review` до
 подтверждения картинок знаков ([SIGNS_5_8_PROPOSAL.md](SIGNS_5_8_PROPOSAL.md)). В 0.5.0-pre12 пользователь подтвердил картинки, статус снова `ok`. Тексты и ответы не менялись.
 
+## Слепая проверка (декабрь 2026): статус шести вопросов
+
+По итогам слепой проверки ([BLIND_AUDIT.md](BLIND_AUDIT.md), раздел 1) znaki-038, znaki-125, manevrirovanie-066, skorost-008,
+skorost-009 и avtomagistrali-034 переведены из `ok` в `needs_review`: официальный рисунок кода знака противоречит условию,
+и по картинке выходит другой ответ. Тексты и ответы не менялись.
+
 ## Для `scripts/check_kk_edit.py`
 
 Поля, изменённые этими правками. Скрипт считает их проверенными правками по существу и выводит предупреждения вместо
@@ -235,4 +241,10 @@
 | znaki-106 | status |
 | znaki-107 | status |
 | znaki-108 | status |
+| znaki-038 | status |
+| znaki-125 | status |
+| manevrirovanie-066 | status |
+| skorost-008 | status |
+| skorost-009 | status |
+| avtomagistrali-034 | status |
 <!-- FIXES:END -->

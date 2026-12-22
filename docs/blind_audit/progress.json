@@ -49,7 +49,7 @@
   "tekh_sostoyanie",
   "zhilye_zony"
  ],
- "adjudicated": [],
+ "adjudicated": "all flagged (199)",
  "batches": [
   {
    "batch": "znaki_01",
@@ -345,5 +345,7 @@
    "weight": 15,
    "n": 24
   }
- ]
+ ],
+ "duplicates": "done",
+ "report": "docs/BLIND_AUDIT.md"
 }
