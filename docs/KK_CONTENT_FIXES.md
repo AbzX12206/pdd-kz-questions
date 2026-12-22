@@ -207,6 +207,11 @@
 сплошные поперечные линии), но независимый проверяющий не смог его подтвердить, а в этих вопросах спрашивается именно
 о 1.14.3. Тексты вопросов не менялись. Список — `docs/SCENES_FOR_HUMAN_REVIEW.md`.
 
+## 0.5.0-pre11: статус шести вопросов о знаках 5.8.x
+
+По указанию владельца raspolozhenie-056, 057, 058 и znaki-106, 107, 108 переведены из `ok` в `needs_review` до
+подтверждения картинок знаков ([SIGNS_5_8_PROPOSAL.md](SIGNS_5_8_PROPOSAL.md)). Тексты и ответы не менялись.
+
 ## Для `scripts/check_kk_edit.py`
 
 Поля, изменённые этими правками. Скрипт считает их проверенными правками по существу и выводит предупреждения вместо
@@ -224,4 +229,10 @@
 | svetofor-071 | status |
 | razmetka-016 | status |
 | razmetka-036 | status |
+| raspolozhenie-056 | status |
+| raspolozhenie-057 | status |
+| raspolozhenie-058 | status |
+| znaki-106 | status |
+| znaki-107 | status |
+| znaki-108 | status |
 <!-- FIXES:END -->
