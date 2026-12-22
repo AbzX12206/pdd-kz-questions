@@ -33,7 +33,12 @@
   "razmetka",
   "svetofor",
   "raspolozhenie",
-  "obgon"
+  "obgon",
+  "svet_buksirovka",
+  "obshchie",
+  "peshekhody_passazhiry",
+  "speczignaly",
+  "skorost"
  ],
  "adjudicated": [],
  "batches": [
