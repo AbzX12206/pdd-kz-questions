@@ -49,6 +49,20 @@ namespace PddTest.Core.Signs
         /// <summary>The picture was compared with the official image with no differences.</summary>
         public bool Verified { get; set; }
 
+        /// <summary>Other official pictures of the same code, each for the questions it lists (data/signs/variants.json).</summary>
+        public IReadOnlyList<SignVariant> Variants { get; set; } = Array.Empty<SignVariant>();
+
+        /// <summary>This record with the picture meant for the question: a copy with the variant's picture, or the record itself.</summary>
+        public SignRecord ForPicture(string questionId)
+        {
+            var v = Variants.FirstOrDefault(x => x.Questions.Contains(questionId));
+            if (v == null) return this;
+            var copy = (SignRecord)MemberwiseClone();
+            copy.Image = v.Image;
+            copy.ImageFormat = v.ImageFormat;
+            return copy;
+        }
+
         /// <summary>"sign:3.24" or "marking:1.1": unique across both appendices.</summary>
         public string Key => KeyOf(Kind, Code);
 
@@ -60,6 +74,15 @@ namespace PddTest.Core.Signs
         public static string KeyOf(SignKind kind, string code) => (kind == SignKind.Sign ? "sign:" : "marking:") + code;
 
         public override string ToString() => Key;
+    }
+
+    /// <summary>A second official picture of a code, shown instead of the main one with the listed questions only.</summary>
+    public sealed class SignVariant
+    {
+        public string Id { get; set; } = "";
+        public string Image { get; set; } = "";
+        public string? ImageFormat { get; set; }
+        public IReadOnlyList<string> Questions { get; set; } = Array.Empty<string>();
     }
 
     /// <summary>All signs and markings, with lookups by code and by question.</summary>
@@ -126,8 +149,9 @@ namespace PddTest.Core.Signs
             return list;
         }
 
-        /// <summary>Pictures shown with a question: verified only.</summary>
-        public IReadOnlyList<SignRecord> PicturesForQuestion(Question q) => ForQuestion(q).Where(r => r.IsUsable).ToList();
+        /// <summary>Pictures shown with a question: verified only; a question may have its own variant of a sign's picture.</summary>
+        public IReadOnlyList<SignRecord> PicturesForQuestion(Question q)
+            => ForQuestion(q).Where(r => r.IsUsable).Select(r => r.ForPicture(q.Id)).ToList();
 
         /// <summary>
         /// Sign pictures to show next to a question. Media the user attached has priority: then none are shown.
@@ -201,9 +225,29 @@ namespace PddTest.Core.Signs
                     ImageFormat = format,
                     Source = Str(e, "source"),
                     Verified = Bool(e, "verified") && image != null,
+                    Variants = VariantsOf(e),
                 });
             }
             return new SignCatalog(list);
+        }
+
+        private static IReadOnlyList<SignVariant> VariantsOf(JsonElement e)
+        {
+            var list = new List<SignVariant>();
+            if (!e.TryGetProperty("variants", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+            foreach (var v in arr.EnumerateArray())
+            {
+                string? image = Str(v, "image");
+                if (string.IsNullOrEmpty(image) || !v.TryGetProperty("questions", out var qs) || qs.ValueKind != JsonValueKind.Array) continue;
+                list.Add(new SignVariant
+                {
+                    Id = Str(v, "id") ?? "",
+                    Image = image!,
+                    ImageFormat = Str(v, "image_format") ?? FormatOf(image!),
+                    Questions = qs.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!).ToList(),
+                });
+            }
+            return list;
         }
 
         private static string? FormatOf(string path)

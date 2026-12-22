@@ -144,6 +144,26 @@ namespace PddTest.Core.Tests
             Assert.False(cat.IsWithoutImage(unverifiedOnly, hasUserMedia: true));
         }
 
+        [Fact]
+        public void A_second_picture_of_a_code_is_shown_only_with_the_listed_questions()
+        {
+            var cat = Real;
+            var bank = TestData.RealBank.Questions;
+            string Shown(string id) => cat.PicturesForQuestion(bank.Single(q => q.Id == id)).Single(r => r.Code == "5.8.7").Image!;
+            Assert.Equal("signs/official/5.8.7-2.jpg", Shown("raspolozhenie-058"));
+            var others = bank.Where(q => q.Id != "raspolozhenie-058" && cat.PicturesForQuestion(q).Any(r => r.Code == "5.8.7")).ToList();
+            Assert.Contains(others, q => q.Id == "raspolozhenie-056");
+            Assert.All(others, q => Assert.Equal("signs/official/5.8.7.jpg", Shown(q.Id)));
+            // The catalogue keeps the main picture; the variant file exists and has the same code and name.
+            var main = cat.Find(SignKind.Sign, "5.8.7")!;
+            Assert.Equal("signs/official/5.8.7.jpg", main.Image);
+            var v = main.ForPicture("raspolozhenie-058");
+            Assert.Equal((main.Key, main.Name, true), (v.Key, v.Name, v.IsUsable));
+            Assert.True(v.IsRaster);
+            Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", v.Image!)));
+            Assert.Same(main, main.ForPicture("raspolozhenie-056"));
+        }
+
         // ---------- options ----------
 
         private static SignCatalog QuizCatalog() => new SignCatalog(new[]

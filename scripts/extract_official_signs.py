@@ -72,6 +72,9 @@ DOUBTFUL = {
 # Kazakh PDF, whole figure (1.1-6.20 and 7.x are two tables): picture index -> how it is matched.
 # Outside these ranges every code label of the Kazakh text gets the next picture.
 # (first, last, codes, rule): codes listed get pictures first..last; rule says why that is unambiguous, or None = doubtful.
+# A second official picture of the same code: code -> [(picture number, id, what is different)]. Saved as <code>-<n>.jpg;
+# data/signs/variants.json says which questions show it instead of the main one.
+VARIANTS = {"5.8.7": [(151, "truck_ban", "на одной полосе изображён знак, запрещающий движение грузовых автомобилей")]}
 BY_ORDER = "вывод из порядка картинок, а не прямая подпись в PDF"
 # Signs whose picture the owner confirmed (docs/SIGNS_5_8_PROPOSAL.md).
 CONFIRMED = {c: ("подтверждено владельцем 22.12.2026 по выводу из порядка картинок, а не по прямой подписи в PDF; "
@@ -293,8 +296,20 @@ def main(kk_pdf: Path, ru_pdf: Path):
             e["rule"] = rules[code]
         if code in CONFIRMED:
             e["confirmed"] = CONFIRMED[code]
+        for n, (pos, vid, what) in enumerate(VARIANTS.get(code, []), start=2):
+            if not any(b[0] <= pos <= b[1] and b[2] == [code] for b in KK_BLOCKS):
+                sys.exit(f"{code}: picture {pos} is not in the block of this code")
+            vo = kk.get_object(kk_imgs[pos][1])
+            vraw = vo._data
+            if vo.get("/Filter") != "/DCTDecode" or not vraw.startswith(b"\xff\xd8"):
+                sys.exit(f"{code}, variant {vid}: not a JPEG stream")
+            (OUT / f"{code}-{n}.jpg").write_bytes(vraw)
+            e.setdefault("variants", []).append({
+                "id": vid, "file": f"signs/official/{code}-{n}.jpg", "format": "jpeg", "width": int(vo["/Width"]),
+                "height": int(vo["/Height"]), "position": pos, "pdf_page": kk_imgs[pos][0], "pdf_page_ru": ru_imgs[pos][0],
+                "same_as_ru": kk_sha[pos] == ru_sha[pos], "what": what, "sha256": hashlib.sha256(vraw).hexdigest()})
         index[code] = e
-    files = [e["sha256"] for e in index.values()]
+    files = [x["sha256"] for e in index.values() for x in [e, *e.get("variants", [])]]
     if len(files) != len(set(files)):
         sys.exit("Two codes got the same picture")
     (OUT / "index.json").write_text(json.dumps({
@@ -400,6 +415,12 @@ def write_report(signs, index, doubt, extra, differs, conflicts):
     for c, e in sorted(index.items(), key=lambda x: key(x[0])):
         if "confirmed" in e:
             lines.append(f"| {c} | {e['rule']} | {e['confirmed']} | {e['pdf_page']} / {e['pdf_page_ru']} |")
+    lines += ["", "## Второй рисунок того же кода", "",
+              "Показывается только в вопросах из `data/signs/variants.json`; в справочнике и остальных вопросах — основной рисунок.", "",
+              "| Код | Файл | Номер в рисунке 2 | Чем отличается | Стр. KK / RU |", "|---|---|---|---|---|"]
+    for c, e in sorted(index.items(), key=lambda x: key(x[0])):
+        for v in e.get("variants", []):
+            lines.append(f"| {c} | {Path(v['file']).name} | {v['position']} | {v['what']} | {v['pdf_page']} / {v['pdf_page_ru']} |")
     lines += [
         "",
         "## Сомнительные сопоставления (рисунка нет, verified не ставится)",

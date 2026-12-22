@@ -6,6 +6,8 @@
 - every svg path in signs.json exists and every SVG file belongs to a record;
 - official pictures: listed in data/signs/official/index.json with the sha256 of the file, real JPEG/PNG data (checked
   by magic bytes, no other content), at most 64 KB each, every file belongs to a record; doubtful codes have none;
+- a second official picture of a code (variants): the same file checks; every question in data/signs/variants.json exists,
+  has the code in sign_codes and is listed once per code; signs.json agrees with variants.json;
 - verified: true only with a picture, a basis and the checked file's sha256 in data/signs/verification.json;
 - every code from sign_codes in questions.json has a record (or is listed in data/signs/no_record.txt).
 
@@ -80,6 +82,33 @@ def check_svg(f: Path, errors: list):
             errors.append(f"{f.name}: empty <text>")
 
 
+def check_variants(signs, official, errors):
+    path = SIGNS_DIR / "variants.json"
+    chosen = json.loads(path.read_text(encoding="utf-8"))["variants"] if path.exists() else []
+    questions = {q["id"]: q for q in load_questions()}
+    seen = set()
+    expected = {}
+    for c in chosen:
+        where = f"variants.json: {c['code']} {c['id']}"
+        pic = next((p for p in official["images"].get(c["code"], {}).get("variants", []) if p["id"] == c["id"]), None)
+        if pic is None:
+            errors.append(f"{where}: no such picture in official/index.json")
+            continue
+        if not c["questions"]:
+            errors.append(f"{where}: no questions")
+        for qid in c["questions"]:
+            if c["code"] not in (questions.get(qid, {}).get("sign_codes") or []):
+                errors.append(f"{where}: question {qid} is missing or has no such sign code")
+            if (c["code"], qid) in seen:
+                errors.append(f"{where}: question {qid} is listed twice for this code")
+            seen.add((c["code"], qid))
+        expected.setdefault(c["code"], []).append(
+            {"id": c["id"], "image": pic["file"], "image_format": pic["format"], "questions": c["questions"]})
+    actual = {s["code"]: s["variants"] for s in signs if s["kind"] == "sign" and s.get("variants")}
+    if actual != expected:
+        errors.append("signs.json: variants differ from variants.json (run scripts/build_signs.py)")
+
+
 def main():
     errors = []
     signs = load_signs()
@@ -116,7 +145,10 @@ def main():
     idx_path = official_dir / "index.json"
     official = json.loads(idx_path.read_text(encoding="utf-8")) if idx_path.exists() else {"images": {}, "doubtful": {}}
     used_images = {s["image"] for s in signs if s.get("image")}
-    for code, e in official["images"].items():
+    used_images |= {v["image"] for s in signs for v in s.get("variants", [])}
+    all_official = [(c, x) for c, e in official["images"].items() for x in [e, *e.get("variants", [])]]
+    check_variants(signs, official, errors)
+    for code, e in all_official:
         f = DATA / e["file"]
         if not f.exists():
             errors.append(f"official/index.json: {code}: {e['file']} missing")
@@ -134,11 +166,11 @@ def main():
             errors.append(f"official/index.json: {code}: the Kazakh and Russian matchings disagree")
         if e["file"] not in used_images:
             errors.append(f"{f.name}: no record in signs.json uses this file (run scripts/build_signs.py)")
-    shas = [e["sha256"] for e in official["images"].values()]
+    shas = [e["sha256"] for _, e in all_official]
     if len(shas) != len(set(shas)):
         errors.append("official/index.json: the same picture is used for several codes")
     for f in official_dir.glob("*"):
-        if f.name != "index.json" and f.name not in {Path(e["file"]).name for e in official["images"].values()}:
+        if f.name != "index.json" and f.name not in {Path(e["file"]).name for _, e in all_official}:
             errors.append(f"official/{f.name}: not listed in official/index.json")
     for code in official.get("doubtful", {}):
         if code in official["images"]:
