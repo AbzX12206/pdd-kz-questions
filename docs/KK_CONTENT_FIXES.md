@@ -244,4 +244,5 @@ pervaya_pomosch-021, 033, 095 исправлены по замечаниям н�
 | pervaya_pomosch-021 | options[3], explanation, rule_ref, status |
 | pervaya_pomosch-033 | options[0], options[1], status |
 | pervaya_pomosch-095 | question, options[0], options[1], options[2], options[3], explanation, status |
+| znaki-038 | status |
 <!-- FIXES:END -->

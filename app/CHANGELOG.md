@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- znaki-109: второй официальный рисунок 5.8.7, как в raspolozhenie-058. znaki-038 переведён в `needs_review`
+  после слепой проверки ответов (`docs/BLIND_AUDIT.md`).
+
 ### Выпуск 0.5.0-pre13: второй рисунок знака на один код
 
 - `data/signs/variants.json` задаёт вопросы, которым нужен второй официальный рисунок кода; `SignCatalog.PicturesForQuestion`

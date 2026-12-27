@@ -5,11 +5,11 @@
 ## Результат `python scripts/validate.py`
 
 ```
-Questions: 1483 (ok: 1472). Errors: 0. Warnings: 1.
+Questions: 1483 (ok: 1471). Errors: 0. Warnings: 1.
 WARNING: 'барлығы дұрыс' is the correct answer in 9/12 of such questions, aim for about half
 ```
 
-- `status == "ok"`: 1472, `needs_review`: 11 (в экзамен и тренировки не попадают; 3 из них — первая помощь, 0.4.0).
+- `status == "ok"`: 1471, `needs_review`: 12 (в экзамен и тренировки не попадают).
 - `needs_image == true`: 481 (без медиа пользователя по умолчанию исключаются из экзамена).
 - Вариантов: 3 — 141 вопрос, 4 — 548, 5 — 427, 6 — 337.
 
