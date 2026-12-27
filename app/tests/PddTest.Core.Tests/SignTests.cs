@@ -150,8 +150,9 @@ namespace PddTest.Core.Tests
             var cat = Real;
             var bank = TestData.RealBank.Questions;
             string Shown(string id) => cat.PicturesForQuestion(bank.Single(q => q.Id == id)).Single(r => r.Code == "5.8.7").Image!;
-            Assert.Equal("signs/official/5.8.7-2.jpg", Shown("raspolozhenie-058"));
-            var others = bank.Where(q => q.Id != "raspolozhenie-058" && cat.PicturesForQuestion(q).Any(r => r.Code == "5.8.7")).ToList();
+            var listed = new[] { "raspolozhenie-058", "znaki-109" };
+            Assert.All(listed, id => Assert.Equal("signs/official/5.8.7-2.jpg", Shown(id)));
+            var others = bank.Where(q => !listed.Contains(q.Id) && cat.PicturesForQuestion(q).Any(r => r.Code == "5.8.7")).ToList();
             Assert.Contains(others, q => q.Id == "raspolozhenie-056");
             Assert.All(others, q => Assert.Equal("signs/official/5.8.7.jpg", Shown(q.Id)));
             // The catalogue keeps the main picture; the variant file exists and has the same code and name.
