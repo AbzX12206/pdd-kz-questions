@@ -1,0 +1,1423 @@
+[
+ {
+  "a": "obgon-044",
+  "b": "znaki-066",
+  "qa": 0.755,
+  "q": 1.0,
+  "ans": 0.226
+ },
+ {
+  "a": "peshekhody_passazhiry-059",
+  "b": "perekhody-034",
+  "qa": 0.803,
+  "q": 0.964,
+  "ans": 0.656
+ },
+ {
+  "a": "pervaya_pomosch-035",
+  "b": "pervaya_pomosch-039",
+  "qa": 0.649,
+  "q": 0.95,
+  "ans": 0.421
+ },
+ {
+  "a": "svet_buksirovka-056",
+  "b": "svet_buksirovka-057",
+  "qa": 0.787,
+  "q": 0.939,
+  "ans": 0.269
+ },
+ {
+  "a": "znaki-047",
+  "b": "znaki-050",
+  "qa": 0.682,
+  "q": 0.924,
+  "ans": 0.452
+ },
+ {
+  "a": "razmetka-051",
+  "b": "razmetka-053",
+  "qa": 0.663,
+  "q": 0.902,
+  "ans": 0.31
+ },
+ {
+  "a": "speczignaly-045",
+  "b": "dtp_pomosch-030",
+  "qa": 0.806,
+  "q": 0.894,
+  "ans": 0.61
+ },
+ {
+  "a": "manevrirovanie-048",
+  "b": "perekrestki-075",
+  "qa": 0.819,
+  "q": 0.894,
+  "ans": 0.673
+ },
+ {
+  "a": "perekrestki-011",
+  "b": "perekrestki-085",
+  "qa": 0.583,
+  "q": 0.893,
+  "ans": 0.393
+ },
+ {
+  "a": "svetofor-043",
+  "b": "svetofor-047",
+  "qa": 0.82,
+  "q": 0.891,
+  "ans": 0.129
+ },
+ {
+  "a": "manevrirovanie-054",
+  "b": "ostanovka-024",
+  "qa": 0.747,
+  "q": 0.885,
+  "ans": 0.286
+ },
+ {
+  "a": "voditel-049",
+  "b": "tekh_sostoyanie-015",
+  "qa": 0.815,
+  "q": 0.876,
+  "ans": 0.581
+ },
+ {
+  "a": "razmetka-051",
+  "b": "razmetka-052",
+  "qa": 0.708,
+  "q": 0.873,
+  "ans": 0.28
+ },
+ {
+  "a": "svetofor-046",
+  "b": "svetofor-051",
+  "qa": 0.796,
+  "q": 0.871,
+  "ans": 0.431
+ },
+ {
+  "a": "razmetka-052",
+  "b": "razmetka-053",
+  "qa": 0.451,
+  "q": 0.871,
+  "ans": 0.436
+ },
+ {
+  "a": "znaki-080",
+  "b": "znaki-081",
+  "qa": 0.729,
+  "q": 0.869,
+  "ans": 0.558
+ },
+ {
+  "a": "manevrirovanie-070",
+  "b": "znaki-104",
+  "qa": 0.78,
+  "q": 0.868,
+  "ans": 0.667
+ },
+ {
+  "a": "svetofor-044",
+  "b": "svetofor-048",
+  "qa": 0.84,
+  "q": 0.866,
+  "ans": 0.471
+ },
+ {
+  "a": "znaki-041",
+  "b": "znaki-044",
+  "qa": 0.682,
+  "q": 0.862,
+  "ans": 0.375
+ },
+ {
+  "a": "svet_buksirovka-017",
+  "b": "tekh_sostoyanie-017",
+  "qa": 0.804,
+  "q": 0.851,
+  "ans": 0.764
+ },
+ {
+  "a": "pervaya_pomosch-071",
+  "b": "pervaya_pomosch-072",
+  "qa": 0.59,
+  "q": 0.85,
+  "ans": 0.26
+ },
+ {
+  "a": "speczignaly-050",
+  "b": "dtp_pomosch-028",
+  "qa": 0.723,
+  "q": 0.848,
+  "ans": 0.206
+ },
+ {
+  "a": "skorost-054",
+  "b": "znaki-068",
+  "qa": 0.812,
+  "q": 0.848,
+  "ans": 0.783
+ },
+ {
+  "a": "ostanovka-058",
+  "b": "znaki-035",
+  "qa": 0.696,
+  "q": 0.848,
+  "ans": 0.571
+ },
+ {
+  "a": "avtomagistrali-002",
+  "b": "zhilye_zony-022",
+  "qa": 0.702,
+  "q": 0.848,
+  "ans": 0.522
+ },
+ {
+  "a": "pervaya_pomosch-027",
+  "b": "pervaya_pomosch-029",
+  "qa": 0.669,
+  "q": 0.848,
+  "ans": 0.317
+ },
+ {
+  "a": "pervaya_pomosch-070",
+  "b": "pervaya_pomosch-072",
+  "qa": 0.844,
+  "q": 0.847,
+  "ans": 0.831
+ },
+ {
+  "a": "perevozki-012",
+  "b": "tekh_sostoyanie-028",
+  "qa": 0.829,
+  "q": 0.844,
+  "ans": 0.588
+ },
+ {
+  "a": "pervaya_pomosch-067",
+  "b": "pervaya_pomosch-068",
+  "qa": 0.576,
+  "q": 0.841,
+  "ans": 0.18
+ },
+ {
+  "a": "obshchie-029",
+  "b": "perekrestki-003",
+  "qa": 0.788,
+  "q": 0.839,
+  "ans": 0.767
+ },
+ {
+  "a": "skorost-049",
+  "b": "znaki-093",
+  "qa": 0.756,
+  "q": 0.839,
+  "ans": 0.686
+ },
+ {
+  "a": "svetofor-073",
+  "b": "razmetka-066",
+  "qa": 0.838,
+  "q": 0.824,
+  "ans": 0.876,
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-039",
+  "b": "perekrestki-094",
+  "qa": 0.785,
+  "q": 0.834,
+  "ans": 0.565
+ },
+ {
+  "a": "znaki-037",
+  "b": "znaki-038",
+  "qa": 0.663,
+  "q": 0.834,
+  "ans": 0.245
+ },
+ {
+  "a": "znaki-042",
+  "b": "znaki-043",
+  "qa": 0.624,
+  "q": 0.834,
+  "ans": 0.469
+ },
+ {
+  "a": "obgon-025",
+  "b": "obgon-027",
+  "qa": 0.727,
+  "q": 0.833,
+  "ans": 0.338
+ },
+ {
+  "a": "raspolozhenie-020",
+  "b": "raspolozhenie-062",
+  "qa": 0.75,
+  "q": 0.831,
+  "ans": 0.304
+ },
+ {
+  "a": "speczignaly-049",
+  "b": "speczignaly-050",
+  "qa": 0.789,
+  "q": 0.83,
+  "ans": 0.684
+ },
+ {
+  "a": "razmetka-023",
+  "b": "razmetka-024",
+  "qa": 0.792,
+  "q": 0.83,
+  "ans": 0.75
+ },
+ {
+  "a": "peshekhody_passazhiry-001",
+  "b": "spec_uchastniki-004",
+  "qa": 0.667,
+  "q": 0.829,
+  "ans": 0.472
+ },
+ {
+  "a": "pereezdy-033",
+  "b": "znaki-004",
+  "qa": 0.829,
+  "q": 0.809,
+  "ans": 0.85
+ },
+ {
+  "a": "pereezdy-029",
+  "b": "pereezdy-030",
+  "qa": 0.736,
+  "q": 0.828,
+  "ans": 0.589
+ },
+ {
+  "a": "perekrestki-040",
+  "b": "perekrestki-117",
+  "qa": 0.827,
+  "q": 0.826,
+  "ans": 0.818
+ },
+ {
+  "a": "perekrestki-070",
+  "b": "razmetka-012",
+  "qa": 0.827,
+  "q": 0.673,
+  "ans": 0.9,
+  "same_picture": true
+ },
+ {
+  "a": "svetofor-071",
+  "b": "razmetka-014",
+  "qa": 0.749,
+  "q": 0.824,
+  "ans": 0.693
+ },
+ {
+  "a": "voditel-001",
+  "b": "peshekhody_passazhiry-036",
+  "qa": 0.653,
+  "q": 0.822,
+  "ans": 0.295
+ },
+ {
+  "a": "speczignaly-019",
+  "b": "speczignaly-020",
+  "qa": 0.748,
+  "q": 0.822,
+  "ans": 0.355
+ },
+ {
+  "a": "skorost-052",
+  "b": "znaki-067",
+  "qa": 0.764,
+  "q": 0.822,
+  "ans": 0.653
+ },
+ {
+  "a": "manevrirovanie-056",
+  "b": "manevrirovanie-064",
+  "qa": 0.812,
+  "q": 0.821,
+  "ans": 0.789
+ },
+ {
+  "a": "pereezdy-032",
+  "b": "znaki-006",
+  "qa": 0.821,
+  "q": 0.739,
+  "ans": 0.985
+ },
+ {
+  "a": "znaki-035",
+  "b": "znaki-040",
+  "qa": 0.687,
+  "q": 0.821,
+  "ans": 0.552
+ },
+ {
+  "a": "pervaya_pomosch-066",
+  "b": "pervaya_pomosch-071",
+  "qa": 0.539,
+  "q": 0.821,
+  "ans": 0.284
+ },
+ {
+  "a": "skorost-019",
+  "b": "skorost-026",
+  "qa": 0.816,
+  "q": 0.813,
+  "ans": 0.842
+ },
+ {
+  "a": "perekrestki-039",
+  "b": "perekrestki-095",
+  "qa": 0.815,
+  "q": 0.772,
+  "ans": 0.953
+ },
+ {
+  "a": "ostanovka-058",
+  "b": "znaki-072",
+  "qa": 0.813,
+  "q": 0.8,
+  "ans": 0.821
+ },
+ {
+  "a": "voditel-060",
+  "b": "spec_uchastniki-013",
+  "qa": 0.812,
+  "q": 0.794,
+  "ans": 1.0
+ },
+ {
+  "a": "obshchie-059",
+  "b": "obshchie-061",
+  "qa": 0.746,
+  "q": 0.811,
+  "ans": 0.091
+ },
+ {
+  "a": "perekrestki-110",
+  "b": "pereezdy-015",
+  "qa": 0.759,
+  "q": 0.811,
+  "ans": 0.444
+ },
+ {
+  "a": "pereezdy-015",
+  "b": "znaki-031",
+  "qa": 0.81,
+  "q": 0.784,
+  "ans": 1.0
+ },
+ {
+  "a": "svetofor-071",
+  "b": "razmetka-016",
+  "qa": 0.808,
+  "q": 0.734,
+  "ans": 0.857
+ },
+ {
+  "a": "manevrirovanie-030",
+  "b": "perekrestki-078",
+  "qa": 0.808,
+  "q": 0.704,
+  "ans": 0.951
+ },
+ {
+  "a": "voditel-048",
+  "b": "tekh_sostoyanie-012",
+  "qa": 0.807,
+  "q": 0.729,
+  "ans": 0.88
+ },
+ {
+  "a": "obgon-033",
+  "b": "ostanovka-024",
+  "qa": 0.723,
+  "q": 0.804,
+  "ans": 0.37
+ },
+ {
+  "a": "obgon-059",
+  "b": "svet_buksirovka-038",
+  "qa": 0.741,
+  "q": 0.804,
+  "ans": 0.626
+ },
+ {
+  "a": "perekrestki-094",
+  "b": "perekrestki-095",
+  "qa": 0.761,
+  "q": 0.803,
+  "ans": 0.565
+ },
+ {
+  "a": "manevrirovanie-011",
+  "b": "manevrirovanie-012",
+  "qa": 0.757,
+  "q": 0.8,
+  "ans": 0.677
+ },
+ {
+  "a": "perekrestki-074",
+  "b": "razmetka-021",
+  "qa": 0.8,
+  "q": 0.672,
+  "ans": 0.925,
+  "same_picture": true
+ },
+ {
+  "a": "obgon-032",
+  "b": "pereezdy-026",
+  "qa": 0.799,
+  "q": 0.731,
+  "ans": 0.902
+ },
+ {
+  "a": "obshchie-026",
+  "b": "perekrestki-006",
+  "qa": 0.796,
+  "q": 0.766,
+  "ans": 1.0
+ },
+ {
+  "a": "perekrestki-100",
+  "b": "perekrestki-101",
+  "qa": 0.789,
+  "q": 0.793,
+  "ans": 0.6
+ },
+ {
+  "a": "skorost-001",
+  "b": "skorost-014",
+  "qa": 0.788,
+  "q": 0.781,
+  "ans": 0.842
+ },
+ {
+  "a": "spec_uchastniki-029",
+  "b": "tekh_sostoyanie-029",
+  "qa": 0.787,
+  "q": 0.654,
+  "ans": 0.943
+ },
+ {
+  "a": "razmetka-014",
+  "b": "razmetka-016",
+  "qa": 0.787,
+  "q": 0.691,
+  "ans": 0.857
+ },
+ {
+  "a": "znaki-100",
+  "b": "znaki-122",
+  "qa": 0.786,
+  "q": 0.716,
+  "ans": 0.817
+ },
+ {
+  "a": "voditel-011",
+  "b": "svetofor-055",
+  "qa": 0.784,
+  "q": 0.558,
+  "ans": 0.902
+ },
+ {
+  "a": "skorost-017",
+  "b": "avtomagistrali-029",
+  "qa": 0.784,
+  "q": 0.784,
+  "ans": 0.75
+ },
+ {
+  "a": "obgon-021",
+  "b": "obgon-039",
+  "qa": 0.784,
+  "q": 0.701,
+  "ans": 1.0
+ },
+ {
+  "a": "perekhody-003",
+  "b": "perekhody-004",
+  "qa": 0.782,
+  "q": 0.731,
+  "ans": 0.859
+ },
+ {
+  "a": "obshchie-034",
+  "b": "svet_buksirovka-001",
+  "qa": 0.781,
+  "q": 0.734,
+  "ans": 0.825
+ },
+ {
+  "a": "speczignaly-011",
+  "b": "spec_uchastniki-043",
+  "qa": 0.765,
+  "q": 0.781,
+  "ans": 0.711
+ },
+ {
+  "a": "obgon-007",
+  "b": "obgon-014",
+  "qa": 0.738,
+  "q": 0.781,
+  "ans": 0.563
+ },
+ {
+  "a": "svetofor-048",
+  "b": "svetofor-049",
+  "qa": 0.777,
+  "q": 0.771,
+  "ans": 0.824
+ },
+ {
+  "a": "speczignaly-016",
+  "b": "speczignaly-021",
+  "qa": 0.777,
+  "q": 0.694,
+  "ans": 0.909
+ },
+ {
+  "a": "skorost-050",
+  "b": "znaki-065",
+  "qa": 0.776,
+  "q": 0.739,
+  "ans": 1.0
+ },
+ {
+  "a": "obgon-041",
+  "b": "obgon-043",
+  "qa": 0.775,
+  "q": 0.748,
+  "ans": 1.0
+ },
+ {
+  "a": "perekrestki-056",
+  "b": "znaki-029",
+  "qa": 0.774,
+  "q": 0.658,
+  "ans": 1.0
+ },
+ {
+  "a": "dtp_pomosch-041",
+  "b": "tekh_sostoyanie-025",
+  "qa": 0.774,
+  "q": 0.693,
+  "ans": 0.932
+ },
+ {
+  "a": "svetofor-067",
+  "b": "pereezdy-025",
+  "qa": 0.77,
+  "q": 0.751,
+  "ans": 0.81
+ },
+ {
+  "a": "voditel-034",
+  "b": "tekh_sostoyanie-027",
+  "qa": 0.766,
+  "q": 0.733,
+  "ans": 0.841
+ },
+ {
+  "a": "perekrestki-055",
+  "b": "perekrestki-056",
+  "qa": 0.765,
+  "q": 0.72,
+  "ans": 0.844
+ },
+ {
+  "a": "voditel-050",
+  "b": "tekh_sostoyanie-014",
+  "qa": 0.762,
+  "q": 0.728,
+  "ans": 0.863
+ },
+ {
+  "a": "speczignaly-051",
+  "b": "svet_buksirovka-042",
+  "qa": 0.762,
+  "q": 0.69,
+  "ans": 0.847
+ },
+ {
+  "a": "perekrestki-093",
+  "b": "perekrestki-094",
+  "qa": 0.739,
+  "q": 0.761,
+  "ans": 0.629
+ },
+ {
+  "a": "obshchie-028",
+  "b": "perekrestki-004",
+  "qa": 0.76,
+  "q": 0.652,
+  "ans": 0.959
+ },
+ {
+  "a": "manevrirovanie-018",
+  "b": "manevrirovanie-019",
+  "qa": 0.76,
+  "q": 0.699,
+  "ans": 0.806
+ },
+ {
+  "a": "znaki-037",
+  "b": "znaki-041",
+  "qa": 0.76,
+  "q": 0.657,
+  "ans": 1.0
+ },
+ {
+  "a": "skorost-020",
+  "b": "skorost-033",
+  "qa": 0.751,
+  "q": 0.742,
+  "ans": 0.889
+ },
+ {
+  "a": "skorost-051",
+  "b": "znaki-069",
+  "qa": 0.751,
+  "q": 0.716,
+  "ans": 1.0
+ },
+ {
+  "a": "svet_buksirovka-046",
+  "b": "svet_buksirovka-047",
+  "qa": 0.749,
+  "q": 0.74,
+  "ans": 0.857
+ },
+ {
+  "a": "razmetka-060",
+  "b": "razmetka-068",
+  "qa": 0.749,
+  "q": 0.558,
+  "ans": 0.981
+ },
+ {
+  "a": "ostanovka-034",
+  "b": "ostanovka-039",
+  "qa": 0.747,
+  "q": 0.741,
+  "ans": 0.857
+ },
+ {
+  "a": "zhilye_zony-022",
+  "b": "znaki-122",
+  "qa": 0.747,
+  "q": 0.639,
+  "ans": 0.828
+ },
+ {
+  "a": "obshchie-005",
+  "b": "ostanovka-001",
+  "qa": 0.746,
+  "q": 0.717,
+  "ans": 1.0
+ },
+ {
+  "a": "manevrirovanie-066",
+  "b": "razmetka-073",
+  "qa": 0.743,
+  "q": 0.684,
+  "ans": 0.911
+ },
+ {
+  "a": "skorost-015",
+  "b": "avtomagistrali-028",
+  "qa": 0.743,
+  "q": 0.74,
+  "ans": 0.75
+ },
+ {
+  "a": "spec_uchastniki-020",
+  "b": "znaki-044",
+  "qa": 0.743,
+  "q": 0.627,
+  "ans": 0.922
+ },
+ {
+  "a": "speczignaly-044",
+  "b": "dtp_pomosch-012",
+  "qa": 0.742,
+  "q": 0.73,
+  "ans": 0.758
+ },
+ {
+  "a": "speczignaly-025",
+  "b": "speczignaly-055",
+  "qa": 0.741,
+  "q": 0.659,
+  "ans": 1.0
+ },
+ {
+  "a": "obgon-040",
+  "b": "znaki-060",
+  "qa": 0.727,
+  "q": 0.741,
+  "ans": 0.714
+ },
+ {
+  "a": "manevrirovanie-005",
+  "b": "manevrirovanie-006",
+  "qa": 0.74,
+  "q": 0.658,
+  "ans": 1.0
+ },
+ {
+  "a": "pereezdy-035",
+  "b": "znaki-010",
+  "qa": 0.72,
+  "q": 0.74,
+  "ans": 0.421
+ },
+ {
+  "a": "svetofor-038",
+  "b": "pereezdy-023",
+  "qa": 0.738,
+  "q": 0.654,
+  "ans": 1.0,
+  "same_picture": true
+ },
+ {
+  "a": "skorost-013",
+  "b": "skorost-014",
+  "qa": 0.738,
+  "q": 0.722,
+  "ans": 0.9
+ },
+ {
+  "a": "ostanovka-025",
+  "b": "ostanovka-035",
+  "qa": 0.738,
+  "q": 0.709,
+  "ans": 0.781
+ },
+ {
+  "a": "raspolozhenie-008",
+  "b": "raspolozhenie-010",
+  "qa": 0.737,
+  "q": 0.729,
+  "ans": 0.746
+ },
+ {
+  "a": "perekrestki-065",
+  "b": "znaki-127",
+  "qa": 0.734,
+  "q": 0.609,
+  "ans": 0.834
+ },
+ {
+  "a": "perekrestki-070",
+  "b": "znaki-121",
+  "qa": 0.732,
+  "q": 0.714,
+  "ans": 0.739
+ },
+ {
+  "a": "znaki-059",
+  "b": "znaki-086",
+  "qa": 0.732,
+  "q": 0.639,
+  "ans": 1.0
+ },
+ {
+  "a": "speczignaly-030",
+  "b": "speczignaly-054",
+  "qa": 0.731,
+  "q": 0.712,
+  "ans": 0.784
+ },
+ {
+  "a": "skorost-017",
+  "b": "skorost-020",
+  "qa": 0.727,
+  "q": 0.717,
+  "ans": 0.842
+ },
+ {
+  "a": "manevrirovanie-006",
+  "b": "manevrirovanie-007",
+  "qa": 0.723,
+  "q": 0.722,
+  "ans": 0.792
+ },
+ {
+  "a": "skorost-026",
+  "b": "skorost-028",
+  "qa": 0.723,
+  "q": 0.708,
+  "ans": 0.842
+ },
+ {
+  "a": "ostanovka-067",
+  "b": "znaki-065",
+  "qa": 0.723,
+  "q": 0.671,
+  "ans": 1.0
+ },
+ {
+  "a": "perekrestki-053",
+  "b": "znaki-028",
+  "qa": 0.722,
+  "q": 0.609,
+  "ans": 0.353
+ },
+ {
+  "a": "manevrirovanie-067",
+  "b": "znaki-112",
+  "qa": 0.721,
+  "q": 0.663,
+  "ans": 0.868
+ },
+ {
+  "a": "obgon-020",
+  "b": "obgon-022",
+  "qa": 0.721,
+  "q": 0.682,
+  "ans": 1.0
+ },
+ {
+  "a": "pereezdy-024",
+  "b": "svetofor-039",
+  "same_picture": true
+ },
+ {
+  "a": "raspolozhenie-057",
+  "b": "znaki-108",
+  "same_picture": true
+ },
+ {
+  "a": "svetofor-013",
+  "b": "svetofor-060",
+  "same_picture": true
+ },
+ {
+  "a": "svetofor-033",
+  "b": "svetofor-035",
+  "same_picture": true
+ },
+ {
+  "a": "raspolozhenie-011",
+  "b": "razmetka-001",
+  "same_picture": true
+ },
+ {
+  "a": "raspolozhenie-011",
+  "b": "razmetka-055",
+  "same_picture": true
+ },
+ {
+  "a": "raspolozhenie-011",
+  "b": "razmetka-056",
+  "same_picture": true
+ },
+ {
+  "a": "raspolozhenie-011",
+  "b": "razmetka-058",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-001",
+  "b": "razmetka-055",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-001",
+  "b": "razmetka-056",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-001",
+  "b": "razmetka-058",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-055",
+  "b": "razmetka-056",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-055",
+  "b": "razmetka-058",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-056",
+  "b": "razmetka-058",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-030",
+  "b": "razmetka-046",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-031",
+  "b": "razmetka-047",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-007",
+  "b": "razmetka-037",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-007",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-037",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-002",
+  "b": "razmetka-038",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-002",
+  "b": "razmetka-057",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-038",
+  "b": "razmetka-057",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-070",
+  "b": "perekrestki-110",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-070",
+  "b": "razmetka-039",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-070",
+  "b": "svetofor-072",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-110",
+  "b": "razmetka-012",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-110",
+  "b": "razmetka-039",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-110",
+  "b": "svetofor-072",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-012",
+  "b": "razmetka-039",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-012",
+  "b": "svetofor-072",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-039",
+  "b": "svetofor-072",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-009",
+  "b": "razmetka-040",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-071",
+  "b": "razmetka-010",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-071",
+  "b": "razmetka-041",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-071",
+  "b": "razmetka-071",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-010",
+  "b": "razmetka-041",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-010",
+  "b": "razmetka-071",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-041",
+  "b": "razmetka-071",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "ostanovka-072",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "ostanovka-073",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "razmetka-004",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "razmetka-042",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "razmetka-051",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "razmetka-069",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-070",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "ostanovka-073",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "razmetka-004",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "razmetka-042",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "razmetka-051",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "razmetka-069",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-072",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-073",
+  "b": "razmetka-004",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-073",
+  "b": "razmetka-042",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-073",
+  "b": "razmetka-051",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-073",
+  "b": "razmetka-069",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-073",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "ostanovka-073",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-004",
+  "b": "razmetka-042",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-004",
+  "b": "razmetka-051",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-004",
+  "b": "razmetka-069",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-004",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-004",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-042",
+  "b": "razmetka-051",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-042",
+  "b": "razmetka-069",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-042",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-042",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-051",
+  "b": "razmetka-069",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-051",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-051",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-069",
+  "b": "razmetka-075",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-069",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-075",
+  "b": "znaki-082",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-020",
+  "b": "razmetka-043",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-026",
+  "b": "razmetka-044",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-027",
+  "b": "razmetka-045",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-024",
+  "b": "razmetka-048",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-008",
+  "b": "razmetka-049",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-008",
+  "b": "razmetka-068",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-008",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-049",
+  "b": "razmetka-068",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-049",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-068",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-058",
+  "b": "perekrestki-110",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-003",
+  "b": "razmetka-059",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-005",
+  "b": "razmetka-060",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-005",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-060",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-011",
+  "b": "razmetka-061",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-011",
+  "b": "razmetka-062",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-011",
+  "b": "razmetka-063",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-061",
+  "b": "razmetka-062",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-061",
+  "b": "razmetka-063",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-062",
+  "b": "razmetka-063",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-064",
+  "b": "razmetka-066",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-064",
+  "b": "svetofor-073",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-006",
+  "b": "razmetka-076",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-006",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "razmetka-076",
+  "b": "razmetka-078",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-071",
+  "b": "perekrestki-109",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-071",
+  "b": "razmetka-013",
+  "same_picture": true
+ },
+ {
+  "a": "perekrestki-109",
+  "b": "razmetka-013",
+  "same_picture": true
+ },
+ {
+  "a": "obshchie-057",
+  "b": "perekhody-002",
+  "same_picture": true
+ },
+ {
+  "a": "obshchie-057",
+  "b": "razmetka-014",
+  "same_picture": true
+ },
+ {
+  "a": "perekhody-002",
+  "b": "razmetka-014",
+  "same_picture": true
+ },
+ {
+  "a": "svetofor-046",
+  "b": "svetofor-054",
+  "same_picture": true
+ }
+]
