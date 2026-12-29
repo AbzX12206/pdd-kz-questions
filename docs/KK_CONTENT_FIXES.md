@@ -212,6 +212,12 @@
 По указанию владельца raspolozhenie-056, 057, 058 и znaki-106, 107, 108 переведены из `ok` в `needs_review` до
 подтверждения картинок знаков ([SIGNS_5_8_PROPOSAL.md](SIGNS_5_8_PROPOSAL.md)). В 0.5.0-pre12 пользователь подтвердил картинки, статус снова `ok`. Тексты и ответы не менялись.
 
+## 26.12.2026: три вопроса о первой помощи
+
+pervaya_pomosch-021, 033, 095 исправлены по замечаниям независимой проверки 0.4.0 и переведены из `needs_review` в
+`ok`. Что изменено и чем подтверждено — [FIRST_AID.md](FIRST_AID.md), «Исправление трёх вопросов». Номер верного
+варианта не менялся. Повторной независимой проверки не было.
+
 ## Слепая проверка (декабрь 2026): статус шести вопросов
 
 По итогам слепой проверки ([BLIND_AUDIT.md](BLIND_AUDIT.md), раздел 1) znaki-038, znaki-125, manevrirovanie-066, skorost-008,
@@ -241,6 +247,9 @@ skorost-009 и avtomagistrali-034 переведены из `ok` в `needs_revie
 | znaki-106 | status |
 | znaki-107 | status |
 | znaki-108 | status |
+| pervaya_pomosch-021 | options[3], explanation, rule_ref, status |
+| pervaya_pomosch-033 | options[0], options[1], status |
+| pervaya_pomosch-095 | question, options[0], options[1], options[2], options[3], explanation, status |
 | znaki-038 | status |
 | znaki-125 | status |
 | manevrirovanie-066 | status |
