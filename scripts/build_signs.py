@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, SOURCE_KK, _sections, leading_codes  # noqa: E402
-from signs_common import SIGNS_DIR, SVG_DIR, group_key, svg_name  # noqa: E402
+from signs_common import DRAWN_DIR, SIGNS_DIR, SVG_DIR, group_key, svg_name  # noqa: E402
 
 DRAWN_SOURCE = "Кодпен салынған (scripts/draw_signs.py), бөгде суреттер жоқ"
 
@@ -130,7 +130,8 @@ def main():
             # a second official picture of the code, shown only with the questions listed in data/signs/variants.json
             pics = {p["id"]: p for p in off.get("variants", [])}
             variants = [{"id": c["id"], "image": pics[c["id"]]["file"], "image_format": pics[c["id"]]["format"],
-                         "questions": c["questions"]} for c in chosen if c["code"] == s["code"] and c["id"] in pics]
+                         "questions": c["questions"]} for c in chosen
+                        if c["code"] == s["code"] and not c.get("drawn") and c["id"] in pics]
             if variants:
                 s["variants"] = variants
         else:
@@ -139,6 +140,14 @@ def main():
             s["source"] = DRAWN_SOURCE if has else None
             s["verified"] = drawn_ok
             s["verified_basis"] = v.get("basis") if drawn_ok else None
+        if s["kind"] == "sign":
+            # a picture drawn for single questions (scripts/draw_signs.py, VARIANTS): the official picture shows another
+            # value than these questions (a speed limit with another number, other lane arrows)
+            drawn = [{"id": c["id"], "image": f"signs/drawn/{c['code']}-{c['id']}.svg", "image_format": "svg",
+                      "questions": c["questions"]} for c in chosen
+                     if c["code"] == s["code"] and c.get("drawn") and (DRAWN_DIR / f"{c['code']}-{c['id']}.svg").exists()]
+            if drawn:
+                s["variants"] = s.get("variants", []) + drawn
     out = {"description": "Жол белгілері (1-қосымша) және жол таңбасы (2-қосымша). Атаулар мен сипаттамалар "
                           "ресми мәтіннен (data/sources/pdd_text_kk.md) өзгертусіз алынды; ерекшеліктер — data/signs_overrides.json "
                           "(override_fields, override_source: ресми 2-суреттің қазақша жазуы). Сурет (image): ресми "

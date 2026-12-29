@@ -49,7 +49,8 @@ namespace PddTest.Core.Signs
         /// <summary>The picture was compared with the official image with no differences.</summary>
         public bool Verified { get; set; }
 
-        /// <summary>Other official pictures of the same code, each for the questions it lists (data/signs/variants.json).</summary>
+        /// <summary>Other pictures of the same code, each for the questions it lists (data/signs/variants.json): a second official
+        /// picture, or a sign drawn for questions whose official picture shows another value (data/signs/drawn, SVG).</summary>
         public IReadOnlyList<SignVariant> Variants { get; set; } = Array.Empty<SignVariant>();
 
         /// <summary>This record with the picture meant for the question: a copy with the variant's picture, or the record itself.</summary>
@@ -76,7 +77,7 @@ namespace PddTest.Core.Signs
         public override string ToString() => Key;
     }
 
-    /// <summary>A second official picture of a code, shown instead of the main one with the listed questions only.</summary>
+    /// <summary>A second official picture of a code, or one drawn for the listed questions, shown instead of the main one with them only.</summary>
     public sealed class SignVariant
     {
         public string Id { get; set; } = "";

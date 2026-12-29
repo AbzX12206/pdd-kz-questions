@@ -16,6 +16,8 @@ DATA = ROOT / "data"
 SIGNS_JSON = DATA / "signs.json"
 SIGNS_DIR = DATA / "signs"
 SVG_DIR = SIGNS_DIR / "svg"
+# Pictures drawn for one question each (data/signs/variants.json, "drawn": true): <code>-<id>.svg
+DRAWN_DIR = SIGNS_DIR / "drawn"
 
 GROUP_KEYS = {
     ("sign", "1"): "sign-1", ("sign", "2"): "sign-2", ("sign", "3"): "sign-3", ("sign", "4"): "sign-4",

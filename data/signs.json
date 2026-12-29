@@ -544,7 +544,17 @@
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
       "verified": true,
-      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 78); код совпадает с сопоставлением по русскому PDF (стр. 76), см. docs/SIGNS_OFFICIAL.md"
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 78); код совпадает с сопоставлением по русскому PDF (стр. 76), см. docs/SIGNS_OFFICIAL.md",
+      "variants": [
+        {
+          "id": "children-transport",
+          "image": "signs/drawn/1.21-children-transport.svg",
+          "image_format": "svg",
+          "questions": [
+            "perevozki-057"
+          ]
+        }
+      ]
     },
     {
       "code": "1.22",
@@ -1156,7 +1166,19 @@
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
       "verified": true,
-      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 86); код совпадает с сопоставлением по русскому PDF (стр. 84), см. docs/SIGNS_OFFICIAL.md"
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 86); код совпадает с сопоставлением по русскому PDF (стр. 84), см. docs/SIGNS_OFFICIAL.md",
+      "variants": [
+        {
+          "id": "no-mass",
+          "image": "signs/drawn/3.4-no-mass.svg",
+          "image_format": "svg",
+          "questions": [
+            "znaki-037",
+            "znaki-038",
+            "znaki-039"
+          ]
+        }
+      ]
     },
     {
       "code": "3.5",
@@ -1568,7 +1590,50 @@
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
       "verified": true,
-      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 92); код совпадает с сопоставлением по русскому PDF (стр. 90), см. docs/SIGNS_OFFICIAL.md"
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 92); код совпадает с сопоставлением по русскому PDF (стр. 90), см. docs/SIGNS_OFFICIAL.md",
+      "variants": [
+        {
+          "id": "speed-80",
+          "image": "signs/drawn/3.24-speed-80.svg",
+          "image_format": "svg",
+          "questions": [
+            "skorost-008",
+            "skorost-031"
+          ]
+        },
+        {
+          "id": "speed-70",
+          "image": "signs/drawn/3.24-speed-70.svg",
+          "image_format": "svg",
+          "questions": [
+            "skorost-009"
+          ]
+        },
+        {
+          "id": "speed-100",
+          "image": "signs/drawn/3.24-speed-100.svg",
+          "image_format": "svg",
+          "questions": [
+            "skorost-010"
+          ]
+        },
+        {
+          "id": "speed-120",
+          "image": "signs/drawn/3.24-speed-120.svg",
+          "image_format": "svg",
+          "questions": [
+            "avtomagistrali-034"
+          ]
+        },
+        {
+          "id": "speed-40",
+          "image": "signs/drawn/3.24-speed-40.svg",
+          "image_format": "svg",
+          "questions": [
+            "skorost-056"
+          ]
+        }
+      ]
     },
     {
       "code": "3.25",
@@ -2265,7 +2330,17 @@
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
       "verified": true,
-      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 102); код совпадает с сопоставлением по русскому PDF (стр. 100), см. docs/SIGNS_OFFICIAL.md"
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 102); код совпадает с сопоставлением по русскому PDF (стр. 100), см. docs/SIGNS_OFFICIAL.md",
+      "variants": [
+        {
+          "id": "right-two-lanes",
+          "image": "signs/drawn/5.8.1-right-two-lanes.svg",
+          "image_format": "svg",
+          "questions": [
+            "manevrirovanie-032"
+          ]
+        }
+      ]
     },
     {
       "code": "5.8.2",
@@ -2282,7 +2357,17 @@
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
       "verified": true,
-      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 102); код совпадает с сопоставлением по русскому PDF (стр. 100), см. docs/SIGNS_OFFICIAL.md"
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 102); код совпадает с сопоставлением по русскому PDF (стр. 100), см. docs/SIGNS_OFFICIAL.md",
+      "variants": [
+        {
+          "id": "left-turn",
+          "image": "signs/drawn/5.8.2-left-turn.svg",
+          "image_format": "svg",
+          "questions": [
+            "manevrirovanie-066"
+          ]
+        }
+      ]
     },
     {
       "code": "5.8.3",
@@ -3011,7 +3096,17 @@
       "image_format": "jpeg",
       "source": "Официальное приложение 1 к ПДД РК (2-сурет «Жол белгілері», казахская версия; сверено с русской), редакция 03.11.2026",
       "verified": true,
-      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 114); код совпадает с сопоставлением по русскому PDF (стр. 115), см. docs/SIGNS_OFFICIAL.md"
+      "verified_basis": "Рисунок взят из официального файла (казахский PDF, стр. 114); код совпадает с сопоставлением по русскому PDF (стр. 115), см. docs/SIGNS_OFFICIAL.md",
+      "variants": [
+        {
+          "id": "white-panel",
+          "image": "signs/drawn/5.21.1-white-panel.svg",
+          "image_format": "svg",
+          "questions": [
+            "znaki-125"
+          ]
+        }
+      ]
     },
     {
       "code": "5.21.2",

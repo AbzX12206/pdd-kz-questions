@@ -48,6 +48,8 @@
     <!-- Road signs and markings: names from the official text, pictures drawn by scripts/draw_signs.py. -->
     <None Include="..\..\..\data\signs.json" Link="Data\signs.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\..\data\signs\svg\*.svg" Link="Data\signs\svg\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Signs drawn for single questions whose official picture shows another value (data/signs/variants.json, "drawn"). -->
+    <None Include="..\..\..\data\signs\drawn\*.svg" Link="Data\signs\drawn\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- Official images from Appendix 1 (scripts/extract_official_signs.py), JPEG streams exactly as in the official file. -->
     <!-- Drawn road situations (scripts/scenes/build_scenes.py); the app shows verified ones only. -->
     <None Include="..\..\..\data\scenes\index.json" Link="Data\scenes\index.json" CopyToOutputDirectory="PreserveNewest" />

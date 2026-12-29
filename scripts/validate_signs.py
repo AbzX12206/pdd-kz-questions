@@ -8,6 +8,8 @@
   by magic bytes, no other content), at most 64 KB each, every file belongs to a record; doubtful codes have none;
 - a second official picture of a code (variants): the same file checks; every question in data/signs/variants.json exists,
   has the code in sign_codes and is listed once per code; signs.json agrees with variants.json;
+- a picture drawn for single questions (variants with "drawn": true, data/signs/drawn/<code>-<id>.svg): the SVG checks,
+  a check with a basis and the sha256 of the checked file; every file in data/signs/drawn belongs to an entry;
 - verified: true only with a picture, a basis and the checked file's sha256 in data/signs/verification.json;
 - every code from sign_codes in questions.json has a record (or is listed in data/signs/no_record.txt).
 
@@ -23,7 +25,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from signs_common import DATA, SIGNS_DIR, SVG_DIR, kinds_by_code, load_questions, load_signs, resolve_kind, svg_name  # noqa: E402
+from signs_common import DATA, DRAWN_DIR, SIGNS_DIR, SVG_DIR, kinds_by_code, load_questions, load_signs, resolve_kind, svg_name  # noqa: E402
 
 NS = "{http://www.w3.org/2000/svg}"
 MAX_BYTES = 8 * 1024
@@ -88,9 +90,27 @@ def check_variants(signs, official, errors):
     questions = {q["id"]: q for q in load_questions()}
     seen = set()
     expected = {}
+    drawn_expected = {}
+    drawn_files = set()
     for c in chosen:
         where = f"variants.json: {c['code']} {c['id']}"
-        pic = next((p for p in official["images"].get(c["code"], {}).get("variants", []) if p["id"] == c["id"]), None)
+        if c.get("drawn"):
+            f = DRAWN_DIR / f"{c['code']}-{c['id']}.svg"
+            drawn_files.add(f.name)
+            if not f.exists():
+                errors.append(f"{where}: {f.name} is missing (run scripts/draw_signs.py)")
+                continue
+            check_svg(f, errors)
+            chk = c.get("check") or {}
+            if not (chk.get("verified") and chk.get("basis") and chk.get("date")):
+                errors.append(f"{where}: the drawn picture has not been checked (check: verified, basis, date)")
+            elif chk.get("svg_sha256") != hashlib.sha256(f.read_bytes()).hexdigest():
+                errors.append(f"{where}: {f.name} changed after the check, check it again")
+            pic = {"file": f"signs/drawn/{f.name}", "format": "svg"}
+            target = drawn_expected
+        else:
+            pic = next((p for p in official["images"].get(c["code"], {}).get("variants", []) if p["id"] == c["id"]), None)
+            target = expected
         if pic is None:
             errors.append(f"{where}: no such picture in official/index.json")
             continue
@@ -102,8 +122,13 @@ def check_variants(signs, official, errors):
             if (c["code"], qid) in seen:
                 errors.append(f"{where}: question {qid} is listed twice for this code")
             seen.add((c["code"], qid))
-        expected.setdefault(c["code"], []).append(
+        target.setdefault(c["code"], []).append(
             {"id": c["id"], "image": pic["file"], "image_format": pic["format"], "questions": c["questions"]})
+    for code, lst in drawn_expected.items():
+        expected[code] = expected.get(code, []) + lst
+    for f in DRAWN_DIR.glob("*"):
+        if f.name not in drawn_files:
+            errors.append(f"drawn/{f.name}: no entry in variants.json uses this file")
     actual = {s["code"]: s["variants"] for s in signs if s["kind"] == "sign" and s.get("variants")}
     if actual != expected:
         errors.append("signs.json: variants differ from variants.json (run scripts/build_signs.py)")

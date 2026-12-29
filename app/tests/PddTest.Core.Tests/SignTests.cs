@@ -164,6 +164,35 @@ namespace PddTest.Core.Tests
             Assert.Same(main, main.ForPicture("raspolozhenie-056"));
         }
 
+        [Fact]
+        public void A_sign_drawn_for_a_question_replaces_the_official_picture_only_there()
+        {
+            var cat = Real;
+            var bank = TestData.RealBank.Questions;
+            SignRecord Shown(string id, string code) => cat.PicturesForQuestion(bank.Single(q => q.Id == id)).Single(r => r.Code == code);
+            // 3.24 with "80" (the official picture shows "50"); the other questions on 3.24 keep the official picture.
+            var v = Shown("skorost-008", "3.24");
+            Assert.Equal("signs/drawn/3.24-speed-80.svg", v.Image);
+            Assert.Equal("svg", v.ImageFormat);
+            Assert.False(v.IsRaster);
+            Assert.True(v.IsUsable);
+            Assert.Equal("signs/drawn/3.24-speed-80.svg", Shown("skorost-031", "3.24").Image);
+            Assert.Equal("signs/drawn/3.24-speed-120.svg", Shown("avtomagistrali-034", "3.24").Image);
+            Assert.Equal("signs/official/3.24.jpg", Shown("skorost-049", "3.24").Image);
+            Assert.Equal("signs/official/3.24.jpg", cat.Find(SignKind.Sign, "3.24")!.Image);
+            foreach (var (id, code) in new[] { ("znaki-037", "3.4"), ("znaki-038", "3.4"), ("znaki-039", "3.4"),
+                         ("manevrirovanie-032", "5.8.1"), ("manevrirovanie-066", "5.8.2"), ("znaki-125", "5.21.1"),
+                         ("perevozki-057", "1.21"), ("skorost-056", "3.24") })
+            {
+                var r = Shown(id, code);
+                Assert.StartsWith("signs/drawn/" + code + "-", r.Image);
+                Assert.True(File.Exists(Path.Combine(TestData.RepoRoot, "data", r.Image!)), r.Image);
+                Assert.NotNull(SvgLite.Parse(File.ReadAllText(Path.Combine(TestData.RepoRoot, "data", r.Image!))));
+            }
+            // 1.21 in the sign list and in the other questions stays the warning sign.
+            Assert.Equal("signs/official/1.21.jpg", Shown("znaki-014", "1.21").Image);
+        }
+
         // ---------- options ----------
 
         private static SignCatalog QuizCatalog() => new SignCatalog(new[]

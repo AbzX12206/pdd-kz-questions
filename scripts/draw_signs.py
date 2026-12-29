@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Draw road signs and markings as small SVG files: data/signs/svg/<code>.svg (markings: m<code>.svg).
 
+Also the pictures drawn for single questions (data/signs/drawn/<code>-<id>.svg): a sign whose official picture shows
+another value than the question (a speed limit with another number, a lane sign with other arrows). Which questions
+show them: data/signs/variants.json ("drawn": true).
+
 Every picture is built here from primitives; no third-party images are used.
 Only a restricted SVG subset is written (see scripts/validate_signs.py), so that the app
 can turn the files into WPF geometry without an SVG library.
@@ -14,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from signs_common import SVG_DIR  # noqa: E402
+from signs_common import DRAWN_DIR, SVG_DIR  # noqa: E402
 
 RED = "#D52B1E"
 BLUE = "#1F5AA6"
@@ -470,6 +474,107 @@ MARKS["1.14.1"] = lambda: road(120, 120, *[rect(14 + 20 * k, 20, 10, 80, WHT) fo
 MARKS["1.21"] = lambda: road(120, 120, text(60, 76, "ТОҚТА", 26, WHT))
 
 
+# ---------- pictures drawn for single questions (data/signs/variants.json, "drawn": true) ----------
+
+VARIANTS = {}
+
+
+def variant(code, vid):
+    def deco(fn):
+        VARIANTS[(code, vid)] = fn
+        return fn
+    return deco
+
+
+def speed_limit(n):
+    """3.24 with the question's number; three digits are set smaller so that they fit inside the ring."""
+    return prohibit(number_sign(n, size=40 if len(n) < 3 else 31))
+
+
+for _n in ("40", "70", "80", "100", "120"):
+    VARIANTS[("3.24", f"speed-{_n}")] = (lambda n: lambda: speed_limit(n))(_n)
+
+
+@variant("3.4", "no-mass")
+def v_3_4_no_mass():
+    """3.4 with no mass on the sign: a lorry facing left, as on the official picture, without the "8 т" label."""
+    return prohibit(rect(39, 34, 39, 25, BLK, 2),
+                    poly([(19, 60), (19, 48), (24, 40), (37, 40), (37, 60)], BLK, join="miter"),
+                    poly([(22, 49), (26, 43), (34, 43), (34, 49)], WHT, join="miter"),
+                    rect(19, 57, 60, 5, BLK),
+                    circle(6, BLK, WHT, 1.6, cx=29, cy=63), circle(6, BLK, WHT, 1.6, cx=69, cy=63))
+
+
+def lane_dashes(x, y0, y1, w=3, on=7, off=5):
+    out, y = [], y0
+    while y < y1:
+        out.append(rect(x - w / 2, y, w, min(on, y1 - y), WHT))
+        y += on + off
+    return out
+
+
+def bend(x, y0, y1, direction, reach, sw=9, head=11):
+    """A white arrow going up from (x, y0) to y1 and bending to the side; its tip is `reach` px from the shaft."""
+    tip_x = x + direction * reach
+    d = (f"M{x} {y0} L{x} {y1 + 10} Q{x} {y1} {x + direction * 10} {y1} "
+         f"L{tip_x - direction * head:.1f} {y1}")
+    return [path(d, stroke=WHT, sw=sw), poly([(tip_x + direction * 6, y1), (tip_x - direction * head, y1 - head),
+                                             (tip_x - direction * head, y1 + head)], WHT)]
+
+
+@variant("5.8.1", "right-two-lanes")
+def v_5_8_1_right_two_lanes():
+    """5.8.1 for three lanes: straight; straight or right; right. Right turns are allowed from the two right lanes."""
+    return svg(180, 100, [rect(1, 1, 178, 98, BLUE, 6, WHT, 2),
+                          *lane_dashes(60, 62, 96), *lane_dashes(120, 62, 96),
+                          up_arrow(x=30, y_tip=10, y_end=96),
+                          up_arrow(x=90, y_tip=10, y_end=96), *bend(90, 66, 46, 1, 20),
+                          *bend(150, 96, 44, 1, 17)])
+
+
+@variant("5.8.2", "left-turn")
+def v_5_8_2_left_turn():
+    """5.8.2 over one lane with an arrow to the left (the official picture shows an arrow straight ahead)."""
+    return square_blue(*lane_dashes(22, 50, 96), *lane_dashes(78, 50, 96), *bend(50, 96, 36, -1, 38))
+
+
+@variant("5.21.1", "white-panel")
+def v_5_21_1_white_panel():
+    """5.21.1 with an object on a white panel (1-қосымша, 5-тарау: an object in this settlement)."""
+    return svg(200, 80, [poly([(2, 2), (170, 2), (198, 40), (170, 78), (2, 78)], BLUE, WHT, 2, join="miter"),
+                         rect(10, 14, 128, 52, WHT, 3),
+                         text(74, 49, "ВОКЗАЛ", 24, BLK),
+                         text(156, 50, "3", 26, WHT)])
+
+
+# The symbol of sign 1.21, traced once from the official picture (data/signs/official/1.21.jpg, dark pixels inside
+# the triangle, outlines simplified to 1.4 px): polygons in the pixel coordinates of that picture.
+CHILDREN_121 = [
+    "118,161 121,159 121,132 145,117 145,113 135,97 135,95 144,95 141,87 138,86 124,86 118,94 129,114 128,117 112,126 112,159",
+    "71,161 85,138 100,129 99,124 90,110 103,88 101,83 95,84 78,114 84,128 78,131 65,154 65,159",
+    "110,152 110,143 104,143 99,133 94,136 92,136 91,139 98,151",
+    "150,144 167,134 163,126 150,131 145,122 136,126 145,143",
+    "70,131 79,126 80,122 78,118 70,121 68,116 65,112 61,112 59,117 66,130",
+    "114,120 122,106 116,98 111,109 108,108 101,103 97,103 94,105 94,109 108,119",
+]
+# the two heads, as circles (centre x, centre y, radius) in the same coordinates
+HEADS_121 = [(77.0, 99.0, 8.5), (116.0, 79.5, 9.8)]
+
+
+@variant("1.21", "children-transport")
+def v_1_21_children_transport():
+    """The "Балаларды тасымалдау" identification sign (Негізгі ережелер, 9): a yellow square with a red border one
+    tenth of the side wide and the symbol of sign 1.21 in black (the children run to the left, as on sign 1.21)."""
+    k, cx, cy = 0.62, 112.5, 115  # scale and the centre of the traced symbol (bbox 59..166 x 69..161)
+    figs = []
+    for pts in CHILDREN_121:
+        xy = [tuple(map(float, p.split(","))) for p in pts.split()]
+        figs.append(poly([(50 + (x - cx) * k, 50 + (y - cy) * k) for x, y in xy], BLK, join="miter"))
+    for x, y, r in HEADS_121:
+        figs.append(circle(round(r * k, 2), BLK, cx=round(50 + (x - cx) * k, 2), cy=round(50 + (y - cy) * k, 2)))
+    return svg(100, 100, [rect(0, 0, 100, 100, RED), rect(10, 10, 80, 80, YEL), *figs])
+
+
 def write_all():
     SVG_DIR.mkdir(parents=True, exist_ok=True)
     for f in SVG_DIR.glob("*.svg"):
@@ -478,7 +583,12 @@ def write_all():
         (SVG_DIR / f"{code}.svg").write_text(fn(), encoding="utf-8")
     for code, fn in MARKS.items():
         (SVG_DIR / f"m{code}.svg").write_text(fn(), encoding="utf-8")
-    print(f"signs: {len(SIGNS)}, markings: {len(MARKS)}")
+    DRAWN_DIR.mkdir(parents=True, exist_ok=True)
+    for f in DRAWN_DIR.glob("*.svg"):
+        f.unlink()
+    for (code, vid), fn in VARIANTS.items():
+        (DRAWN_DIR / f"{code}-{vid}.svg").write_text(fn(), encoding="utf-8")
+    print(f"signs: {len(SIGNS)}, markings: {len(MARKS)}, drawn for questions: {len(VARIANTS)}")
 
 
 if __name__ == "__main__":
