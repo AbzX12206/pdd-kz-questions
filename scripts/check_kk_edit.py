@@ -6,7 +6,8 @@ Compares an old and a new questions.json and fails (exit code 1) when the edit w
   errors
     - a protected field changed (everything except question, option texts and explanation), ids or order changed
       (new questions — a new topic at the end or new ids in existing topics, with the old ids kept in their order —
-      are additions: a warning, not checked as an edit);
+      are additions: a warning, not checked as an edit; questions listed in data/removed_questions.json may disappear:
+      a warning as well);
     - the number of options changed, or options look reordered;
     - the set of numbers (with units) or of number words changed in the question, an option or the explanation;
     - a term of the term table in docs/KK_STYLE_GUIDE.md disappeared from a field, or a forbidden synonym appeared;
@@ -46,6 +47,7 @@ from similarity import key_text  # noqa: E402
 TEXT_FIELDS = ("question", "options", "explanation")
 STYLE_GUIDE = ROOT / "docs" / "KK_STYLE_GUIDE.md"
 CONTENT_FIXES = ROOT / "docs" / "KK_CONTENT_FIXES.md"
+REMOVED = ROOT / "data" / "removed_questions.json"
 DATA_CONFIG_CS = ROOT / "app" / "src" / "PddTest.Core" / "Questions" / "DataConfig.cs"
 MAX_QUESTION_GROWTH = 0.25
 WORD = r"[\wәғқңөұүһіӘҒҚҢӨҰҮҺІ]"
@@ -270,10 +272,23 @@ def ratio(a: str, b: str) -> float:
     return SequenceMatcher(None, a.lower(), b.lower(), autojunk=False).ratio()
 
 
-def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85, fixes=None):
+def load_removed(path: Path = REMOVED) -> set:
+    """Ids removed from the base on purpose (duplicates), from data/removed_questions.json."""
+    if not path.exists():
+        return set()
+    return {r["id"] for r in json.loads(path.read_text(encoding="utf-8"))["removed"]}
+
+
+def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85, fixes=None, removed=None):
     errors, warnings = [], []
     fixes = fixes or {}
     old_qs, new_qs = old_doc["questions"], new_doc["questions"]
+    # Questions listed in data/removed_questions.json may disappear: they are left out of the comparison.
+    new_ids = {q.get("id") for q in new_qs}
+    gone = [q.get("id") for q in old_qs if q.get("id") in (removed or set()) and q.get("id") not in new_ids]
+    if gone:
+        warnings.append(f"{len(gone)} questions removed (data/removed_questions.json), not checked as an edit")
+        old_qs = [q for q in old_qs if q.get("id") not in gone]
     # New questions (ids that were not in the old file) are additions, not edits: a new topic appended at the end of
     # the file or new questions placed in existing topics. They are listed as a warning and not compared, provided
     # every old question is still there in the same order; "count" in the header then follows the number of questions.
@@ -293,7 +308,7 @@ def check(old_doc, new_doc, terms, pins: Pins, threshold: float = 0.85, fixes=No
         new_qs = kept
     old_meta = {k: v for k, v in old_doc.items() if k != "questions"}
     new_meta = {k: v for k, v in new_doc.items() if k != "questions"}
-    if new_meta.get("count") == len(new_doc["questions"]) and old_meta.get("count") == len(old_qs):
+    if new_meta.get("count") == len(new_doc["questions"]) and old_meta.get("count") == len(old_doc["questions"]):
         old_meta.pop("count", None)
         new_meta.pop("count", None)
     if old_meta != new_meta:
@@ -433,6 +448,7 @@ def main(argv=None):
     ap.add_argument("--new", default=str(ROOT / "data" / "questions.json"))
     ap.add_argument("--style-guide", default=str(STYLE_GUIDE))
     ap.add_argument("--fixes", default=str(CONTENT_FIXES), help="content fixes allowed (docs/KK_CONTENT_FIXES.md)")
+    ap.add_argument("--removed", default=str(REMOVED), help="ids allowed to disappear (data/removed_questions.json)")
     ap.add_argument("--json", help="write the report to this file")
     ap.add_argument("-q", "--quiet", action="store_true", help="do not list warnings")
     args = ap.parse_args(argv)
@@ -440,7 +456,8 @@ def main(argv=None):
     old_doc = load_doc(args.old, args.base)
     new_doc = load_doc(args.new, None)
     errors, warnings, changed = check(old_doc, new_doc, load_terms(Path(args.style_guide)), load_pins(cfg),
-                                      cfg.get("similarity_threshold", 0.85), load_fixes(Path(args.fixes)))
+                                      cfg.get("similarity_threshold", 0.85), load_fixes(Path(args.fixes)),
+                                      load_removed(Path(args.removed)))
     if args.json:
         Path(args.json).write_text(json.dumps({"changed": changed, "errors": errors, "warnings": warnings},
                                               ensure_ascii=False, indent=2), encoding="utf-8")

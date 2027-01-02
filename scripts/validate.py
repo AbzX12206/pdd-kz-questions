@@ -301,6 +301,18 @@ def main(argv=None):
             rep.err(f"{qid}: duplicate id ({c} times)")
     for q in items:
         check_item(q, cfg, refs, avoid, rep, fa_refs)
+    # questions removed as duplicates: their ids are not reused, the kept question is in the exam
+    removed_path = DATA / "removed_questions.json"
+    if args.file is None and removed_path.exists():
+        by_id = {q.get("id"): q for q in items}
+        for r in load_json(removed_path)["removed"]:
+            if r["id"] in by_id:
+                rep.err(f"{r['id']}: listed in removed_questions.json but still in the base")
+            kept = by_id.get(r.get("duplicate_of"))
+            if kept is None:
+                rep.err(f"removed_questions.json: {r['id']}: duplicate_of {r.get('duplicate_of')} is not in the base")
+            elif kept.get("status") != "ok":
+                rep.warn(f"removed_questions.json: {r['id']}: duplicate_of {kept['id']} has status {kept.get('status')}")
     if not args.no_dupes:
         for r, a, b in similar_pairs(items, cfg["similarity_threshold"]):
             rep.err(f"{a} and {b}: near-duplicates (similarity {r:.2f})")

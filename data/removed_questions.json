@@ -1,0 +1,246 @@
+{
+ "schema_version": 1,
+ "note": "Вопросы, удалённые из базы как повторы (docs/DUPLICATES.md). Их id больше не используются. duplicate_of — вопрос, который остался.",
+ "removed": [
+  {
+   "id": "dtp_pomosch-041",
+   "duplicate_of": "tekh_sostoyanie-025",
+   "about": "ДТП при неисправностях — повторный техосмотр"
+  },
+  {
+   "id": "manevrirovanie-030",
+   "duplicate_of": "perekrestki-078",
+   "about": "Исключение из п. 52: круговое движение"
+  },
+  {
+   "id": "manevrirovanie-048",
+   "duplicate_of": "perekrestki-075",
+   "about": "Траектории пересекаются, очерёдность не задана — помеха справа"
+  },
+  {
+   "id": "manevrirovanie-067",
+   "duplicate_of": "znaki-112",
+   "about": "Можно ли повернуть налево у 5.11.1 — нет"
+  },
+  {
+   "id": "obshchie-005",
+   "duplicate_of": "ostanovka-001",
+   "about": "Определение «остановки» — до 5 минут"
+  },
+  {
+   "id": "obshchie-026",
+   "duplicate_of": "perekrestki-006",
+   "about": "Асфальт против гравия без знаков — главная асфальтовая"
+  },
+  {
+   "id": "obshchie-028",
+   "duplicate_of": "perekrestki-004",
+   "about": "Выезд со двора — не перекрёсток"
+  },
+  {
+   "id": "obshchie-029",
+   "duplicate_of": "perekrestki-003",
+   "about": "Граница перекрёстка"
+  },
+  {
+   "id": "ostanovka-058",
+   "duplicate_of": "znaki-072",
+   "about": "Что запрещает 3.27"
+  },
+  {
+   "id": "ostanovka-070",
+   "duplicate_of": "razmetka-004",
+   "about": "Жёлтая 1.4 — запрет остановки"
+  },
+  {
+   "id": "pereezdy-024",
+   "duplicate_of": "svetofor-039",
+   "about": "Сигналы переезда не горят — ехать, если поезда не видно"
+  },
+  {
+   "id": "pereezdy-026",
+   "duplicate_of": "obgon-032",
+   "about": "Обгон ближе 100 м до переезда"
+  },
+  {
+   "id": "pereezdy-032",
+   "duplicate_of": "znaki-006",
+   "about": "Где ставят 1.3.1 «Однопутная железная дорога»"
+  },
+  {
+   "id": "pereezdy-033",
+   "duplicate_of": "znaki-004",
+   "about": "Знаки 1.4.1–1.4.6 «Приближение к переезду»"
+  },
+  {
+   "id": "razmetka-012",
+   "duplicate_of": "perekrestki-070",
+   "about": "Разметка 1.12 (стоп-линия)"
+  },
+  {
+   "id": "razmetka-013",
+   "duplicate_of": "perekrestki-071",
+   "about": "Что показывает 1.13"
+  },
+  {
+   "id": "razmetka-021",
+   "duplicate_of": "perekrestki-074",
+   "about": "Что показывает разметка 1.18"
+  },
+  {
+   "id": "razmetka-041",
+   "duplicate_of": "ostanovka-071",
+   "about": "Какая разметка обозначает запрет стоянки (1.10)"
+  },
+  {
+   "id": "razmetka-055",
+   "duplicate_of": "raspolozhenie-011",
+   "about": "Пересекать 1.1 для выезда на встречную или обгона — нельзя"
+  },
+  {
+   "id": "razmetka-062",
+   "duplicate_of": "razmetka-063",
+   "about": "1.11: со сплошной стороны — только при завершении обгона"
+  },
+  {
+   "id": "razmetka-066",
+   "duplicate_of": "svetofor-073",
+   "about": "Реверсивные светофоры погасли — вправо за 1.9"
+  },
+  {
+   "id": "skorost-015",
+   "duplicate_of": "avtomagistrali-028",
+   "about": "Легковые и мотоциклы на автомагистрали — не больше 140"
+  },
+  {
+   "id": "skorost-017",
+   "duplicate_of": "avtomagistrali-029",
+   "about": "Грузовик до 3,5 т на автомагистрали — 110 км/ч"
+  },
+  {
+   "id": "skorost-050",
+   "duplicate_of": "znaki-065",
+   "about": "Зона действия 3.24 в н. п. без перекрёстков — до конца н. п."
+  },
+  {
+   "id": "skorost-052",
+   "duplicate_of": "znaki-067",
+   "about": "Ступенчатое ограничение шагом не больше 20 км/ч"
+  },
+  {
+   "id": "skorost-054",
+   "duplicate_of": "znaki-068",
+   "about": "Когда ступенчатое ограничение скорости не применяется"
+  },
+  {
+   "id": "speczignaly-021",
+   "duplicate_of": "speczignaly-016",
+   "about": "Оранжевый маячок и разметка — если безопасно"
+  },
+  {
+   "id": "speczignaly-044",
+   "duplicate_of": "dtp_pomosch-012",
+   "about": "Чем заменить знак аварийной остановки"
+  },
+  {
+   "id": "speczignaly-045",
+   "duplicate_of": "dtp_pomosch-030",
+   "about": "Знак аварийной остановки — минимум в одном направлении"
+  },
+  {
+   "id": "speczignaly-050",
+   "duplicate_of": "dtp_pomosch-028",
+   "about": "Знак аварийной остановки вне н. п. — 30 м"
+  },
+  {
+   "id": "svet_buksirovka-001",
+   "duplicate_of": "obshchie-034",
+   "about": "Определение «тёмного времени суток»"
+  },
+  {
+   "id": "svet_buksirovka-017",
+   "duplicate_of": "tekh_sostoyanie-017",
+   "about": "Ночью отказали габариты стоящей машины"
+  },
+  {
+   "id": "svet_buksirovka-038",
+   "duplicate_of": "obgon-059",
+   "about": "Как предупредить об обгоне светом ночью"
+  },
+  {
+   "id": "svet_buksirovka-042",
+   "duplicate_of": "speczignaly-051",
+   "about": "Не работает аварийка у буксируемого — знак сзади"
+  },
+  {
+   "id": "svetofor-038",
+   "duplicate_of": "pereezdy-023",
+   "about": "Мигающий бело-лунный на переезде — ехать можно"
+  },
+  {
+   "id": "svetofor-067",
+   "duplicate_of": "pereezdy-025",
+   "about": "Звуковой сигнал вместе с мигающим красным на переезде"
+  },
+  {
+   "id": "tekh_sostoyanie-012",
+   "duplicate_of": "voditel-048",
+   "about": "Когда рабочая тормозная система считается неисправной"
+  },
+  {
+   "id": "tekh_sostoyanie-014",
+   "duplicate_of": "voditel-050",
+   "about": "Ночью не горят задние габариты — ехать нельзя"
+  },
+  {
+   "id": "tekh_sostoyanie-015",
+   "duplicate_of": "voditel-049",
+   "about": "Дождь, не работают стеклоочистители — ехать нельзя"
+  },
+  {
+   "id": "tekh_sostoyanie-027",
+   "duplicate_of": "voditel-034",
+   "about": "Такси M1 без техосмотра — нельзя"
+  },
+  {
+   "id": "tekh_sostoyanie-028",
+   "duplicate_of": "perevozki-012",
+   "about": "Высота борта при перевозке детей — 80 см"
+  },
+  {
+   "id": "tekh_sostoyanie-029",
+   "duplicate_of": "spec_uchastniki-029",
+   "about": "Оборудование учебной машины"
+  },
+  {
+   "id": "znaki-029",
+   "duplicate_of": "perekrestki-056",
+   "about": "2.4 с табличкой 7.13 — кому уступать"
+  },
+  {
+   "id": "znaki-031",
+   "duplicate_of": "pereezdy-015",
+   "about": "2.5 у переезда без стоп-линии — стоять перед знаком"
+  },
+  {
+   "id": "znaki-066",
+   "duplicate_of": "obgon-044",
+   "about": "Какой знак — конец зоны запрета обгона (3.21)"
+  },
+  {
+   "id": "znaki-069",
+   "duplicate_of": "skorost-051",
+   "about": "3.24 перед 5.22 действует до 5.22"
+  },
+  {
+   "id": "znaki-104",
+   "duplicate_of": "manevrirovanie-070",
+   "about": "Зона действия 5.8.1 / 5.8.2 перед перекрёстком"
+  },
+  {
+   "id": "znaki-127",
+   "duplicate_of": "perekrestki-065",
+   "about": "Табличка 7.1.2 под 2.4"
+  }
+ ]
+}
