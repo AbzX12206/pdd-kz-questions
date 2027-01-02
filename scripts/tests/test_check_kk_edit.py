@@ -99,6 +99,20 @@ class WordingEdits(unittest.TestCase):
         errors, _, _ = run(old, new)
         self.assertTrue(any("order changed" in e for e in errors))
 
+    def test_listed_removed_question_is_a_warning(self):
+        old = doc(q("obshchie-001"), q("obshchie-002", question="Басқа сұрақ: жол жиегі деген не?"))
+        new = doc(q("obshchie-001"))
+        errors, warnings, changed = ck.check(old, new, TERMS, PINS, 0.85, removed={"obshchie-002"})
+        self.assertEqual(errors, [])
+        self.assertEqual(changed, [])
+        self.assertTrue(any("1 questions removed" in w for w in warnings))
+
+    def test_unlisted_removed_question_is_an_error(self):
+        old = doc(q("obshchie-001"), q("obshchie-002", question="Басқа сұрақ: жол жиегі деген не?"))
+        new = doc(q("obshchie-001"))
+        errors, _, _ = ck.check(old, new, TERMS, PINS, 0.85, removed={"obshchie-003"})
+        self.assertTrue(any("order changed" in e for e in errors))
+
     def test_option_count(self):
         old = doc(q())
         new = copy.deepcopy(old)

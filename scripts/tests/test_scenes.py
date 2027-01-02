@@ -384,7 +384,7 @@ class MarkingTests(unittest.TestCase):
     def test_options_of_the_code_only(self):
         self.assertTrue(errors_of(self.scene("razmetka-009", code="1.9", variant="taxi")))
         self.assertEqual(errors_of(self.scene("razmetka-009", code="1.9", lights="off", you_lane=3)), [])
-        self.assertTrue(errors_of(self.scene("razmetka-021", code="1.18", arrows=["left"], you_lane=2)))
+        self.assertTrue(errors_of(self.scene("perekrestki-074", code="1.18", arrows=["left"], you_lane=2)))
 
     def test_variant_of_the_code_only(self):
         self.assertEqual(errors_of(self.scene("perekhody-005", code="1.14.3", variant="finishing")), [])

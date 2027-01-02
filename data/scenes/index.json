@@ -188,12 +188,6 @@
    "needs_image": true
   },
   {
-   "question": "pereezdy-024",
-   "svg": "scenes/svg/pereezdy-024.svg",
-   "verified": true,
-   "needs_image": true
-  },
-  {
    "question": "pereezdy-037",
    "svg": "scenes/svg/pereezdy-037.svg",
    "verified": true,
@@ -742,12 +736,6 @@
    "needs_image": true
   },
   {
-   "question": "razmetka-021",
-   "svg": "scenes/svg/razmetka-021.svg",
-   "verified": true,
-   "needs_image": true
-  },
-  {
    "question": "razmetka-022",
    "svg": "scenes/svg/razmetka-022.svg",
    "verified": true,
@@ -838,12 +826,6 @@
    "needs_image": true
   },
   {
-   "question": "razmetka-041",
-   "svg": "scenes/svg/razmetka-041.svg",
-   "verified": true,
-   "needs_image": true
-  },
-  {
    "question": "razmetka-043",
    "svg": "scenes/svg/razmetka-043.svg",
    "verified": true,
@@ -894,12 +876,6 @@
   {
    "question": "razmetka-065",
    "svg": "scenes/svg/razmetka-065.svg",
-   "verified": true,
-   "needs_image": true
-  },
-  {
-   "question": "razmetka-066",
-   "svg": "scenes/svg/razmetka-066.svg",
    "verified": true,
    "needs_image": true
   },
@@ -1140,12 +1116,6 @@
   {
    "question": "svetofor-037",
    "svg": "scenes/svg/svetofor-037.svg",
-   "verified": true,
-   "needs_image": true
-  },
-  {
-   "question": "svetofor-038",
-   "svg": "scenes/svg/svetofor-038.svg",
    "verified": true,
    "needs_image": true
   },
